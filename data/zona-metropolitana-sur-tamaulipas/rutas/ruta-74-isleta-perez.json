@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-74-isleta-perez",
+  "sourceId": "3198",
+  "shortName": "74",
+  "longName": "Isleta Pérez",
+  "sourceSlug": "ruta-74-isleta-perez.4vZ",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.20913,
+      -97.84481
+    ],
+    [
+      22.20978,
+      -97.84525
+    ],
+    [
+      22.20993,
+      -97.84478
+    ],
+    [
+      22.21063,
+      -97.84381
+    ],
+    [
+      22.2118,
+      -97.84196
+    ],
+    [
+      22.21185,
+      -97.84202
+    ],
+    [
+      22.21001,
+      -97.84485
+    ],
+    [
+      22.20984,
+      -97.84529
+    ],
+    [
+      22.21114,
+      -97.84623
+    ],
+    [
+      22.21185,
+      -97.84785
+    ],
+    [
+      22.21483,
+      -97.85458
+    ],
+    [
+      22.21251,
+      -97.85579
+    ],
+    [
+      22.21287,
+      -97.85667
+    ],
+    [
+      22.2124,
+      -97.85694
+    ],
+    [
+      22.21201,
+      -97.85602
+    ],
+    [
+      22.2111,
+      -97.85349
+    ],
+    [
+      22.21043,
+      -97.85173
+    ],
+    [
+      22.21004,
+      -97.85082
+    ],
+    [
+      22.20989,
+      -97.84988
+    ],
+    [
+      22.20998,
+      -97.84901
+    ],
+    [
+      22.21057,
+      -97.8484
+    ],
+    [
+      22.21096,
+      -97.84826
+    ],
+    [
+      22.21082,
+      -97.84763
+    ],
+    [
+      22.21131,
+      -97.84664
+    ],
+    [
+      22.21114,
+      -97.84623
+    ],
+    [
+      22.20984,
+      -97.84529
+    ],
+    [
+      22.20972,
+      -97.8452
+    ],
+    [
+      22.20918,
+      -97.84479
+    ]
+  ],
+  "bounds": [
+    22.20913,
+    -97.85694,
+    22.21483,
+    -97.84196
+  ],
+  "lengthMeters": 3978,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-74-isleta-perez.4vZ",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-64-madero-barra",
+  "sourceId": "3188",
+  "shortName": "64",
+  "longName": "Madero - Barra",
+  "sourceSlug": "ruta-64-madero-barra.4vP",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.26404,
+      -97.78687
+    ],
+    [
+      22.26272,
+      -97.79573
+    ],
+    [
+      22.26346,
+      -97.79589
+    ],
+    [
+      22.26318,
+      -97.79898
+    ],
+    [
+      22.25857,
+      -97.80813
+    ],
+    [
+      22.25329,
+      -97.81862
+    ],
+    [
+      22.25318,
+      -97.81913
+    ],
+    [
+      22.2535,
+      -97.81978
+    ],
+    [
+      22.25533,
+      -97.82157
+    ],
+    [
+      22.24563,
+      -97.83309
+    ],
+    [
+      22.24671,
+      -97.83509
+    ],
+    [
+      22.24456,
+      -97.83641
+    ],
+    [
+      22.24493,
+      -97.83719
+    ],
+    [
+      22.24639,
+      -97.83633
+    ],
+    [
+      22.24639,
+      -97.83633
+    ],
+    [
+      22.246,
+      -97.83561
+    ],
+    [
+      22.24445,
+      -97.83308
+    ],
+    [
+      22.24497,
+      -97.83246
+    ],
+    [
+      22.24598,
+      -97.83129
+    ],
+    [
+      22.25391,
+      -97.82194
+    ],
+    [
+      22.25337,
+      -97.81983
+    ],
+    [
+      22.25318,
+      -97.81913
+    ],
+    [
+      22.25329,
+      -97.81862
+    ],
+    [
+      22.25857,
+      -97.80813
+    ],
+    [
+      22.26318,
+      -97.79898
+    ],
+    [
+      22.26346,
+      -97.79589
+    ],
+    [
+      22.26273,
+      -97.79579
+    ],
+    [
+      22.2641,
+      -97.7869
+    ]
+  ],
+  "bounds": [
+    22.24445,
+    -97.83719,
+    22.2641,
+    -97.78687
+  ],
+  "lengthMeters": 12361,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-64-madero-barra.4vP",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

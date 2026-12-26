@@ -1,0 +1,115 @@
+# RedSocial — Progreso
+
+- **Estado:** activo
+- **Inicio:** 2026-10-16
+- **Última actualización:** 2026-12-14
+
+## Objetivo
+
+**Malla** (antes Colonia): red social local, con identidad real y cronología sin
+algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer cosas
+(vender, conectar, enterarte de tu entorno), no un escaparate de atención.
+
+## Hecho
+
+- [x] Repo git creado y publicado: `github.com/osvrangel03-ranger/malla` (rama `main`)
+- [x] `docs/VISION-Y-ALCANCE.md` — fase 0: qué es, para quién, qué entra y qué no
+- [x] Renombrado de "Colonia" a "Malla"
+- [x] Visión ampliada (dic 2026): zona metropolitana, verificación para vender,
+      rutas de transporte, etiqueta de actividad y privacidad sin presencia
+- [x] `docs/PLAN-FASE-1.md` — propuesta de fases, arquitectura y alcance
+- [x] Rutas extraídas de Rutadirecta: **140 rutas y 13,019 puntos** normalizados en
+      `data/zona-metropolitana-sur-tamaulipas/` (un archivo JSON por ruta)
+- [x] `data/README.md` — esquema, reglas de edición y flujo de verificación
+- [x] `scripts/fetch-rutadirecta.mjs` — actualización reproducible sin dependencias
+- [x] `scripts/build-catalog.mjs` — genera `data/RUTAS.md` desde el índice
+- [x] `scripts/validate.mjs` — validador de estructura y consistencia
+- [x] Modelo de datos ajustado a la realidad local: `stops` son **puntos de referencia**
+      (`corner`, `landmark`, `formal`, `terminal`), no paradas oficiales; se añadió
+      `boardingNotes` para explicar cómo se aborda en cada ruta
+- [x] `data/zona-metropolitana-sur-tamaulipas/seleccion.json` — 14 rutas prioritarias con
+      criterio editorial; `scripts/apply-selection.mjs` marca `featured` y genera
+      `docs/SELECCION-RUTAS.md`
+- [x] PWA construida en `app/` (Vite + React + TypeScript + vite-plugin-pwa):
+      Rutas, Mapa, Guardadas, Novedades, detalle y “¿Dónde me bajo?”
+- [x] Datos sincronizados a la app (`app/scripts/sync-data.mjs`); service worker precachea
+      161 archivos (~1.4 MB) para funcionar offline
+- [x] Iconos PNG generados desde SVG (`app/scripts/generate-icons.mjs`)
+- [x] **Rediseño visual (dic 2026):** shell móvil claro inspirado en Snapmatic —fondo
+      papel, tinta negra, un acento rojo, tipografía Archivo, iconos de línea y mapas a
+      sangre—; se quitaron el neón, los degradados, el hero y las tarjetas anidadas.
+      Icono, manifest y `theme-color` actualizados al tema claro.
+- [x] **Shell de identidad Malla (dic 2026):** barra inferior Feed · Grupos ·
+      Marketplace · Perfil y menú lateral ☰ de herramientas. Rutas vive en `#/rutas`
+      con pestañas Lista · Mapa · Guardadas · Novedades; Directorio, Reportes y Eventos
+      se muestran como “En proceso” con explicación. Feed, Grupos, Marketplace y Perfil
+      son avisos honestos de construcción, sin contenido de relleno ni botones muertos.
+- [x] **Feed de muestra (dic 2026):** cuatro publicaciones de Malla con arte SVG propio
+      en verde, rojo, mostaza y negro; autor, fecha y enlace real a la herramienta. Sin
+      likes, comentarios ni métricas inventadas. La pantalla se marca como “Vista previa”
+      y aclara que por ahora solo publica Malla.
+- [x] Búsqueda por número/colonia/destino, guardadas en `localStorage` y proyección del
+      destino sobre el trazado — verificado en navegador
+- [x] `app/README.md` con comandos, arquitectura, créditos y notas de build
+- [x] Verificación en navegador de las seis vistas a 430 px y 390×844: sin errores de
+      consola, sin scroll horizontal y con guardadas persistentes. Lighthouse:
+      accesibilidad 100, buenas prácticas 100, SEO 100
+- [x] Verificación del shell social: Feed, Grupos, Marketplace, Perfil, menú lateral,
+      avisos de “en proceso”, rutas bajo `#/rutas` y cierre del menú con Escape y clic
+      fuera
+- [x] Verificación del feed de muestra a 390×844: arte a sangre, publicaciones y enlaces,
+      sin scroll horizontal ni errores de consola. Lighthouse 100/100/100
+
+## Pendiente
+
+- [ ] Agregar referencias de bajada, horarios y frecuencia a las 14 rutas prioritarias
+      (Rutadirecta no los publica para Tampico; solo trae la geometría)
+- [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
+      que varía por ruta y zona y no muestra un precio incompleto
+- [ ] Verificar trazados con choferes o usuarios de la zona
+- [ ] Probar la PWA en un teléfono real (instalación, offline, tamaño táctil)
+- [ ] Publicar la demo (Cloudflare Pages o GitHub Pages) con “Prototipo · datos en revisión”
+- [ ] Decidir si la PWA instalada se llama “Malla” y abre en Feed, o conserva
+      “Malla - Rutas de la zona” y abre directo en Rutas
+- [ ] Commit del trabajo (todo está sin commitear desde `ff2f37b`)
+- [ ] Aprobar el plan de fase 1 y sus decisiones abiertas
+- [ ] Cerrar el documento de visión (sigue como borrador para discusión)
+- [ ] Definir presupuesto mensual de infraestructura
+
+## Decisiones
+
+- Arranca en Tampico, Tamaulipas.
+- Sin algoritmo: cronología pura.
+- La unidad es la **zona metropolitana ZMST** (Tampico + Madero + Altamira), no el municipio.
+- La cuenta se verifica por teléfono; para **vender** hace falta verificación adicional.
+- Sin presencia ni ubicación en vivo: se guarda la zona, no las coordenadas.
+- Etiqueta de actividad pública en el perfil (muy activo → sin actividad).
+- PWA offline-first; sin apps nativas en fase 1.
+- **Fase 1 = Malla Rutas**, sin backend: rutas, búsqueda, guardadas y offline.
+      Marketplace, mensajes y verificación se posponen hasta tener comunidad y presupuesto.
+- Los datos de rutas viven en JSON versionado, un archivo por ruta, para que cualquier
+      persona o IA los edite sin tocar el código.
+- **No hay paradas formales en Tampico/Madero.** El transporte para en la esquina. La app
+      usa puntos de referencia y calcula el punto de bajada más cercano sobre el trazado;
+      no inventa paradas ni horarios.
+- **Nombre confirmado:** “Malla - Rutas de la zona”. Prefijo corto en el icono: “Malla”.
+- **Mapa esquemático primero.** El geográfico queda como mejora opcional; la app no
+      depende de teselas ni de conexión.
+- **14 rutas destacadas** para la primera verificación de campo, elegidas por cobertura
+      de zona y destinos (playa, aeropuerto, centrales, UAT, Altamira).
+- **Interfaz simple, tipo app móvil.** Shell claro de ~430 px, fondo papel, tinta negra,
+      un acento rojo, tipografía Archivo y mapas/Esquemas a sangre. Snapmatic es la
+      referencia de composición, no una plantilla que se copie.
+- **El shell ya es Malla, no un landing de rutas.** Barra inferior Feed · Grupos ·
+      Marketplace · Perfil y menú lateral de herramientas. En fase 1 solo Rutas está
+      activa; todo lo demás se presenta como “En proceso” con una explicación, nunca
+      como botón muerto. La app abre en Feed.
+- **La tarifa no se muestra.** Cambia por ruta y zona; publicar un precio incompleto es
+      peor que explicar que varía y pedir confirmarlo con el chofer.
+
+## Notas
+
+Este repo es la carpeta de la sesión. El chat que lo trabaja es "REDSOCIAL" en OpenCode.
+`docs/PLAN-FASE-1.md` es la hoja de ruta vigente. La app se corre desde `app/`
+(`bun run dev`) y los datos se editan en `data/`. El validador se corre con
+`node scripts/validate.mjs`.

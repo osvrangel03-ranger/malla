@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-61-obrera-penal",
+  "sourceId": "3185",
+  "shortName": "61",
+  "longName": "Obrera - Penal",
+  "sourceSlug": "ruta-61-obrera-penal.4vL",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.24977,
+      -97.83735
+    ],
+    [
+      22.25019,
+      -97.83808
+    ],
+    [
+      22.23971,
+      -97.8448
+    ],
+    [
+      22.24025,
+      -97.84555
+    ],
+    [
+      22.24061,
+      -97.8464
+    ],
+    [
+      22.23915,
+      -97.84722
+    ],
+    [
+      22.23609,
+      -97.84822
+    ],
+    [
+      22.23554,
+      -97.8465
+    ],
+    [
+      22.2343,
+      -97.84699
+    ],
+    [
+      22.23349,
+      -97.84425
+    ],
+    [
+      22.22762,
+      -97.8464
+    ],
+    [
+      22.21695,
+      -97.85043
+    ],
+    [
+      22.21522,
+      -97.85122
+    ],
+    [
+      22.21563,
+      -97.85211
+    ],
+    [
+      22.21251,
+      -97.85375
+    ],
+    [
+      22.21252,
+      -97.85377
+    ],
+    [
+      22.21293,
+      -97.85459
+    ],
+    [
+      22.21368,
+      -97.85423
+    ],
+    [
+      22.21292,
+      -97.85251
+    ],
+    [
+      22.21695,
+      -97.85043
+    ],
+    [
+      22.22762,
+      -97.8464
+    ],
+    [
+      22.23349,
+      -97.84425
+    ],
+    [
+      22.2343,
+      -97.84699
+    ],
+    [
+      22.23554,
+      -97.8465
+    ],
+    [
+      22.23609,
+      -97.84822
+    ],
+    [
+      22.23915,
+      -97.84722
+    ],
+    [
+      22.24061,
+      -97.8464
+    ],
+    [
+      22.24025,
+      -97.84555
+    ],
+    [
+      22.23971,
+      -97.8448
+    ],
+    [
+      22.24321,
+      -97.84266
+    ],
+    [
+      22.24356,
+      -97.84328
+    ],
+    [
+      22.24849,
+      -97.8402
+    ],
+    [
+      22.24763,
+      -97.83868
+    ],
+    [
+      22.24981,
+      -97.83732
+    ],
+    [
+      22.25021,
+      -97.8381
+    ]
+  ],
+  "bounds": [
+    22.21251,
+    -97.85459,
+    22.25021,
+    -97.83732
+  ],
+  "lengthMeters": 11351,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-61-obrera-penal.4vL",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

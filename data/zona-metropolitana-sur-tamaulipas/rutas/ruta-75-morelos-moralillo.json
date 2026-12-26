@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-75-morelos-moralillo",
+  "sourceId": "3199",
+  "shortName": "75",
+  "longName": "Morelos - Moralillo",
+  "sourceSlug": "ruta-75-morelos-moralillo.4va",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.22644,
+      -97.89533
+    ],
+    [
+      22.22491,
+      -97.894
+    ],
+    [
+      22.22467,
+      -97.89207
+    ],
+    [
+      22.22448,
+      -97.89072
+    ],
+    [
+      22.22293,
+      -97.88681
+    ],
+    [
+      22.22328,
+      -97.88531
+    ],
+    [
+      22.21754,
+      -97.87049
+    ],
+    [
+      22.21697,
+      -97.87076
+    ],
+    [
+      22.21599,
+      -97.8682
+    ],
+    [
+      22.21561,
+      -97.86779
+    ],
+    [
+      22.215,
+      -97.86615
+    ],
+    [
+      22.21474,
+      -97.86477
+    ],
+    [
+      22.21444,
+      -97.86402
+    ],
+    [
+      22.21188,
+      -97.85723
+    ],
+    [
+      22.2124,
+      -97.85693
+    ],
+    [
+      22.2124,
+      -97.85693
+    ],
+    [
+      22.2127,
+      -97.85778
+    ],
+    [
+      22.21292,
+      -97.85769
+    ],
+    [
+      22.21347,
+      -97.85904
+    ],
+    [
+      22.21431,
+      -97.8601
+    ],
+    [
+      22.21414,
+      -97.86034
+    ],
+    [
+      22.21459,
+      -97.86094
+    ],
+    [
+      22.21565,
+      -97.86344
+    ],
+    [
+      22.21446,
+      -97.86406
+    ],
+    [
+      22.21474,
+      -97.86477
+    ],
+    [
+      22.215,
+      -97.86615
+    ],
+    [
+      22.21561,
+      -97.86779
+    ],
+    [
+      22.21599,
+      -97.8682
+    ],
+    [
+      22.21697,
+      -97.87076
+    ],
+    [
+      22.21754,
+      -97.87049
+    ],
+    [
+      22.22328,
+      -97.88531
+    ],
+    [
+      22.22293,
+      -97.88681
+    ],
+    [
+      22.22448,
+      -97.89072
+    ],
+    [
+      22.22467,
+      -97.89207
+    ],
+    [
+      22.22491,
+      -97.894
+    ]
+  ],
+  "bounds": [
+    22.21188,
+    -97.89533,
+    22.22644,
+    -97.85693
+  ],
+  "lengthMeters": 8824,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-75-morelos-moralillo.4va",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

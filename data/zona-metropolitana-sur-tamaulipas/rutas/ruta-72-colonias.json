@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-72-colonias",
+  "sourceId": "3196",
+  "shortName": "72",
+  "longName": "Colonias",
+  "sourceSlug": "ruta-72-colonias.4vX",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.25163,
+      -97.86009
+    ],
+    [
+      22.24873,
+      -97.85983
+    ],
+    [
+      22.24709,
+      -97.86003
+    ],
+    [
+      22.24623,
+      -97.86016
+    ],
+    [
+      22.24619,
+      -97.86292
+    ],
+    [
+      22.23364,
+      -97.86251
+    ],
+    [
+      22.23371,
+      -97.86097
+    ],
+    [
+      22.23165,
+      -97.86111
+    ],
+    [
+      22.23049,
+      -97.86103
+    ],
+    [
+      22.22912,
+      -97.86139
+    ],
+    [
+      22.22869,
+      -97.8614
+    ],
+    [
+      22.22838,
+      -97.86048
+    ],
+    [
+      22.22582,
+      -97.86171
+    ],
+    [
+      22.22433,
+      -97.85827
+    ],
+    [
+      22.2219,
+      -97.85942
+    ],
+    [
+      22.2203,
+      -97.85584
+    ],
+    [
+      22.21398,
+      -97.85924
+    ],
+    [
+      22.21398,
+      -97.85924
+    ],
+    [
+      22.21287,
+      -97.85671
+    ],
+    [
+      22.21683,
+      -97.8546
+    ],
+    [
+      22.2207,
+      -97.86327
+    ],
+    [
+      22.22414,
+      -97.86357
+    ],
+    [
+      22.22529,
+      -97.86293
+    ],
+    [
+      22.22618,
+      -97.86258
+    ],
+    [
+      22.22751,
+      -97.86203
+    ],
+    [
+      22.22869,
+      -97.8614
+    ],
+    [
+      22.22938,
+      -97.86273
+    ],
+    [
+      22.23012,
+      -97.86256
+    ],
+    [
+      22.23331,
+      -97.86351
+    ],
+    [
+      22.23514,
+      -97.86344
+    ],
+    [
+      22.23828,
+      -97.86353
+    ],
+    [
+      22.24613,
+      -97.86379
+    ],
+    [
+      22.24922,
+      -97.86381
+    ],
+    [
+      22.25059,
+      -97.86364
+    ],
+    [
+      22.25167,
+      -97.86007
+    ]
+  ],
+  "bounds": [
+    22.21287,
+    -97.86381,
+    22.25167,
+    -97.8546
+  ],
+  "lengthMeters": 10925,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-72-colonias.4vX",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

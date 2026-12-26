@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-14",
+  "note": "Selección editorial de la primera versión de Malla Rutas. No significa que las rutas estén verificadas: solo que son las primeras que vamos a documentar y probar en campo. Criterio: cubrir Tampico, Madero y Altamira; conectar los destinos que la gente usa a diario (playa, aeropuerto, centrales, universidad) y incluir rutas locales cortas.",
+  "routes": [
+    {
+      "id": "ruta-1-mirador-aviacion-por-boulevard",
+      "reason": "Eje del boulevard y zona Mirador/Aviación; conecta el norte de Tampico."
+    },
+    {
+      "id": "ruta-2-tampico-bosque-central-de-abastos-casa-blanca",
+      "reason": "Cruza Tampico hacia la Central de Abastos y Casa Blanca; compras y trabajo."
+    },
+    {
+      "id": "ruta-3-madero-revolucion-verde-central-de-abastos",
+      "reason": "Une Madero con la Central de Abastos; una de las conexiones más usadas del sur."
+    },
+    {
+      "id": "ruta-7-tampico-playa-por-boulevard",
+      "reason": "Tampico a la playa por el boulevard; ruta turística y de fin de semana."
+    },
+    {
+      "id": "ruta-15-madero-uat-ninos-heroes",
+      "reason": "Conecta Madero con la UAT y Niños Héroes; demanda estudiantil."
+    },
+    {
+      "id": "ruta-22-tampico-borreguera-por-boulevard",
+      "reason": "Recorre la zona conurbada Tampico–Madero por el boulevard."
+    },
+    {
+      "id": "ruta-37-escolleras-madero",
+      "reason": "Llega a las Escolleras y la zona de playa de Madero; corredor costero."
+    },
+    {
+      "id": "ruta-53-altamira",
+      "reason": "Entra a Altamira y cubre su mancha urbana; referencia del municipio."
+    },
+    {
+      "id": "ruta-67-central-camionera-madero",
+      "reason": "Tramo corto entre la Central Camionera y Madero; llegadas y salidas."
+    },
+    {
+      "id": "ruta-92-tampico-altamira",
+      "reason": "Conexión directa Tampico–Altamira; la ruta más clara para cruzar la zona."
+    },
+    {
+      "id": "ruta-100-infonavit-altamira-tampico-por-av-hidalgo-y-ayuntamiento",
+      "reason": "Eje Av. Hidalgo/Ayuntamiento desde Infonavit y Altamira hasta Tampico."
+    },
+    {
+      "id": "ruta-101-nuevo-madero-tampico-por-av-hidalgo-y-ayuntamiento",
+      "reason": "Nuevo Madero–Tampico por Hidalgo/Ayuntamiento; corredor denso."
+    },
+    {
+      "id": "ruta-118-frac-haciendas-soriana-aeropuerto",
+      "reason": "Conecta Haciendas y Soriana con el aeropuerto; puerta de entrada a la zona."
+    },
+    {
+      "id": "ruta-88a-altamira-bateria-7-los-presidentes",
+      "reason": "Ruta local de Altamira (Batería 7–Los Presidentes); colonias del norte."
+    }
+  ]
+}

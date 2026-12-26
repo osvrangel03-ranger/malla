@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-66-madero-el-blanco",
+  "sourceId": "3190",
+  "shortName": "66",
+  "longName": "Madero - El Blanco",
+  "sourceSlug": "ruta-66-madero-el-blanco.4vR",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.27616,
+      -97.83785
+    ],
+    [
+      22.2679,
+      -97.83514
+    ],
+    [
+      22.26221,
+      -97.83334
+    ],
+    [
+      22.26087,
+      -97.835
+    ],
+    [
+      22.25843,
+      -97.8326
+    ],
+    [
+      22.25447,
+      -97.8373
+    ],
+    [
+      22.24948,
+      -97.8352
+    ],
+    [
+      22.24858,
+      -97.83483
+    ],
+    [
+      22.24819,
+      -97.83468
+    ],
+    [
+      22.24667,
+      -97.83411
+    ],
+    [
+      22.24487,
+      -97.83524
+    ],
+    [
+      22.24604,
+      -97.83747
+    ],
+    [
+      22.24948,
+      -97.8352
+    ],
+    [
+      22.25447,
+      -97.8373
+    ],
+    [
+      22.25843,
+      -97.8326
+    ],
+    [
+      22.26087,
+      -97.835
+    ],
+    [
+      22.26181,
+      -97.83394
+    ],
+    [
+      22.27605,
+      -97.83855
+    ]
+  ],
+  "bounds": [
+    22.24487,
+    -97.83855,
+    22.27616,
+    -97.8326
+  ],
+  "lengthMeters": 8158,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-66-madero-el-blanco.4vR",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

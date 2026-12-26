@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-59-aguila-madero",
+  "sourceId": "3183",
+  "shortName": "59",
+  "longName": "Águila - Madero",
+  "sourceSlug": "ruta-59-aguila-madero.4vJ",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.24762,
+      -97.8727
+    ],
+    [
+      22.24809,
+      -97.87185
+    ],
+    [
+      22.24736,
+      -97.87145
+    ],
+    [
+      22.2494,
+      -97.86721
+    ],
+    [
+      22.24993,
+      -97.86597
+    ],
+    [
+      22.25062,
+      -97.86357
+    ],
+    [
+      22.25355,
+      -97.85357
+    ],
+    [
+      22.25409,
+      -97.85168
+    ],
+    [
+      22.24485,
+      -97.83523
+    ],
+    [
+      22.24626,
+      -97.83433
+    ],
+    [
+      22.24626,
+      -97.83433
+    ],
+    [
+      22.24694,
+      -97.83553
+    ],
+    [
+      22.25461,
+      -97.85003
+    ],
+    [
+      22.25355,
+      -97.85357
+    ],
+    [
+      22.25062,
+      -97.86357
+    ],
+    [
+      22.24993,
+      -97.86597
+    ],
+    [
+      22.24696,
+      -97.87233
+    ],
+    [
+      22.24762,
+      -97.87269
+    ]
+  ],
+  "bounds": [
+    22.24485,
+    -97.8727,
+    22.25461,
+    -97.83433
+  ],
+  "lengthMeters": 8929,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-59-aguila-madero.4vJ",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://malla.local/schema/route.schema.json",
+  "title": "Ruta de Malla",
+  "description": "Una línea de transporte de la zona. Un archivo por ruta.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "id",
+    "sourceId",
+    "shortName",
+    "longName",
+    "sourceSlug",
+    "type",
+    "zone",
+    "direction",
+    "path",
+    "bounds",
+    "lengthMeters",
+    "stops",
+    "trips",
+    "dataQuality",
+    "source",
+    "verification",
+    "updatedAt"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Identificador estable. Es también el nombre del archivo."
+    },
+    "sourceId": {
+      "type": "string",
+      "description": "ID original en Rutadirecta. No cambiar."
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Número o nombre corto que la gente usa para pedir la ruta."
+    },
+    "longName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recorrido en palabras: origen - destino."
+    },
+    "sourceSlug": {
+      "type": "string",
+      "description": "Slug original de Rutadirecta, para volver a la fuente."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["bus", "gondola", "cable-tram", "metro", "other"]
+    },
+    "color": {
+      "type": ["string", "null"],
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "Color de la línea en hexadecimal, o null si no hay uno definido."
+    },
+    "operator": {
+      "type": ["string", "null"],
+      "description": "Empresa o concesionario, si se conoce."
+    },
+    "fare": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Tarifa en pesos. null si no está verificada."
+    },
+    "schedule": {
+      "type": ["string", "null"],
+      "description": "Horario en texto libre. null si no está verificado."
+    },
+    "frequency": {
+      "type": ["string", "null"],
+      "description": "Frecuencia aproximada en texto libre. null si no está verificada."
+    },
+    "zone": {
+      "type": "string",
+      "description": "ID de la zona a la que pertenece."
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["outbound", "inbound", "loop", "unknown"]
+    },
+    "path": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Trazado de la ruta como pares [latitud, longitud], en orden.",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "bounds": {
+      "type": ["array", "null"],
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[latMin, lngMin, latMax, lngMax] para encuadrar el mapa.",
+      "items": {
+        "type": "number"
+      }
+    },
+    "lengthMeters": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stops": {
+      "type": "array",
+      "description": "Puntos de referencia para subir o bajar, en orden de recorrido. No son necesariamente paradas oficiales: en Tampico y Madero suelen ser esquinas o negocios.",
+      "items": {
+        "$ref": "#/$defs/stop"
+      }
+    },
+    "boardingNotes": {
+      "type": ["string", "null"],
+      "description": "Cómo se toma la ruta en la práctica: dónde para, si hay paradas señalizadas o si se aborda en cualquier esquina. null si no se ha documentado."
+    },
+    "trips": {
+      "type": "array",
+      "description": "Viajes por sentido, si la fuente los trae.",
+      "items": {
+        "$ref": "#/$defs/trip"
+      }
+    },
+    "dataQuality": {
+      "type": "object",
+      "required": ["geometry", "stops", "schedule", "fare"],
+      "properties": {
+        "geometry": {
+          "type": "string",
+          "enum": ["from-source", "curated", "missing"]
+        },
+        "stops": {
+          "type": "string",
+          "enum": ["from-source", "curated", "missing"]
+        },
+        "schedule": {
+          "type": "string",
+          "enum": ["from-source", "curated", "missing"]
+        },
+        "fare": {
+          "type": "string",
+          "enum": ["from-source", "curated", "missing"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "url", "retrievedAt"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": ["status", "date", "by", "notes"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unverified", "partial", "verified", "outdated"]
+        },
+        "date": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "by": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas libres para humanos o IA. No sustituyen los campos estructurados."
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "$defs": {
+    "stop": {
+      "type": "object",
+      "required": ["name", "lat", "lng"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Cómo se reconoce el punto en la calle: \"Av. Hidalgo y Calle 13\", \"Soriana\", \"frente a la plaza\"."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["corner", "landmark", "formal", "terminal"],
+          "description": "corner = esquina o cruce; landmark = negocio o lugar conocido; formal = parada señalizada; terminal = base o extremo de la ruta."
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "trip": {
+      "type": "object",
+      "required": ["headsign", "stops"],
+      "properties": {
+        "headsign": {
+          "type": "string"
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stop"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

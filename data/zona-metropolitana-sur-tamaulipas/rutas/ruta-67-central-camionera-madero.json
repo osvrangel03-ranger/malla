@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-67-central-camionera-madero",
+  "sourceId": "3191",
+  "shortName": "67",
+  "longName": "Central Camionera - Madero",
+  "sourceSlug": "ruta-67-central-camionera-madero.4vS",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.25045,
+      -97.85804
+    ],
+    [
+      22.24652,
+      -97.85752
+    ],
+    [
+      22.24533,
+      -97.8552
+    ],
+    [
+      22.24708,
+      -97.8551
+    ],
+    [
+      22.24817,
+      -97.85458
+    ],
+    [
+      22.2503,
+      -97.85484
+    ],
+    [
+      22.24976,
+      -97.85385
+    ],
+    [
+      22.24976,
+      -97.85385
+    ],
+    [
+      22.24809,
+      -97.85363
+    ],
+    [
+      22.24653,
+      -97.85063
+    ],
+    [
+      22.24721,
+      -97.85021
+    ],
+    [
+      22.24388,
+      -97.84402
+    ],
+    [
+      22.24535,
+      -97.84318
+    ],
+    [
+      22.24747,
+      -97.84182
+    ],
+    [
+      22.24819,
+      -97.8414
+    ],
+    [
+      22.24733,
+      -97.83988
+    ],
+    [
+      22.2481,
+      -97.83944
+    ],
+    [
+      22.2481,
+      -97.83944
+    ],
+    [
+      22.24723,
+      -97.83794
+    ],
+    [
+      22.24444,
+      -97.83972
+    ],
+    [
+      22.24601,
+      -97.84276
+    ],
+    [
+      22.24535,
+      -97.84318
+    ],
+    [
+      22.24388,
+      -97.84402
+    ],
+    [
+      22.24721,
+      -97.85021
+    ],
+    [
+      22.24653,
+      -97.85063
+    ],
+    [
+      22.24809,
+      -97.85363
+    ],
+    [
+      22.24976,
+      -97.85385
+    ],
+    [
+      22.24976,
+      -97.85385
+    ],
+    [
+      22.2503,
+      -97.85484
+    ],
+    [
+      22.24817,
+      -97.85458
+    ],
+    [
+      22.24708,
+      -97.8551
+    ],
+    [
+      22.24536,
+      -97.85525
+    ],
+    [
+      22.24655,
+      -97.85751
+    ],
+    [
+      22.25043,
+      -97.8581
+    ]
+  ],
+  "bounds": [
+    22.24388,
+    -97.8581,
+    22.25045,
+    -97.83794
+  ],
+  "lengthMeters": 7513,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-67-central-camionera-madero.4vS",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

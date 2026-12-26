@@ -1,0 +1,267 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-95a-altamira-santa-amalia-felipe-carrillo-puerto-por-colonia-mexico",
+  "sourceId": "3224",
+  "shortName": "95A",
+  "longName": "Altamira - Santa Amalia - Felipe Carrillo Puerto por Colonia México",
+  "sourceSlug": "ruta-95a-altamira-santa-amalia-felipe-carrillo-puerto-por-colonia-mexico.4w1",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.39713,
+      -97.93781
+    ],
+    [
+      22.39689,
+      -97.93686
+    ],
+    [
+      22.39778,
+      -97.93667
+    ],
+    [
+      22.39802,
+      -97.93795
+    ],
+    [
+      22.40347,
+      -97.93744
+    ],
+    [
+      22.40554,
+      -97.93724
+    ],
+    [
+      22.41761,
+      -97.94223
+    ],
+    [
+      22.41796,
+      -97.9422
+    ],
+    [
+      22.41815,
+      -97.94201
+    ],
+    [
+      22.41813,
+      -97.94169
+    ],
+    [
+      22.41352,
+      -97.93763
+    ],
+    [
+      22.41368,
+      -97.93744
+    ],
+    [
+      22.41898,
+      -97.94216
+    ],
+    [
+      22.42083,
+      -97.9438
+    ],
+    [
+      22.42422,
+      -97.94657
+    ],
+    [
+      22.42767,
+      -97.95114
+    ],
+    [
+      22.43933,
+      -97.96731
+    ],
+    [
+      22.43949,
+      -97.96757
+    ],
+    [
+      22.43936,
+      -97.96764
+    ],
+    [
+      22.4354,
+      -97.9622
+    ],
+    [
+      22.43416,
+      -97.96323
+    ],
+    [
+      22.43417,
+      -97.96364
+    ],
+    [
+      22.43155,
+      -97.96404
+    ],
+    [
+      22.43197,
+      -97.96786
+    ],
+    [
+      22.43372,
+      -97.96756
+    ],
+    [
+      22.43383,
+      -97.96835
+    ],
+    [
+      22.43372,
+      -97.96756
+    ],
+    [
+      22.43197,
+      -97.96786
+    ],
+    [
+      22.42927,
+      -97.96822
+    ],
+    [
+      22.42927,
+      -97.96822
+    ],
+    [
+      22.42898,
+      -97.96586
+    ],
+    [
+      22.42815,
+      -97.96599
+    ],
+    [
+      22.42785,
+      -97.96395
+    ],
+    [
+      22.43055,
+      -97.96371
+    ],
+    [
+      22.43148,
+      -97.96356
+    ],
+    [
+      22.43155,
+      -97.96404
+    ],
+    [
+      22.43417,
+      -97.96364
+    ],
+    [
+      22.43416,
+      -97.96323
+    ],
+    [
+      22.4354,
+      -97.9622
+    ],
+    [
+      22.43106,
+      -97.9561
+    ],
+    [
+      22.42864,
+      -97.9565
+    ],
+    [
+      22.42902,
+      -97.95598
+    ],
+    [
+      22.43082,
+      -97.95564
+    ],
+    [
+      22.42938,
+      -97.95337
+    ],
+    [
+      22.42448,
+      -97.9547
+    ],
+    [
+      22.42321,
+      -97.95168
+    ],
+    [
+      22.41678,
+      -97.9526
+    ],
+    [
+      22.41615,
+      -97.9453
+    ],
+    [
+      22.41591,
+      -97.94528
+    ],
+    [
+      22.41549,
+      -97.94136
+    ],
+    [
+      22.40554,
+      -97.93724
+    ],
+    [
+      22.40347,
+      -97.93744
+    ],
+    [
+      22.39802,
+      -97.93795
+    ],
+    [
+      22.39778,
+      -97.93667
+    ],
+    [
+      22.39689,
+      -97.93686
+    ]
+  ],
+  "bounds": [
+    22.39689,
+    -97.96835,
+    22.43949,
+    -97.93667
+  ],
+  "lengthMeters": 18346,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-95a-altamira-santa-amalia-felipe-carrillo-puerto-por-colonia-mexico.4w1",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

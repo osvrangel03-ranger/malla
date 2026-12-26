@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-89a-altamira-tampiquito-por-soriana",
+  "sourceId": "3215",
+  "shortName": "89A",
+  "longName": "Altamira - Tampiquito por Soriana",
+  "sourceSlug": "ruta-89a-altamira-tampiquito-por-soriana.4vr",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.41213,
+      -97.92128
+    ],
+    [
+      22.41225,
+      -97.92228
+    ],
+    [
+      22.40937,
+      -97.92268
+    ],
+    [
+      22.40925,
+      -97.92171
+    ],
+    [
+      22.40031,
+      -97.92292
+    ],
+    [
+      22.39947,
+      -97.92318
+    ],
+    [
+      22.39746,
+      -97.92904
+    ],
+    [
+      22.39713,
+      -97.92962
+    ],
+    [
+      22.39464,
+      -97.93185
+    ],
+    [
+      22.39449,
+      -97.93247
+    ],
+    [
+      22.3953,
+      -97.93337
+    ],
+    [
+      22.39558,
+      -97.93419
+    ],
+    [
+      22.39574,
+      -97.9353
+    ],
+    [
+      22.39745,
+      -97.93493
+    ],
+    [
+      22.39762,
+      -97.93578
+    ],
+    [
+      22.3967,
+      -97.93599
+    ],
+    [
+      22.39691,
+      -97.93692
+    ],
+    [
+      22.39691,
+      -97.93692
+    ],
+    [
+      22.39676,
+      -97.936
+    ],
+    [
+      22.39652,
+      -97.93462
+    ],
+    [
+      22.3962,
+      -97.93316
+    ],
+    [
+      22.39533,
+      -97.93338
+    ],
+    [
+      22.39505,
+      -97.933
+    ],
+    [
+      22.39481,
+      -97.93268
+    ],
+    [
+      22.39457,
+      -97.93251
+    ],
+    [
+      22.39449,
+      -97.93247
+    ],
+    [
+      22.39464,
+      -97.93185
+    ],
+    [
+      22.39713,
+      -97.92962
+    ],
+    [
+      22.39748,
+      -97.92838
+    ],
+    [
+      22.39765,
+      -97.92749
+    ],
+    [
+      22.39733,
+      -97.92525
+    ],
+    [
+      22.39764,
+      -97.924
+    ],
+    [
+      22.39839,
+      -97.92278
+    ],
+    [
+      22.39937,
+      -97.92175
+    ],
+    [
+      22.39962,
+      -97.92197
+    ],
+    [
+      22.39976,
+      -97.92234
+    ],
+    [
+      22.39953,
+      -97.92322
+    ],
+    [
+      22.40031,
+      -97.92292
+    ],
+    [
+      22.40925,
+      -97.92171
+    ],
+    [
+      22.40937,
+      -97.92268
+    ],
+    [
+      22.41225,
+      -97.92228
+    ]
+  ],
+  "bounds": [
+    22.39449,
+    -97.93692,
+    22.41225,
+    -97.92128
+  ],
+  "lengthMeters": 7222,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-89a-altamira-tampiquito-por-soriana.4vr",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

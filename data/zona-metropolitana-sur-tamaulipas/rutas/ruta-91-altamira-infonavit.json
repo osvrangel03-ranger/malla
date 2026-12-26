@@ -1,0 +1,195 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-91-altamira-infonavit",
+  "sourceId": "3218",
+  "shortName": "91",
+  "longName": "Altamira - Infonavit",
+  "sourceSlug": "ruta-91-altamira-infonavit.4vu",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.39691,
+      -97.93689
+    ],
+    [
+      22.39673,
+      -97.93596
+    ],
+    [
+      22.39276,
+      -97.93672
+    ],
+    [
+      22.39312,
+      -97.93865
+    ],
+    [
+      22.39024,
+      -97.93919
+    ],
+    [
+      22.39055,
+      -97.94151
+    ],
+    [
+      22.39084,
+      -97.94352
+    ],
+    [
+      22.39059,
+      -97.94411
+    ],
+    [
+      22.38932,
+      -97.94428
+    ],
+    [
+      22.3896,
+      -97.9477
+    ],
+    [
+      22.38794,
+      -97.94792
+    ],
+    [
+      22.38805,
+      -97.94897
+    ],
+    [
+      22.3875,
+      -97.949
+    ],
+    [
+      22.3874,
+      -97.9479
+    ],
+    [
+      22.38567,
+      -97.94803
+    ],
+    [
+      22.38567,
+      -97.94746
+    ],
+    [
+      22.38578,
+      -97.94703
+    ],
+    [
+      22.38578,
+      -97.94711
+    ],
+    [
+      22.38619,
+      -97.94719
+    ],
+    [
+      22.38782,
+      -97.94699
+    ],
+    [
+      22.38774,
+      -97.946
+    ],
+    [
+      22.38767,
+      -97.94524
+    ],
+    [
+      22.3876,
+      -97.94448
+    ],
+    [
+      22.38798,
+      -97.94447
+    ],
+    [
+      22.38861,
+      -97.94435
+    ],
+    [
+      22.38932,
+      -97.94428
+    ],
+    [
+      22.39059,
+      -97.94411
+    ],
+    [
+      22.39084,
+      -97.94352
+    ],
+    [
+      22.39055,
+      -97.94151
+    ],
+    [
+      22.39018,
+      -97.93829
+    ],
+    [
+      22.39184,
+      -97.93791
+    ],
+    [
+      22.39168,
+      -97.93695
+    ],
+    [
+      22.39178,
+      -97.93602
+    ],
+    [
+      22.39266,
+      -97.9358
+    ],
+    [
+      22.39494,
+      -97.93536
+    ],
+    [
+      22.39529,
+      -97.93728
+    ],
+    [
+      22.39694,
+      -97.9369
+    ]
+  ],
+  "bounds": [
+    22.38567,
+    -97.949,
+    22.39694,
+    -97.93536
+  ],
+  "lengthMeters": 5425,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-91-altamira-infonavit.4vu",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-81-golfo",
+  "sourceId": "3205",
+  "shortName": "81",
+  "longName": "Golfo",
+  "sourceSlug": "ruta-81-golfo.4vg",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.22638,
+      -97.83941
+    ],
+    [
+      22.22679,
+      -97.84048
+    ],
+    [
+      22.22605,
+      -97.8403
+    ],
+    [
+      22.22387,
+      -97.84149
+    ],
+    [
+      22.2235,
+      -97.84061
+    ],
+    [
+      22.22272,
+      -97.84104
+    ],
+    [
+      22.22235,
+      -97.84017
+    ],
+    [
+      22.2145,
+      -97.84428
+    ],
+    [
+      22.21402,
+      -97.84554
+    ],
+    [
+      22.21381,
+      -97.84572
+    ],
+    [
+      22.21457,
+      -97.84736
+    ],
+    [
+      22.21055,
+      -97.84945
+    ],
+    [
+      22.21211,
+      -97.85287
+    ],
+    [
+      22.21184,
+      -97.85304
+    ],
+    [
+      22.21227,
+      -97.85484
+    ],
+    [
+      22.21245,
+      -97.8558
+    ],
+    [
+      22.2132,
+      -97.85753
+    ],
+    [
+      22.2132,
+      -97.85753
+    ],
+    [
+      22.21561,
+      -97.8563
+    ],
+    [
+      22.21444,
+      -97.8537
+    ],
+    [
+      22.21371,
+      -97.85205
+    ],
+    [
+      22.21306,
+      -97.85058
+    ],
+    [
+      22.21218,
+      -97.84866
+    ],
+    [
+      22.21457,
+      -97.84736
+    ],
+    [
+      22.21381,
+      -97.84572
+    ],
+    [
+      22.21402,
+      -97.84554
+    ],
+    [
+      22.2145,
+      -97.84428
+    ],
+    [
+      22.22235,
+      -97.84017
+    ],
+    [
+      22.22272,
+      -97.84104
+    ],
+    [
+      22.2235,
+      -97.84061
+    ],
+    [
+      22.22387,
+      -97.84149
+    ],
+    [
+      22.22605,
+      -97.8403
+    ],
+    [
+      22.22673,
+      -97.84045
+    ],
+    [
+      22.22637,
+      -97.83938
+    ]
+  ],
+  "bounds": [
+    22.21055,
+    -97.85753,
+    22.22679,
+    -97.83938
+  ],
+  "lengthMeters": 7070,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-81-golfo.4vg",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

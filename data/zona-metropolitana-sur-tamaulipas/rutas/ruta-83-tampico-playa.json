@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-83-tampico-playa",
+  "sourceId": "3207",
+  "shortName": "83",
+  "longName": "Tampico - Playa",
+  "sourceSlug": "ruta-83-tampico-playa.4vi",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.27516,
+      -97.79428
+    ],
+    [
+      22.27471,
+      -97.79583
+    ],
+    [
+      22.27411,
+      -97.80002
+    ],
+    [
+      22.27387,
+      -97.80131
+    ],
+    [
+      22.26974,
+      -97.80937
+    ],
+    [
+      22.26712,
+      -97.81433
+    ],
+    [
+      22.25192,
+      -97.83226
+    ],
+    [
+      22.24916,
+      -97.83544
+    ],
+    [
+      22.23957,
+      -97.84151
+    ],
+    [
+      22.23778,
+      -97.84267
+    ],
+    [
+      22.2301,
+      -97.8455
+    ],
+    [
+      22.22154,
+      -97.84866
+    ],
+    [
+      22.21693,
+      -97.85043
+    ],
+    [
+      22.21526,
+      -97.85123
+    ],
+    [
+      22.21641,
+      -97.85375
+    ],
+    [
+      22.21246,
+      -97.85588
+    ],
+    [
+      22.21246,
+      -97.85588
+    ],
+    [
+      22.21188,
+      -97.85306
+    ],
+    [
+      22.21526,
+      -97.85123
+    ],
+    [
+      22.21693,
+      -97.85043
+    ],
+    [
+      22.22154,
+      -97.84866
+    ],
+    [
+      22.2301,
+      -97.8455
+    ],
+    [
+      22.23778,
+      -97.84267
+    ],
+    [
+      22.23957,
+      -97.84151
+    ],
+    [
+      22.24916,
+      -97.83544
+    ],
+    [
+      22.25192,
+      -97.83226
+    ],
+    [
+      22.26712,
+      -97.81433
+    ],
+    [
+      22.26974,
+      -97.80937
+    ],
+    [
+      22.27387,
+      -97.80131
+    ],
+    [
+      22.27411,
+      -97.80002
+    ],
+    [
+      22.27472,
+      -97.79594
+    ],
+    [
+      22.27515,
+      -97.79423
+    ]
+  ],
+  "bounds": [
+    22.21188,
+    -97.85588,
+    22.27516,
+    -97.79423
+  ],
+  "lengthMeters": 20200,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-83-tampico-playa.4vi",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

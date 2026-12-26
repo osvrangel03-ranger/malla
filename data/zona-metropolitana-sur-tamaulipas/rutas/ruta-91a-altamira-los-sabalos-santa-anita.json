@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-91a-altamira-los-sabalos-santa-anita",
+  "sourceId": "3219",
+  "shortName": "91A",
+  "longName": "Altamira - Los Sábalos - Santa Anita",
+  "sourceSlug": "ruta-91a-altamira-los-sabalos-santa-anita.4vv",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.39692,
+      -97.93691
+    ],
+    [
+      22.39677,
+      -97.93593
+    ],
+    [
+      22.39276,
+      -97.93671
+    ],
+    [
+      22.39312,
+      -97.93864
+    ],
+    [
+      22.39024,
+      -97.93919
+    ],
+    [
+      22.39064,
+      -97.94177
+    ],
+    [
+      22.39089,
+      -97.94352
+    ],
+    [
+      22.39068,
+      -97.94404
+    ],
+    [
+      22.3904,
+      -97.94413
+    ],
+    [
+      22.39091,
+      -97.9491
+    ],
+    [
+      22.39044,
+      -97.94943
+    ],
+    [
+      22.39155,
+      -97.95112
+    ],
+    [
+      22.39243,
+      -97.95043
+    ],
+    [
+      22.39482,
+      -97.95019
+    ],
+    [
+      22.39542,
+      -97.94923
+    ],
+    [
+      22.39534,
+      -97.94864
+    ],
+    [
+      22.39452,
+      -97.94752
+    ],
+    [
+      22.39256,
+      -97.94772
+    ],
+    [
+      22.39285,
+      -97.95037
+    ],
+    [
+      22.39285,
+      -97.95037
+    ],
+    [
+      22.39256,
+      -97.94772
+    ],
+    [
+      22.39452,
+      -97.94752
+    ],
+    [
+      22.39534,
+      -97.94864
+    ],
+    [
+      22.39542,
+      -97.94923
+    ],
+    [
+      22.39482,
+      -97.95019
+    ],
+    [
+      22.39243,
+      -97.95043
+    ],
+    [
+      22.39155,
+      -97.95112
+    ],
+    [
+      22.39044,
+      -97.94943
+    ],
+    [
+      22.39091,
+      -97.9491
+    ],
+    [
+      22.3904,
+      -97.94413
+    ],
+    [
+      22.39068,
+      -97.94404
+    ],
+    [
+      22.39089,
+      -97.94352
+    ],
+    [
+      22.39064,
+      -97.94177
+    ],
+    [
+      22.39022,
+      -97.93829
+    ],
+    [
+      22.39183,
+      -97.93792
+    ],
+    [
+      22.3917,
+      -97.93688
+    ],
+    [
+      22.39175,
+      -97.93601
+    ],
+    [
+      22.39496,
+      -97.93539
+    ],
+    [
+      22.39525,
+      -97.93726
+    ],
+    [
+      22.39692,
+      -97.93689
+    ],
+    [
+      22.39677,
+      -97.93593
+    ]
+  ],
+  "bounds": [
+    22.39022,
+    -97.95112,
+    22.39692,
+    -97.93539
+  ],
+  "lengthMeters": 7482,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-91a-altamira-los-sabalos-santa-anita.4vv",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

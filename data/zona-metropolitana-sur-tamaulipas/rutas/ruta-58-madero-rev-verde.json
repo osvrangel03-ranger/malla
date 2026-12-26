@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-58-madero-rev-verde",
+  "sourceId": "3182",
+  "shortName": "58",
+  "longName": "Madero - Rev. Verde",
+  "sourceSlug": "ruta-58-madero-rev-verde.4vH",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.30294,
+      -97.86651
+    ],
+    [
+      22.30257,
+      -97.86419
+    ],
+    [
+      22.30272,
+      -97.86408
+    ],
+    [
+      22.30496,
+      -97.85761
+    ],
+    [
+      22.2925,
+      -97.8525
+    ],
+    [
+      22.29219,
+      -97.85291
+    ],
+    [
+      22.2806,
+      -97.84818
+    ],
+    [
+      22.26423,
+      -97.84146
+    ],
+    [
+      22.25985,
+      -97.84316
+    ],
+    [
+      22.2588,
+      -97.8437
+    ],
+    [
+      22.25099,
+      -97.83604
+    ],
+    [
+      22.25046,
+      -97.83668
+    ],
+    [
+      22.24978,
+      -97.83736
+    ],
+    [
+      22.2494,
+      -97.83662
+    ],
+    [
+      22.24992,
+      -97.83609
+    ],
+    [
+      22.24992,
+      -97.83609
+    ],
+    [
+      22.25295,
+      -97.8391
+    ],
+    [
+      22.2533,
+      -97.83865
+    ],
+    [
+      22.25339,
+      -97.83855
+    ],
+    [
+      22.25343,
+      -97.83847
+    ],
+    [
+      22.2588,
+      -97.8437
+    ],
+    [
+      22.25985,
+      -97.84316
+    ],
+    [
+      22.26423,
+      -97.84146
+    ],
+    [
+      22.27933,
+      -97.84731
+    ],
+    [
+      22.29146,
+      -97.85199
+    ],
+    [
+      22.2925,
+      -97.8525
+    ],
+    [
+      22.30496,
+      -97.85761
+    ],
+    [
+      22.30261,
+      -97.86425
+    ],
+    [
+      22.30295,
+      -97.86653
+    ]
+  ],
+  "bounds": [
+    22.2494,
+    -97.86653,
+    22.30496,
+    -97.83604
+  ],
+  "lengthMeters": 15798,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-58-madero-rev-verde.4vH",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/route.schema.json",
+  "id": "ruta-65-aguila",
+  "sourceId": "3189",
+  "shortName": "65",
+  "longName": "Águila",
+  "sourceSlug": "ruta-65-aguila.4vQ",
+  "type": "bus",
+  "color": null,
+  "operator": null,
+  "fare": null,
+  "schedule": null,
+  "frequency": null,
+  "zone": "zona-metropolitana-sur-tamaulipas",
+  "direction": "unknown",
+  "path": [
+    [
+      22.2134,
+      -97.85795
+    ],
+    [
+      22.21284,
+      -97.85669
+    ],
+    [
+      22.2168,
+      -97.85458
+    ],
+    [
+      22.22062,
+      -97.86322
+    ],
+    [
+      22.22101,
+      -97.86329
+    ],
+    [
+      22.2235,
+      -97.86342
+    ],
+    [
+      22.22666,
+      -97.86475
+    ],
+    [
+      22.24477,
+      -97.87216
+    ],
+    [
+      22.24708,
+      -97.87344
+    ],
+    [
+      22.24946,
+      -97.87473
+    ],
+    [
+      22.2552,
+      -97.87645
+    ],
+    [
+      22.25524,
+      -97.87359
+    ],
+    [
+      22.25619,
+      -97.87358
+    ],
+    [
+      22.25619,
+      -97.87358
+    ],
+    [
+      22.25723,
+      -97.87399
+    ],
+    [
+      22.25725,
+      -97.87666
+    ],
+    [
+      22.2552,
+      -97.87645
+    ],
+    [
+      22.24946,
+      -97.87473
+    ],
+    [
+      22.24708,
+      -97.87344
+    ],
+    [
+      22.24477,
+      -97.87216
+    ],
+    [
+      22.22666,
+      -97.86475
+    ],
+    [
+      22.2235,
+      -97.86342
+    ],
+    [
+      22.22101,
+      -97.86329
+    ],
+    [
+      22.21949,
+      -97.86278
+    ],
+    [
+      22.21717,
+      -97.85754
+    ],
+    [
+      22.21399,
+      -97.8593
+    ],
+    [
+      22.21284,
+      -97.85669
+    ]
+  ],
+  "bounds": [
+    22.21284,
+    -97.87666,
+    22.25725,
+    -97.85458
+  ],
+  "lengthMeters": 12271,
+  "stops": [],
+  "boardingNotes": null,
+  "trips": [],
+  "dataQuality": {
+    "geometry": "from-source",
+    "stops": "missing",
+    "schedule": "missing",
+    "fare": "missing"
+  },
+  "source": {
+    "name": "Rutadirecta",
+    "url": "https://rutadirecta.com/city/tampico.tamaulipas/route/ruta-65-aguila.4vQ",
+    "retrievedAt": "2026-12-14",
+    "note": "Datos de referencia. Verificar con el operador antes de publicar."
+  },
+  "verification": {
+    "status": "unverified",
+    "date": null,
+    "by": null,
+    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+  },
+  "updatedAt": "2026-12-14"
+}

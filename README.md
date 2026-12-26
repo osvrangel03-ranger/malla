@@ -36,25 +36,49 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Fase 0 — Diseño y alcance.** Todavía **no hay código de la aplicación**. Este
-repositorio por ahora contiene la visión, el alcance y la documentación de arranque.
+**Fase 1 — Malla Rutas.** La PWA ya existe en [`app/`](app/): navegador de las 140
+rutas de Tampico, Ciudad Madero y Altamira, con búsqueda, detalle, mapa esquemático,
+guardadas y “¿Dónde me bajo?”. No tiene backend ni cuentas.
 
-El arranque se planea para **Tampico, Tamaulipas, México**, creciendo barrio por barrio.
+La interfaz ya viste el **shell completo de Malla**: barra inferior Feed · Grupos ·
+Marketplace · Perfil y menú lateral de herramientas. Solo Rutas está activa; lo demás
+se muestra como “En proceso” con una explicación, sin botones muertos. El Feed abre
+con publicaciones de muestra de Malla —arte propio y enlaces reales— sin métricas
+inventadas.
+
+Sigue siendo un **prototipo con datos en revisión**: la fuente solo publica geometría,
+así que las referencias de bajada y los horarios se están levantando a mano para 14 rutas
+prioritarias. La tarifa se deja fuera hasta tener un dato confiable, porque cambia según
+la ruta y la zona.
+
+El arranque es **Tampico, Tamaulipas, México**, creciendo barrio por barrio.
+
+### Probar el prototipo
+
+```bash
+cd app
+bun install
+bun run dev
+```
+
+Instrucciones completas en [`app/README.md`](app/README.md). Los datos se editan en
+[`data/`](data/README.md) y se validan con `node scripts/validate.mjs`.
 
 ## Hoja de ruta
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 0 | Visión, alcance y decisiones abiertas | En curso |
-| 1 | MVP: identidad por ciudad, publicaciones con texto/foto, feed local cronológico, reacciones, moderación y marketplace v1 | Planeado |
-| 2 | Mensajería 1:1, reputación de vendedores, historias, páginas y grupos locales | Futuro |
-| 3 | Mesh por Bluetooth, apps nativas, federación multi-ciudad | Exploratorio |
+| 0 | Visión, alcance y decisiones abiertas | Hecho |
+| 1 | **Malla Rutas**: 140 rutas, búsqueda, detalle, mapa, guardadas, offline, “¿dónde me bajo?” y referencias de 10–15 líneas | Prototipo funcional |
+| 2 | Marketplace, mensajes 1:1, verificación por teléfono y reputación de vendedores | Futuro, con comunidad y financiamiento |
+| 3 | Otras zonas, temas, apps nativas, federación multi-ciudad | Exploratorio |
 
 Detalle completo en [`docs/VISION-Y-ALCANCE.md`](docs/VISION-Y-ALCANCE.md).
 
 ## Qué **no** es esto (todavía)
 
-- No es una app lista para instalar.
+- No es una app oficial de transporte ni de ningún ayuntamiento.
+- No es una app lista para publicar: los datos de rutas están en revisión.
 - No pretende reemplazar a WhatsApp ni competir contra su efecto de red global.
 - No usa mallas Bluetooth como base (es una idea exploratoria de largo plazo).
 
