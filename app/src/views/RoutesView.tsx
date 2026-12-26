@@ -3,7 +3,7 @@ import type { RouteIndex, RouteIndexEntry } from '../types';
 import { formatDate, formatKm, formatNumber, normalizeText } from '../lib/format';
 import { routeColor } from '../lib/colors';
 import { hrefFor } from '../lib/router';
-import { ChevronRightIcon, CloseIcon, SearchIcon } from '../components/Icons';
+import { ChevronRightIcon, CloseIcon, PinIcon, SearchIcon } from '../components/Icons';
 import { RouteCard } from '../components/RouteCard';
 import { RouteGlyph } from '../components/RouteGlyph';
 import { EmptyState, SectionHeader } from '../components/ui';
@@ -64,6 +64,15 @@ export function RoutesView({ index }: RoutesViewProps) {
           {formatNumber(index.routes.length)} rutas · Tampico, Ciudad Madero y Altamira
         </p>
       </header>
+
+      <a className="trip-cta" href={hrefFor({ name: 'trip' })}>
+        <PinIcon size={22} />
+        <span>
+          <strong>¿Cómo llego?</strong>
+          <small>Marca de dónde sales y a dónde vas</small>
+        </span>
+        <ChevronRightIcon size={18} />
+      </a>
 
       <label className="search-shell">
         <SearchIcon size={19} />

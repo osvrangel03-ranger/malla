@@ -17,4 +17,13 @@ await fs.mkdir(path.dirname(DEST), { recursive: true });
 await fs.cp(SOURCE, DEST, { recursive: true });
 
 const index = JSON.parse(await fs.readFile(path.join(DEST, 'index.json'), 'utf8'));
+// Todos los trazados juntos: lo usa “¿Cómo llego?” para comparar las rutas de una vez.
+const paths = await Promise.all(
+  index.routes.map(async (route) => {
+    const detail = JSON.parse(await fs.readFile(path.join(DEST, route.file), 'utf8'));
+    return { id: route.id, path: detail.path };
+  }),
+);
+await fs.writeFile(path.join(DEST, 'trazados.json'), JSON.stringify(paths));
+
 console.log(`Datos sincronizados: ${index.routes.length} rutas -> public/data`);

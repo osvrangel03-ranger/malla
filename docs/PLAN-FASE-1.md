@@ -2,6 +2,10 @@
 
 > Revisado el 2026-12-14. El prototipo ya está construido en [`app/`](../app/README.md);
 > falta la verificación de campo de los datos.
+>
+> **Cambios del 2026-12-26:** el mapa de calles pasó a ser la vista principal y el esquema
+> quedó como respaldo sin conexión; existe “¿Cómo llego?” para rutas directas; ya no se
+> levantan puntos de referencia. Donde este plan diga otra cosa, manda `PROGRESO.md`.
 
 ## 0. La decisión
 

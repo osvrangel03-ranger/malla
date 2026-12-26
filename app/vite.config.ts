@@ -29,8 +29,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#f2f0ea',
-        background_color: '#f2f0ea',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         categories: ['travel', 'navigation'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -44,10 +44,27 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,json,webmanifest,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,ico,json,webmanifest,woff2}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        // Solo se guarda lo que la persona ya vio: no se descargan zonas por adelantado.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/tiles\.openfreemap\.org\/planet$/,
+            handler: 'NetworkFirst',
+            options: { cacheName: 'mapa-indice', networkTimeoutSeconds: 4 },
+          },
+          {
+            urlPattern: /^https:\/\/tiles\.openfreemap\.org\/(planet\/|fonts\/)/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'mapa-calles',
+              expiration: { maxEntries: 500, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),

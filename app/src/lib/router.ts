@@ -9,6 +9,7 @@ export type AppRoute =
   | { name: 'detail'; id: string }
   | { name: 'dropoff'; id: string }
   | { name: 'map' }
+  | { name: 'trip' }
   | { name: 'saved' }
   | { name: 'news' };
 
@@ -30,6 +31,8 @@ export function parseHash(hash: string): AppRoute {
       return id ? { name: 'detail', id } : { name: 'routes' };
     case 'bajada':
       return id ? { name: 'dropoff', id } : { name: 'routes' };
+    case 'viaje':
+      return { name: 'trip' };
     case 'mapa':
       return { name: 'map' };
     case 'guardadas':
@@ -53,6 +56,8 @@ export function toHash(route: AppRoute): string {
       return `#/rutas/${encodeURIComponent(route.id)}`;
     case 'dropoff':
       return `#/bajada/${encodeURIComponent(route.id)}`;
+    case 'trip':
+      return '#/viaje';
     case 'map':
       return '#/mapa';
     case 'saved':

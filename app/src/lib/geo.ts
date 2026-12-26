@@ -143,3 +143,13 @@ export function nearestStop<T extends { lat: number; lng: number }>(
   }
   return best;
 }
+
+/** Rumbo en grados del tramo del trazado donde cae un punto. */
+export function pathBearing(path: LatLng[], segmentIndex: number): number | null {
+  const a = path[segmentIndex];
+  const b = path[segmentIndex + 1];
+  if (!a || !b) return null;
+  const dx = (b[1] - a[1]) * Math.cos(toRadians(a[0]));
+  const dy = b[0] - a[0];
+  return dx === 0 && dy === 0 ? null : (Math.atan2(dx, dy) * 180) / Math.PI;
+}

@@ -7,6 +7,7 @@ import { formatKm } from '../lib/format';
 import { hrefFor } from '../lib/router';
 import { ChevronRightIcon, CloseIcon } from '../components/Icons';
 import { PathCanvas } from '../components/PathCanvas';
+import { StreetMap } from '../components/StreetMap';
 import { ErrorState, LoadingBlock, SectionHeader } from '../components/ui';
 
 type MapViewProps = {
@@ -51,9 +52,22 @@ export function MapView({ index }: MapViewProps) {
     [allPoints],
   );
   const highlightedRoute = routes.find((route) => route.id === highlightId) ?? null;
-  const orderedRoutes = highlightId
-    ? [...routes.filter((route) => route.id !== highlightId), ...routes.filter((route) => route.id === highlightId)]
-    : routes;
+  const mapPaths = useMemo(() => {
+    const ordered = highlightId
+      ? [
+          ...routes.filter((route) => route.id !== highlightId),
+          ...routes.filter((route) => route.id === highlightId),
+        ]
+      : routes;
+    return ordered.map((route) => ({
+      id: route.id,
+      points: route.path,
+      color: routeColor(route),
+      width: highlightId === route.id ? 8 : 4,
+      dimmed: Boolean(highlightId && highlightId !== route.id),
+    }));
+  }, [routes, highlightId]);
+  const toggle = (id: string) => setHighlightId((current) => (current === id ? null : id));
 
   return (
     <div className="view map-view">
@@ -72,18 +86,20 @@ export function MapView({ index }: MapViewProps) {
       ) : projection ? (
         <>
           <div className="zone-map-wrap">
-            <PathCanvas
-              projection={projection}
-              paths={orderedRoutes.map((route) => ({
-                id: route.id,
-                points: route.path,
-                color: routeColor(route),
-                width: highlightId === route.id ? 10 : 5,
-                dimmed: Boolean(highlightId && highlightId !== route.id),
-              }))}
-              labels={CITY_LABELS}
-              onPathClick={(id) => setHighlightId((current) => (current === id ? null : id))}
-              ariaLabel="Mapa esquemático de las rutas destacadas de la zona"
+            <StreetMap
+              paths={mapPaths}
+              view={allPoints}
+              onPathClick={toggle}
+              ariaLabel="Mapa de las rutas destacadas. Toca una línea para resaltarla."
+              sketch={
+                <PathCanvas
+                  projection={projection}
+                  paths={mapPaths}
+                  labels={CITY_LABELS}
+                  onPathClick={toggle}
+                  ariaLabel="Esquema de las rutas destacadas de la zona"
+                />
+              }
             />
           </div>
 
@@ -124,8 +140,8 @@ export function MapView({ index }: MapViewProps) {
           </section>
 
           <p className="footnote">
-            Esquema aproximado, no un mapa oficial. Las líneas muestran el recorrido, no las
-            paradas.
+            Las líneas muestran por dónde pasa cada ruta. Te subes y te bajas donde quieras; el
+            recorrido todavía no está verificado.
           </p>
 
           {highlightedRoute ? (

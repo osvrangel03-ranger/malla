@@ -74,28 +74,26 @@ export function NewsView() {
         <SectionHeader title="Ahora" />
         <div className="news-list">
           <article className="news-item">
-            <span className="news-date">14 dic 2026</span>
-            <h3>Prototipo 0.1</h3>
+            <span className="news-date">26 dic 2026</span>
+            <h3>Mapa con calles y ¿Cómo llego?</h3>
             <p>
-              140 rutas de la zona, búsqueda, detalle, guardadas, mapa esquemático y
-              funcionamiento sin conexión. Los datos vienen de Rutadirecta y están marcados
-              como “en revisión”.
+              Ya se ven calles, edificios y negocios. Marca de dónde sales y a dónde vas para saber
+              qué ruta te sirve, en qué calle subirte y en cuál bajarte.
             </p>
           </article>
           <article className="news-item">
-            <span className="news-date">En curso</span>
-            <h3>Referencias de bajada</h3>
+            <span className="news-date">14 dic 2026</span>
+            <h3>Prototipo 0.1</h3>
             <p>
-              Estamos levantando esquinas y lugares conocidos para 14 rutas. En Tampico y
-              Madero no hay paradas formales: la app calcula el punto más cercano a tu
-              destino.
+              140 rutas de la zona, búsqueda, guardadas y funcionamiento sin conexión. Los datos
+              vienen de Rutadirecta y están marcados como “en revisión”.
             </p>
           </article>
           <article className="news-item">
             <span className="news-date">Próximo</span>
-            <h3>Frecuencia y horario</h3>
+            <h3>Sentido, frecuencia y horario</h3>
             <p>
-              Confirmar en campo cuánto tarda y a qué hora pasa cada ruta. La tarifa se queda
+              Confirmar en campo hacia dónde va, cada cuánto y a qué hora pasa cada ruta. La tarifa se queda
               fuera por ahora: cambia según la ruta y la zona, y no queremos publicar un
               precio que no se cumpla.
             </p>
@@ -150,13 +148,25 @@ export function NewsView() {
           <a href="https://rutadirecta.com/city/tampico.tamaulipas" target="_blank" rel="noreferrer">
             Rutadirecta
           </a>{' '}
-          el {formatDate('2026-12-14')}. La fuente solo publica la geometría; las referencias,
-          la frecuencia y los horarios están en revisión.
+          el {formatDate('2026-12-14')}. La fuente solo publica el recorrido; el
+          sentido, la frecuencia y los horarios están en revisión.
+        </p>
+        <p>
+          El mapa de calles es de{' '}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+            OpenStreetMap
+          </a>{' '}
+          y lo entrega{' '}
+          <a href="https://openfreemap.org" target="_blank" rel="noreferrer">
+            OpenFreeMap
+          </a>
+          . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no
+          le mandamos tu nombre ni tus rutas guardadas.
         </p>
         <p>
           No pedimos cuenta, no usamos cookies de rastreo y no guardamos tu ubicación. Las
-          rutas guardadas viven en este navegador. La app funciona sin conexión después de la
-          primera visita.
+          rutas guardadas viven en este navegador. Las rutas funcionan sin conexión después de
+          la primera visita; las calles, solo en las zonas que ya hayas visto.
         </p>
         <div className="about-links">
           <a href="https://rutadirecta.com/city/tampico.tamaulipas" target="_blank" rel="noreferrer">

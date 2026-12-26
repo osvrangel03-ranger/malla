@@ -1,47 +1,32 @@
 import type { AppRoute } from '../lib/router';
 import { hrefFor } from '../lib/router';
-import { FeedIcon, GroupsIcon, ProfileIcon, TagIcon } from './Icons';
+import { FeedIcon, GroupsIcon, ProfileIcon, RouteIcon, TagIcon } from './Icons';
 
-export type TabName = 'feed' | 'groups' | 'marketplace' | 'profile';
+export type TabName = 'feed' | 'groups' | 'routes' | 'marketplace' | 'profile';
 
-type BottomNavProps = {
-  active?: TabName;
-};
-
-const items: { name: TabName; label: string; href: string }[] = [
-  { name: 'feed', label: 'Feed', href: hrefFor({ name: 'feed' }) },
-  { name: 'groups', label: 'Grupos', href: hrefFor({ name: 'groups' }) },
-  { name: 'marketplace', label: 'Marketplace', href: hrefFor({ name: 'marketplace' }) },
-  { name: 'profile', label: 'Perfil', href: hrefFor({ name: 'profile' }) },
+const items: { name: TabName; label: string; href: string; Icon: typeof FeedIcon }[] = [
+  { name: 'feed', label: 'Feed', href: hrefFor({ name: 'feed' }), Icon: FeedIcon },
+  { name: 'groups', label: 'Grupos', href: hrefFor({ name: 'groups' }), Icon: GroupsIcon },
+  { name: 'routes', label: 'Rutas', href: hrefFor({ name: 'routes' }), Icon: RouteIcon },
+  { name: 'marketplace', label: 'Marketplace', href: hrefFor({ name: 'marketplace' }), Icon: TagIcon },
+  { name: 'profile', label: 'Perfil', href: hrefFor({ name: 'profile' }), Icon: ProfileIcon },
 ];
 
-function NavIcon({ name }: { name: TabName }) {
-  switch (name) {
-    case 'groups':
-      return <GroupsIcon size={22} />;
-    case 'marketplace':
-      return <TagIcon size={22} />;
-    case 'profile':
-      return <ProfileIcon size={22} />;
-    default:
-      return <FeedIcon size={22} />;
-  }
-}
-
-export function BottomNav({ active }: BottomNavProps) {
+export function BottomNav({ active }: { active: TabName }) {
   return (
     <nav className="bottom-nav" aria-label="Navegación principal">
-      {items.map((item) => {
-        const isActive = item.name === active;
+      {items.map(({ name, label, href, Icon }) => {
+        const isActive = name === active;
         return (
           <a
-            key={item.name}
+            key={name}
             className={`nav-item ${isActive ? 'is-active' : ''}`}
-            href={item.href}
+            href={href}
+            aria-label={label}
+            title={label}
             aria-current={isActive ? 'page' : undefined}
           >
-            <NavIcon name={item.name} />
-            <span className="nav-label">{item.label}</span>
+            <Icon size={25} />
           </a>
         );
       })}
@@ -49,7 +34,7 @@ export function BottomNav({ active }: BottomNavProps) {
   );
 }
 
-export function activeTabFor(route: AppRoute): TabName | undefined {
+export function activeTabFor(route: AppRoute): TabName {
   switch (route.name) {
     case 'feed':
     case 'groups':
@@ -57,6 +42,6 @@ export function activeTabFor(route: AppRoute): TabName | undefined {
     case 'profile':
       return route.name;
     default:
-      return undefined;
+      return 'routes';
   }
 }

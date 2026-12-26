@@ -65,11 +65,19 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       hasta el destino (antes, hasta el trazado)
 - [x] La tipografía Archivo se guarda para usarse sin conexión; probado en Edge con el
       servidor apagado
+- [x] **Mapa real (26 dic 2026):** calles con nombre, comercios y edificios 3D con
+      MapLibre y OpenFreeMap/OpenStreetMap, sin clave ni costo. Sin señal quedan las zonas
+      ya vistas o el esquema. Probado en Edge a 390×844, con y sin conexión
+- [x] **“¿Cómo llego?”:** marcas dos puntos y salen las rutas directas (hasta 500 m a pie
+      por lado), con la calle donde subirte y bajarte. Sin transbordos
+- [x] **Rediseño estilo Snapmatic de GTA 6:** foto a sangre, @malla, texto y lugar; barra
+      inferior de solo iconos; tarjetas blancas sobre gris. Las imágenes del feed son vistas
+      reales del mapa (`bun run feed`). Rutas ahora tiene icono en la barra inferior
 
 ## Pendiente
 
-- [ ] Agregar referencias de bajada, horarios y frecuencia a las 14 rutas prioritarias
-      (Rutadirecta no los publica para Tampico; solo trae la geometría)
+- [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
+      los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
 - [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
       que varía por ruta y zona y no muestra un precio incompleto
 - [ ] Verificar trazados con choferes o usuarios de la zona
@@ -114,6 +122,10 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       peor que explicar que varía y pedir confirmarlo con el chofer.
 - **Lo social se conserva en la demo (26 dic 2026, Osvaldo).** Feed, Grupos, Marketplace
       y Perfil siguen visibles como vista previa o “En proceso”.
+- **Aquí no hay paradas (26 dic 2026, Osvaldo).** La gente sube y baja donde quiera; la app
+      habla de calles, nunca de paradas, y el mapa no muestra paraderos.
+- **El mapa de calles es la vista principal** y el esquema queda como respaldo sin señal.
+      Reemplaza la decisión “mapa esquemático primero”.
 
 ## Notas
 

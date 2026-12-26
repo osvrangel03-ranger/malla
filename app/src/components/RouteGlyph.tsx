@@ -34,7 +34,7 @@ export function RouteGlyph({ points, color, className }: RouteGlyphProps) {
         strokeLinejoin="round"
       />
       <circle cx={start[0]} cy={start[1]} r={4.6} fill={color} />
-      <circle cx={end[0]} cy={end[1]} r={4.1} fill="#e9e5db" stroke={color} strokeWidth={2.8} />
+      <circle cx={end[0]} cy={end[1]} r={4.1} fill="#ececef" stroke={color} strokeWidth={2.8} />
     </svg>
   );
 }

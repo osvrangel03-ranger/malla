@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { RouteDetail, RouteIndexEntry } from '../types';
 import { loadRoute } from '../lib/data';
 import { formatDate, formatKm, KIND_LABEL } from '../lib/format';
@@ -7,6 +7,7 @@ import { hrefFor } from '../lib/router';
 import { useSaved } from '../lib/saved';
 import { BookmarkIcon, FlagIcon, PinIcon } from '../components/Icons';
 import { RouteMap } from '../components/RouteMap';
+import { StreetMap } from '../components/StreetMap';
 import {
   ErrorState,
   LoadingBlock,
@@ -41,6 +42,12 @@ export function RouteDetailView({ entry }: RouteDetailViewProps) {
     };
   }, [entry, attempt]);
 
+  const mapPaths = useMemo(
+    () =>
+      route ? [{ id: route.id, points: route.path, color: routeColor(route), width: 6 }] : [],
+    [route],
+  );
+
   if (error) {
     return (
       <div className="view detail-view detail-state">
@@ -72,10 +79,18 @@ export function RouteDetailView({ entry }: RouteDetailViewProps) {
   return (
     <div className="view detail-view">
       <div className="detail-map">
-        <RouteMap
-          route={route}
-          color={color}
-          ariaLabel={`Trazado de la ruta ${route.shortName}`}
+        <StreetMap
+          paths={mapPaths}
+          view={route.path}
+          inPage
+          ariaLabel={`Mapa de la ruta ${route.shortName}`}
+          sketch={
+            <RouteMap
+              route={route}
+              color={color}
+              ariaLabel={`Trazado de la ruta ${route.shortName}`}
+            />
+          }
         />
       </div>
 
@@ -86,7 +101,7 @@ export function RouteDetailView({ entry }: RouteDetailViewProps) {
         </div>
         <h1>{route.longName}</h1>
         <p className="detail-meta">
-          {formatKm(route.lengthMeters)} · {route.path.length} puntos
+          {formatKm(route.lengthMeters)} de recorrido
         </p>
 
         <div className="detail-actions">
@@ -105,22 +120,19 @@ export function RouteDetailView({ entry }: RouteDetailViewProps) {
           </button>
         </div>
 
-        <p className="detail-map-note">Esquema aproximado del recorrido. No es un mapa oficial.</p>
+        <p className="detail-map-note">Recorrido aproximado, sin verificar en campo.</p>
 
         <section className="detail-section">
-          <h2>Cómo se aborda</h2>
+          <h2>Cómo se usa</h2>
           <p>
             {route.boardingNotes ??
-              'En Tampico y Madero no hay paradas formales: pide bajada en la esquina. Si no estás seguro, pregunta al chofer.'}
+              'Aquí no hay paradas: te subes y te bajas donde quieras. Hazle la señal en cualquier punto del recorrido y pide la bajada unos metros antes.'}
           </p>
         </section>
 
-        <section className="detail-section">
-          <div className="detail-section-head">
-            <h2>Puntos de referencia</h2>
-            {route.stops.length > 0 ? <span>{route.stops.length}</span> : null}
-          </div>
-          {route.stops.length > 0 ? (
+        {route.stops.length > 0 ? (
+          <section className="detail-section">
+            <h2>Lugares conocidos en el camino</h2>
             <ol className="stop-list">
               {route.stops.map((stop, index) => (
                 <li key={`${stop.name}-${index}`}>
@@ -132,13 +144,8 @@ export function RouteDetailView({ entry }: RouteDetailViewProps) {
                 </li>
               ))}
             </ol>
-          ) : (
-            <p className="muted">
-              Todavía no hay esquinas ni lugares conocidos levantados para esta ruta. La app
-              calcula el punto más cercano sobre el trazado.
-            </p>
-          )}
-        </section>
+          </section>
+        ) : null}
 
         <section className="detail-section">
           <h2>Datos</h2>

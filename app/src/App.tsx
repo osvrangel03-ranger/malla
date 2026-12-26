@@ -2,18 +2,31 @@ import { useEffect, useState } from 'react';
 import type { RouteIndex } from './types';
 import { clearDataCache, loadIndex } from './lib/data';
 import { hrefFor, useAppRoute } from './lib/router';
+import type { AppRoute } from './lib/router';
 import { activeTabFor, BottomNav } from './components/BottomNav';
 import { ToolNav, toolTabFor } from './components/ToolNav';
 import { Drawer } from './components/Drawer';
-import { ArrowLeftIcon, MenuIcon } from './components/Icons';
+import { ChevronLeftIcon, MenuIcon } from './components/Icons';
 import { ErrorState, LoadingBlock } from './components/ui';
 import { RoutesView } from './views/RoutesView';
 import { RouteDetailView } from './views/RouteDetailView';
 import { DropoffView } from './views/DropoffView';
 import { MapView } from './views/MapView';
+import { TripView } from './views/TripView';
 import { SavedView } from './views/SavedView';
 import { NewsView } from './views/NewsView';
 import { FeedView, GroupsView, MarketplaceView, ProfileView } from './views/SoonView';
+
+const TITLES: Partial<Record<AppRoute['name'], string>> = {
+  groups: 'Grupos',
+  marketplace: 'Marketplace',
+  profile: 'Perfil',
+  routes: 'Rutas de la zona',
+  trip: '¿Cómo llego?',
+  map: 'Mapa',
+  saved: 'Guardadas',
+  news: 'Novedades',
+};
 
 export function App() {
   const route = useAppRoute();
@@ -54,10 +67,8 @@ export function App() {
     route.name === 'groups' ||
     route.name === 'marketplace' ||
     route.name === 'profile';
-  const isToolTab =
-    route.name === 'routes' || route.name === 'map' || route.name === 'saved' || route.name === 'news';
   const isDetail = route.name === 'detail' || route.name === 'dropoff';
-  const toolTab = toolTabFor(route);
+  const toolTab = isDetail || isSocial ? null : toolTabFor(route);
 
   const entry =
     index && (route.name === 'detail' || route.name === 'dropoff')
@@ -68,10 +79,12 @@ export function App() {
     route.name === 'dropoff' && entry
       ? hrefFor({ name: 'detail', id: entry.id })
       : hrefFor({ name: 'routes' });
-  const backLabel = route.name === 'dropoff' ? `Ruta ${entry?.shortName ?? ''}`.trim() : 'Rutas';
-
-  const toolTitle = 'Rutas de la zona';
-
+  const title =
+    route.name === 'dropoff'
+      ? '¿Dónde me bajo?'
+      : route.name === 'detail'
+        ? `Ruta ${entry?.shortName ?? ''}`.trim()
+        : TITLES[route.name];
   const strip = isSocial ? 'Prototipo · en construcción' : 'Prototipo · datos en revisión';
   const routeCount = index ? index.routes.length : null;
 
@@ -83,44 +96,41 @@ export function App() {
     ) : route.name === 'profile' ? (
       <ProfileView />
     ) : (
-      <FeedView index={index} />
+      <FeedView />
     );
 
   return (
-    <div className="app">
+    <div className={`app ${route.name === 'feed' ? '' : 'app--cards'}`}>
       <header className="topbar">
         {isDetail ? (
-          <a className="topbar-back" href={backHref}>
-            <ArrowLeftIcon size={20} />
-            {backLabel}
-          </a>
-        ) : isToolTab ? (
-          <a className="topbar-back" href={hrefFor({ name: 'feed' })}>
-            <ArrowLeftIcon size={20} />
-            {toolTitle}
+          <a className="topbar-button" href={backHref} aria-label="Volver">
+            <ChevronLeftIcon size={24} />
           </a>
         ) : (
-          <div className="topbar-left">
-            <button
-              type="button"
-              className="menu-button"
-              aria-label="Abrir menú de herramientas"
-              aria-expanded={menuOpen}
-              aria-controls="app-menu"
-              onClick={() => setMenuOpen(true)}
-            >
-              <MenuIcon size={22} />
-            </button>
+          <button
+            type="button"
+            className="topbar-button"
+            aria-label="Abrir menú de herramientas"
+            aria-expanded={menuOpen}
+            aria-controls="app-menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            <MenuIcon size={22} />
+          </button>
+        )}
+        <div className="topbar-title">
+          {title ? (
+            <span>{title}</span>
+          ) : (
             <a className="brand" href={hrefFor({ name: 'feed' })}>
               <span className="brand-name">malla</span>
               <span className="brand-dot" aria-hidden="true" />
             </a>
-          </div>
-        )}
-        <span className="topbar-zone">ZMST</span>
+          )}
+          <small>{strip}</small>
+        </div>
       </header>
-      <p className="prototype-strip">{strip}</p>
-      {isToolTab && toolTab ? <ToolNav active={toolTab} /> : null}
+      {toolTab ? <ToolNav active={toolTab} /> : null}
 
       <main className="app-main">
         {isSocial ? (
@@ -151,6 +161,8 @@ export function App() {
           ) : (
             <NotFound />
           )
+        ) : route.name === 'trip' ? (
+          <TripView index={index} />
         ) : route.name === 'map' ? (
           <MapView index={index} />
         ) : route.name === 'saved' ? (

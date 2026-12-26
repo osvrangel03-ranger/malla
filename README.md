@@ -37,17 +37,17 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 ## Estado del proyecto
 
 **Fase 1 — Malla Rutas.** La PWA ya existe en [`app/`](app/): navegador de las 140
-rutas de Tampico, Ciudad Madero y Altamira, con búsqueda, detalle, mapa esquemático,
+rutas de Tampico, Ciudad Madero y Altamira, con búsqueda, detalle, mapa de calles, “¿Cómo llego?”,
 guardadas y “¿Dónde me bajo?”. No tiene backend ni cuentas.
 
-La interfaz ya viste el **shell completo de Malla**: barra inferior Feed · Grupos ·
+La interfaz ya viste el **shell completo de Malla**: barra inferior Feed · Grupos · Rutas ·
 Marketplace · Perfil y menú lateral de herramientas. Solo Rutas está activa; lo demás
 se muestra como “En proceso” con una explicación, sin botones muertos. El Feed abre
 con publicaciones de muestra de Malla —arte propio y enlaces reales— sin métricas
 inventadas.
 
 Sigue siendo un **prototipo con datos en revisión**: la fuente solo publica geometría,
-así que las referencias de bajada y los horarios se están levantando a mano para 14 rutas
+así que el sentido, la frecuencia y los horarios faltan por confirmar en 14 rutas
 prioritarias. La tarifa se deja fuera hasta tener un dato confiable, porque cambia según
 la ruta y la zona.
 

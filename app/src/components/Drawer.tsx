@@ -10,7 +10,7 @@ const TOOLS: Tool[] = [
   {
     id: 'rutas',
     name: 'Rutas de la zona',
-    description: 'Mapa, guardadas y “¿dónde me bajo?”. Sin conexión.',
+    description: 'Mapa con calles, “¿cómo llego?” y guardadas.',
     status: 'active',
     href: hrefFor({ name: 'routes' }),
   },

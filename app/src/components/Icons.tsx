@@ -29,8 +29,7 @@ export function MenuIcon({ size = 22, className }: IconProps) {
 export function FeedIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
-      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
-      <path d="M7.5 9.5h9M7.5 13h9M7.5 16.5h5" />
+      <path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6h-3.6v-5.4a2.8 2.8 0 0 0-5.6 0v5.4H5.6A1.6 1.6 0 0 1 4 19v-8.4Z" />
     </svg>
   );
 }
@@ -187,6 +186,14 @@ export function CheckIcon({ size = 18, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
       <path d="m5 12 4.5 4.5L19 7" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ size = 24, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="m15 5-7 7 7 7" />
     </svg>
   );
 }

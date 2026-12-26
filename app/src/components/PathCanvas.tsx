@@ -99,7 +99,7 @@ export function PathCanvas({
         </pattern>
       </defs>
 
-      <rect width={projection.width} height={projection.height} fill="#e9e5db" />
+      <rect width={projection.width} height={projection.height} fill="#ececef" />
       <rect width={projection.width} height={projection.height} fill={`url(#${gridId})`} />
 
       {paths.map((path) => {
@@ -110,7 +110,7 @@ export function PathCanvas({
             <path
               d={d}
               fill="none"
-              stroke="#f8f6f0"
+              stroke="#ffffff"
               strokeWidth={width + 8}
               strokeOpacity={0.95}
               strokeLinecap="round"
@@ -176,12 +176,12 @@ export function PathCanvas({
         const labelY = isNearest ? y + radius + 42 : y - radius - 20;
         return (
           <g key={`${marker.kind ?? 'marker'}-${x}-${y}-${index}`}>
-            <circle cx={x} cy={y} r={radius + 10} fill="#fbfaf7" opacity={0.85} />
+            <circle cx={x} cy={y} r={radius + 10} fill="#ffffff" opacity={0.85} />
             <circle
               cx={x}
               cy={y}
               r={radius}
-              fill={isDestination || isNearest ? marker.color : '#fbfaf7'}
+              fill={isDestination || isNearest ? marker.color : '#ffffff'}
               stroke={marker.color}
               strokeWidth={isDestination || isNearest ? 3 : 4}
             />
