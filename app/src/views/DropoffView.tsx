@@ -3,7 +3,7 @@ import type { LatLng, RouteDetail, RouteIndexEntry } from '../types';
 import { loadRoute } from '../lib/data';
 import { formatMeters, KIND_LABEL } from '../lib/format';
 import { routeColor } from '../lib/colors';
-import { nearestPointOnPath, nearestStop } from '../lib/geo';
+import { haversine, nearestPointOnPath, nearestStop } from '../lib/geo';
 import { LocateIcon, PinIcon } from '../components/Icons';
 import { RouteMap } from '../components/RouteMap';
 import { ErrorState, InfoNote, LoadingBlock } from '../components/ui';
@@ -48,9 +48,16 @@ export function DropoffView({ entry }: DropoffViewProps) {
   }, [route, destination]);
 
   const nearestRef = useMemo(() => {
-    if (!route || !nearest) return null;
-    return nearestStop(route.stops, nearest.point);
-  }, [route, nearest]);
+    if (!route || !destination || !nearest) return null;
+    // La referencia se elige por cercanía al punto de bajada, pero la distancia que
+    // mostramos es la que falta desde ella hasta el destino.
+    const found = nearestStop(route.stops, nearest.point);
+    if (!found) return null;
+    return {
+      stop: found.stop,
+      distanceMeters: haversine(destination, [found.stop.lat, found.stop.lng]),
+    };
+  }, [route, destination, nearest]);
 
   const userNearest = useMemo(() => {
     if (!route || !userLocation) return null;

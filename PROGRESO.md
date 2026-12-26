@@ -2,7 +2,7 @@
 
 - **Estado:** activo
 - **Inicio:** 2026-10-16
-- **Última actualización:** 2026-12-14
+- **Última actualización:** 2026-12-26
 
 ## Objetivo
 
@@ -59,6 +59,12 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       fuera
 - [x] Verificación del feed de muestra a 390×844: arte a sangre, publicaciones y enlaces,
       sin scroll horizontal ni errores de consola. Lighthouse 100/100/100
+- [x] Prototipo guardado en git: commit local `35136d2`, rama `malla-rutas-fase-1`
+      (sin subir a GitHub)
+- [x] “¿Dónde me bajo?”: la distancia “de tu destino” ahora se mide desde la referencia
+      hasta el destino (antes, hasta el trazado)
+- [x] La tipografía Archivo se guarda para usarse sin conexión; probado en Edge con el
+      servidor apagado
 
 ## Pendiente
 
@@ -71,7 +77,7 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Publicar la demo (Cloudflare Pages o GitHub Pages) con “Prototipo · datos en revisión”
 - [ ] Decidir si la PWA instalada se llama “Malla” y abre en Feed, o conserva
       “Malla - Rutas de la zona” y abre directo en Rutas
-- [ ] Commit del trabajo (todo está sin commitear desde `ff2f37b`)
+- [ ] Definir el contacto para reportes: hoy WhatsApp se abre sin destinatario
 - [ ] Aprobar el plan de fase 1 y sus decisiones abiertas
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
@@ -106,6 +112,8 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       como botón muerto. La app abre en Feed.
 - **La tarifa no se muestra.** Cambia por ruta y zona; publicar un precio incompleto es
       peor que explicar que varía y pedir confirmarlo con el chofer.
+- **Lo social se conserva en la demo (26 dic 2026, Osvaldo).** Feed, Grupos, Marketplace
+      y Perfil siguen visibles como vista previa o “En proceso”.
 
 ## Notas
 
