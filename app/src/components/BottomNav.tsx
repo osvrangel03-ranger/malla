@@ -1,12 +1,13 @@
 import type { AppRoute } from '../lib/router';
 import { hrefFor } from '../lib/router';
-import { EyeIcon, HomeIcon, ProfileIcon } from './Icons';
+import { EyeIcon, HomeIcon, PlusIcon, ProfileIcon } from './Icons';
 
-type TabName = 'home' | 'explore' | 'me';
+type TabName = 'home' | 'explore' | 'publish' | 'me';
 
 const items: { name: TabName; label: string; Icon: typeof HomeIcon }[] = [
   { name: 'home', label: 'Tu gente', Icon: HomeIcon },
   { name: 'explore', label: 'Explorar', Icon: EyeIcon },
+  { name: 'publish', label: 'Publicar', Icon: PlusIcon },
   { name: 'me', label: 'Perfil', Icon: ProfileIcon },
 ];
 

@@ -1,16 +1,11 @@
-# Malla Rutas — app
+# Malla — app
 
-PWA estática de las rutas de la Zona Metropolitana del Sur de Tamaulipas
-(Tampico, Ciudad Madero y Altamira). No tiene backend, cuentas ni anuncios.
+PWA de Tampico, Ciudad Madero y Altamira: red social local y mapa de rutas de transporte. Lo
+social usa Supabase; Transporte funciona sin cuenta y sin servidor.
 
-La app abre en **Explorar** (el ojo). Abajo solo hay tres iconos: **Tu gente** (la casita:
-grupos y cuentas que sigues), **Explorar** y **Perfil**. Transporte y Marketplace están en el
+La app abre en **Explorar** (el ojo). Abajo hay cuatro iconos: **Tu gente** (la casita:
+lo tuyo y las cuentas que sigues), **Explorar**, **Publicar** y **Perfil**. Transporte y Marketplace están en el
 menú de herramientas; las noticias y próximas actualizaciones, en el periódico de arriba.
-
-Lo social es una **maqueta sin servidor** (`src/lib/social.ts`): las cuentas `.ejemplo` no son
-personas, llevan la etiqueta “Ejemplo” y usan marcos grises. Los números de @malla empiezan en
-cero. Me gusta, comentarios y seguidos se guardan solo en el teléfono
-(`src/lib/socialState.ts`).
 
 La fuente de verdad de los datos **no** está aquí: vive en
 [`../data/zona-metropolitana-sur-tamaulipas`](../data/zona-metropolitana-sur-tamaulipas).
@@ -28,6 +23,7 @@ bun install          # una vez
 bun run dev          # sincroniza datos y abre http://localhost:5173
 bun run build        # datos + typecheck + build de producción en dist/
 bun run preview      # sirve dist/ en http://localhost:4173
+bun run test         # reglas de seguridad de la base, en un Postgres en memoria
 bun run typecheck    # solo TypeScript
 bun run icons        # regenera los PNG del icono desde los SVG
 bun run lugares      # rehace el buscador de lugares (internet)
@@ -79,10 +75,36 @@ gratuito y sin garantía. Mientras carga, o si no hay señal ni zona guardada, s
 esquema SVG. Los edificios dependen de lo que haya en OpenStreetMap: en el centro de
 Tampico hay muchos y en otras colonias casi ninguno. Cualquiera puede agregarlos ahí.
 
+## Servidor
+
+1. En un proyecto nuevo de Supabase, corre una vez
+   [`../supabase/migrations/20261227000000_malla.sql`](../supabase/migrations/20261227000000_malla.sql)
+   en el SQL Editor.
+2. Activa Google en Authentication → Providers. En URL Configuration agrega la dirección de la
+   app, `http://localhost:5173/` y `mx.malla.prueba://entrar` (el APK).
+3. Crea `app/.env.local` (fuera de git) con la URL y la llave **pública** (`sb_publishable_…`):
+
+   ```
+   VITE_SUPABASE_URL=https://xxxx.supabase.co
+   VITE_SUPABASE_KEY=sb_publishable_xxxx
+   ```
+
+4. Para moderar, entra una vez a Malla y corre
+   `insert into private.moderators select id from public.profiles where handle = 'tu_usuario';`
+
+La llave pública se ve en la app y no es un secreto: los permisos están en las reglas de la
+base, que `bun run test` comprueba. La llave secreta nunca va en la app ni en git. Sin
+`.env.local` la app compila, pero avisa que la red social no está conectada.
+
+Para probar sin cuentas: `node tests/servidor.mjs` imita a Supabase en `localhost:54321`.
+
+Topes por persona: 20 publicaciones al día, 60 comentarios por hora y 200 fotos. Las fotos se
+reducen a 1440 px y pierden sus datos ocultos antes de subir (`src/lib/photo.ts`).
+
 ## Rutas de la interfaz
 
 Se usa hash routing para que funcione en hosting estático sin rewrites: `#/` (Explorar),
-`#/inicio`, `#/perfil`, `#/perfil/<id>`, `#/publicacion/<id>`, `#/historia/<id>`,
+`#/inicio`, `#/perfil`, `#/perfil/<usuario>`, `#/entrar`, `#/publicar`, `#/editar`, `#/reportes`, `#/reglas`, `#/publicacion/<id>`, `#/historia/<id>`,
 `#/marketplace`, `#/novedades`, `#/rutas` y `#/rutas/<id>` (abre el mapa con esa ruta). Las
 direcciones viejas (`#/viaje`, `#/mapa`, `#/guardadas`, `#/bajada/<id>`) llevan a Transporte.
 
@@ -123,7 +145,7 @@ Play. En el APK, "Compartir" copia una dirección interna que no abre en otros t
 
 ## Privacidad
 
-- Sin cuentas, cookies de rastreo ni analítica.
+- Sin cookies de rastreo ni analítica. Lo que se guarda de cada cuenta está en `#/reglas`.
 - Las rutas fijadas viven en `localStorage` (`malla:saved:v1`).
 - OpenFreeMap recibe la dirección IP y la zona del mapa que se está viendo.
 - La ubicación se pide al abrir Transporte o al tocar su botón. No se guarda ni se envía.
@@ -132,9 +154,8 @@ Play. En el APK, "Compartir" copia una dirección interna que no abre en otros t
 ## Aviso
 
 Malla no es una app oficial de transporte ni de ningún ayuntamiento. Los datos de las
-rutas se extrajeron de Rutadirecta y están en revisión. El prototipo se muestra como
-**“Prototipo · en construcción”** en las pestañas sociales y como
-**“Prototipo · datos en revisión”** dentro de Rutas.
+rutas se extrajeron de Rutadirecta y están en revisión. Transporte muestra
+**“Datos en revisión”**.
 
 ## Créditos
 

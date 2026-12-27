@@ -1,93 +1,39 @@
-import { useSyncExternalStore } from 'react';
-import { DEFAULT_FOLLOWS } from './social';
+import { createStore } from './store';
 
-// Me gusta, comentarios y seguidos viven solo en este teléfono: no hay servidor.
-const STORAGE_KEY = 'malla:social:v1';
-export const COMMENT_MAX = 280;
+// Solo de este teléfono: qué historias de Malla ya se vieron y cuáles gustaron.
+const STORAGE_KEY = 'malla:historias:v1';
+type StoryState = { likes: string[]; seen: string[] };
 
-export type MyComment = { id: string; postId: string; text: string };
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 
-type SocialState = {
-  likes: string[];
-  follows: string[];
-  seen: string[];
-  comments: MyComment[];
-};
-
-const EMPTY: SocialState = { likes: [], follows: DEFAULT_FOLLOWS, seen: [], comments: [] };
-
-function strings(value: unknown, fallback: string[]): string[] {
-  return Array.isArray(value)
-    ? value.filter((item): item is string => typeof item === 'string')
-    : fallback;
-}
-
-function isComment(value: unknown): value is MyComment {
-  const item = value as MyComment | null;
-  return (
-    typeof item === 'object' &&
-    item !== null &&
-    typeof item.id === 'string' &&
-    typeof item.postId === 'string' &&
-    typeof item.text === 'string'
-  );
-}
-
-function read(): SocialState {
+function read(): StoryState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY;
-    const parsed = (JSON.parse(raw) ?? {}) as Partial<Record<keyof SocialState, unknown>>;
-    return {
-      likes: strings(parsed.likes, []),
-      follows: strings(parsed.follows, DEFAULT_FOLLOWS),
-      seen: strings(parsed.seen, []),
-      comments: Array.isArray(parsed.comments) ? parsed.comments.filter(isComment) : [],
-    };
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}') as StoryState;
+    return { likes: strings(saved.likes), seen: strings(saved.seen) };
   } catch {
-    return EMPTY;
+    return { likes: [], seen: [] };
   }
 }
 
-let state = read();
-const listeners = new Set<() => void>();
+const store = createStore(read());
+export const useStories = store.use;
 
-function update(change: Partial<SocialState>): void {
-  state = { ...state, ...change };
+function update(change: Partial<StoryState>): void {
+  store.set(change);
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store.get()));
   } catch {
     // Sin localStorage la app sigue funcionando en memoria.
   }
-  for (const listener of listeners) listener();
 }
 
-const toggle = (list: string[], id: string) =>
-  list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
-
-export const toggleLike = (id: string) => update({ likes: toggle(state.likes, id) });
-export const toggleFollow = (id: string) => update({ follows: toggle(state.follows, id) });
-
-export function markSeen(accountId: string): void {
-  if (!state.seen.includes(accountId)) update({ seen: [...state.seen, accountId] });
+export function toggleStoryLike(id: string): void {
+  const { likes } = store.get();
+  update({ likes: likes.includes(id) ? likes.filter((item) => item !== id) : [...likes, id] });
 }
 
-export function addComment(postId: string, text: string): void {
-  const clean = text.trim().slice(0, COMMENT_MAX);
-  if (!clean) return;
-  const id = `yo-${Date.now()}-${state.comments.length}`;
-  update({ comments: [...state.comments, { id, postId, text: clean }] });
-}
-
-export function removeComment(id: string): void {
-  update({ comments: state.comments.filter((comment) => comment.id !== id) });
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-export function useSocial(): SocialState {
-  return useSyncExternalStore(subscribe, () => state);
+export function markSeen(handle: string): void {
+  const { seen } = store.get();
+  if (!seen.includes(handle)) update({ seen: [...seen, handle] });
 }

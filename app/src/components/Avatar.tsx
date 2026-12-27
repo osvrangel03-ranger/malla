@@ -1,28 +1,26 @@
-import type { Account } from '../lib/social';
+import type { Person } from '../lib/social';
 import { STORIES } from '../lib/social';
-import { useSocial } from '../lib/socialState';
-import { GroupsIcon, ProfileIcon } from './Icons';
+import { useStories } from '../lib/socialState';
 
 type AvatarProps = {
-  account: Account;
+  account: Pick<Person, 'handle' | 'kind'>;
   size?: number;
   /** Aro de historia: a color si hay una sin ver, gris si ya se vio. */
   ring?: boolean;
 };
 
 export function Avatar({ account, size = 32, ring = false }: AvatarProps) {
-  const { seen } = useSocial();
-  const hasStory = ring && Boolean(STORIES[account.id]);
-  const ringClass = hasStory ? (seen.includes(account.id) ? 'has-ring is-seen' : 'has-ring') : '';
-  const Placeholder = account.kind === 'group' ? GroupsIcon : ProfileIcon;
+  const { seen } = useStories();
+  const hasStory = ring && Boolean(STORIES[account.handle]);
+  const ringClass = hasStory ? (seen.includes(account.handle) ? 'has-ring is-seen' : 'has-ring') : '';
 
   return (
     <span className={`avatar ${ringClass}`} style={{ width: size, height: size }} aria-hidden="true">
       {account.kind === 'team' ? (
         <img src="/icon.svg" alt="" width={size} height={size} />
       ) : (
-        <span className="avatar-empty">
-          <Placeholder size={Math.round(size * 0.56)} />
+        <span className="avatar-empty" style={{ fontSize: Math.round(size * 0.46) }}>
+          {account.handle.replace(/[^a-z0-9]/g, '').charAt(0).toUpperCase() || '·'}
         </span>
       )}
     </span>

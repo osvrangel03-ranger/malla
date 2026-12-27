@@ -17,6 +17,7 @@ import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -28,15 +29,17 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Collections;
 
-/** Muestra la PWA incluida en el APK. No hay servidor: los archivos salen de assets/. */
+/** Muestra la PWA incluida en el APK: sus archivos salen de assets/, no de internet. */
 public class MainActivity extends Activity {
     /** Dominio que Google reserva para servir archivos locales; nunca sale a internet. */
     private static final String HOST = "appassets.androidplatform.net";
     private static final int LOCATION_REQUEST = 1;
+    private static final int PHOTO_REQUEST = 2;
 
     private WebView web;
     private String locationOrigin;
     private GeolocationPermissions.Callback locationCallback;
+    private ValueCallback<Uri[]> photoCallback;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -83,6 +86,23 @@ public class MainActivity extends Activity {
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
+            public boolean onShowFileChooser(
+                    WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (photoCallback != null) photoCallback.onReceiveValue(null);
+                photoCallback = callback;
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("image/*");
+                try {
+                    startActivityForResult(pick, PHOTO_REQUEST);
+                } catch (ActivityNotFoundException missing) {
+                    photoCallback = null;
+                    return false;
+                }
+                return true;
+            }
+
+            @Override
             public void onGeolocationPermissionsShowPrompt(
                     String origin, GeolocationPermissions.Callback callback) {
                 if (hasLocation()) {
@@ -100,9 +120,38 @@ public class MainActivity extends Activity {
             }
         });
 
+        if (openLogin(getIntent())) return;
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl("https://" + HOST + "/");
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        openLogin(intent);
+    }
+
+    /**
+     * Le pasa a la app web la respuesta de Google. El código solo sirve junto con la clave que
+     * guardó este mismo WebView, así que otra app no gana nada con interceptarlo.
+     */
+    private boolean openLogin(Intent intent) {
+        Uri link = intent.getData();
+        if (link == null || !"mx.malla.prueba".equals(link.getScheme())) return false;
+        // Si Android recrea la pantalla no se vuelve a usar el mismo código.
+        intent.setData(null);
+        String query = link.getEncodedQuery();
+        web.loadUrl("https://" + HOST + "/" + (query == null ? "" : "?" + query));
+        return true;
+    }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        if (code != PHOTO_REQUEST || photoCallback == null) return;
+        photoCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+        photoCallback = null;
     }
 
     private final class ShareBridge {

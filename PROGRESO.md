@@ -2,7 +2,7 @@
 
 - **Estado:** activo
 - **Inicio:** 2026-10-16
-- **Última actualización:** 2026-12-26
+- **Última actualización:** 2026-12-27
 
 ## Objetivo
 
@@ -82,15 +82,18 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [x] **Malla 0.3 (26 dic 2026):** Transporte en una sola pantalla (mapa en tu ubicación, de dónde
       sales, a dónde vas, rutas recomendadas y menú derecho con búsqueda y pines); buscador de
       lugares sin conexión; fotos 16:9, 3:4 y 1:1; ubicación opcional; comentarios en tarjetas
+- [x] **Malla 0.4, red social real (27 dic 2026):** entrar con Google, perfil, publicar fotos,
+      me gusta, comentar, seguir, reportar, moderar y borrar la cuenta. 10 pruebas de seguridad
+      de la base y el recorrido completo en Edge pasan contra un servidor de prueba local; falta
+      el Supabase real y un teléfono
 
 ## Pendiente
 
 - [ ] Conseguir el recorrido de la ruta 102 (la fuente lo trae vacío) y revisar la 33, que
       tiene un tramo recto de 8 km
-- [ ] **En pausa (26 dic 2026, Osvaldo):** servidor de la red social. Google Drive no sirve como
-      red (no junta publicaciones, seguidores ni comentarios de otros); Google sí sirve para
-      entrar. Opción gratis para empezar: Supabase (cuentas y datos; se pausa tras 1 semana sin
-      uso) y Cloudflare R2 (fotos, 10 GB). La demo se puede publicar sin servidor
+- [ ] **Conectar Supabase:** crear el proyecto, correr `supabase/migrations/`, activar Google y
+      poner `app/.env.local` (pasos en `app/README.md`). Después: probar con cuentas reales,
+      APK 0.4.0 y subir a GitHub (Osvaldo ya lo autorizó si funciona)
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
 - [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
@@ -104,6 +107,10 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Definir presupuesto mensual de infraestructura
 
 ## Decisiones
+
+- **Servidor: Supabase, plan gratuito (27 dic 2026, Osvaldo).** Se entra con Google; reemplaza
+      “la cuenta se verifica por teléfono” y “fase 1 sin backend”. Las cuentas de ejemplo salieron
+      de la app: solo se ve gente real y @malla. Historias y grupos de la gente quedan para después.
 
 - Arranca en Tampico, Tamaulipas.
 - Sin algoritmo: cronología pura.

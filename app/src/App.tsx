@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { RouteIndex } from './types';
 import { clearDataCache, loadIndex } from './lib/data';
 import { useOverlay } from './lib/useOverlay';
 import { goBack, hrefFor, useAppRoute } from './lib/router';
 import type { AppRoute } from './lib/router';
-import { accountOf, findAccount, findPost, ME, STORIES } from './lib/social';
+import type { Me } from './lib/api';
+import { useSession } from './lib/session';
+import { MALLA, STORIES } from './lib/social';
 import { BottomNav } from './components/BottomNav';
 import { Drawer } from './components/Drawer';
 import { ChevronLeftIcon, MenuIcon, NewsIcon, OfficialIcon, RoutesIcon } from './components/Icons';
-import { ErrorState, LoadingBlock } from './components/ui';
+import { ErrorState, LoadingBlock, Missing } from './components/ui';
 import { TransitView } from './views/TransitView';
 import { NewsView } from './views/NewsView';
 import { ExploreView, HomeView } from './views/FeedView';
 import { MarketplaceView } from './views/MarketplaceView';
 import { PostView } from './views/PostView';
-import { ProfileView } from './views/ProfileView';
+import { MyProfileView, ProfileView } from './views/ProfileView';
+import { EditProfileView, LoginView } from './views/AccountView';
+import { PublishView } from './views/PublishView';
+import { ReportsView } from './views/ReportsView';
+import { RulesView } from './views/RulesView';
 import { StoryView } from './views/StoryView';
 
 const TITLES: Partial<Record<AppRoute['name'], string>> = {
@@ -22,10 +29,16 @@ const TITLES: Partial<Record<AppRoute['name'], string>> = {
   marketplace: 'Marketplace',
   routes: 'Transporte',
   news: 'Novedades',
+  login: 'Entrar',
+  publish: 'Publicar',
+  edit: 'Editar perfil',
+  reports: 'Reportes',
+  rules: 'Reglas y privacidad',
 };
 
 export function App() {
   const route = useAppRoute();
+  const { me } = useSession();
   const [index, setIndex] = useState<RouteIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -59,25 +72,25 @@ export function App() {
     setAttempt((value) => value + 1);
   };
 
-  const account = route.name === 'profile' ? findAccount(route.id) : null;
-  const post = route.name === 'post' ? findPost(route.id) : null;
   const socialView = renderSocial(route);
   const isTransit = route.name === 'routes';
-  const hasBack = ['profile', 'post', 'news'].includes(route.name);
+  const hasBack = ['profile', 'post', 'news', 'login', 'edit', 'reports', 'rules'].includes(
+    route.name,
+  );
 
   const title =
     route.name === 'me'
-      ? `@${accountOf(ME).handle}`
+      ? me
+        ? `@${me.handle}`
+        : 'Perfil'
       : route.name === 'profile'
-        ? account
-          ? `@${account.handle}`
-          : 'Perfil'
+        ? `@${route.id}`
         : TITLES[route.name];
   const routeCount = index ? index.routes.length : null;
 
   if (route.name === 'story') {
     const stories = STORIES[route.id];
-    if (stories) return <StoryView account={accountOf(route.id)} stories={stories} />;
+    if (stories) return <StoryView account={MALLA} stories={stories} />;
   }
 
   return (
@@ -116,7 +129,7 @@ export function App() {
           {isTransit ? <small>Datos en revisión</small> : null}
         </div>
         {hasBack ? (
-          account?.kind === 'team' ? (
+          route.name === 'profile' && route.id === MALLA.handle ? (
             <span className="topbar-button" role="img" aria-label="Cuenta oficial de Malla">
               <OfficialIcon size={24} />
             </span>
@@ -152,6 +165,8 @@ export function App() {
           <MarketplaceView />
         ) : route.name === 'news' ? (
           <NewsView />
+        ) : route.name === 'rules' ? (
+          <RulesView />
         ) : error ? (
           <div className="view boot-view">
             <ErrorState message={error} onRetry={retry} />
@@ -175,13 +190,19 @@ export function App() {
         ) : null}
       </main>
 
-      {post ? null : <BottomNav route={route} />}
+      {route.name === 'post' ? null : <BottomNav route={route} />}
 
       {menuOpen ? (
         <Drawer onClose={() => setMenuOpen(false)} routeCount={routeCount} />
       ) : null}
     </div>
   );
+}
+
+/** Pantallas que necesitan cuenta: si no hay sesión, muestran cómo entrar. */
+function MembersOnly({ children }: { children: (me: Me) => ReactNode }) {
+  const { me } = useSession();
+  return me ? children(me) : <LoginView />;
 }
 
 function renderSocial(route: AppRoute) {
@@ -191,30 +212,24 @@ function renderSocial(route: AppRoute) {
     case 'home':
       return <HomeView />;
     case 'me':
-      return <ProfileView account={accountOf(ME)} />;
-    case 'profile': {
-      const account = findAccount(route.id);
-      return account ? <ProfileView key={account.id} account={account} /> : <Missing />;
-    }
-    case 'post': {
-      const post = findPost(route.id);
-      return post ? <PostView key={post.id} post={post} /> : <Missing />;
-    }
+      return <MyProfileView />;
+    case 'profile':
+      return <ProfileView key={route.id} handle={route.id} />;
+    case 'post':
+      return <PostView key={route.id} id={route.id} />;
+    case 'login':
+      return <LoginView />;
+    case 'publish':
+      return <MembersOnly>{(me) => <PublishView me={me} />}</MembersOnly>;
+    case 'edit':
+      return <MembersOnly>{(me) => <EditProfileView me={me} />}</MembersOnly>;
+    case 'reports':
+      return (
+        <MembersOnly>{(me) => (me.is_moderator ? <ReportsView /> : <Missing />)}</MembersOnly>
+      );
     case 'story':
       return <Missing />;
     default:
       return null;
   }
-}
-
-function Missing() {
-  return (
-    <div className="view boot-view">
-      <h1>Esto ya no está.</h1>
-      <p className="muted">Puede que el enlace esté viejo.</p>
-      <a className="button button-primary" href={hrefFor({ name: 'explore' })}>
-        Ir a Explorar
-      </a>
-    </div>
-  );
 }

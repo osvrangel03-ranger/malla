@@ -27,7 +27,7 @@ const TOOLS: Tool[] = [
     name: 'Directorio local',
     description: 'Negocios y oficios de tu colonia.',
     status: 'soon',
-    note: 'Se activa cuando exista verificación de identidad y un directorio revisado. Todavía no recibe registros.',
+    note: 'Se activa cuando exista verificación de negocios y un directorio revisado. Todavía no recibe registros.',
   },
   {
     id: 'reportes',
@@ -41,7 +41,7 @@ const TOOLS: Tool[] = [
     name: 'Eventos',
     description: 'Qué pasa cerca de ti.',
     status: 'soon',
-    note: 'Se abre cuando exista una comunidad que publique. Sin cuentas no hay eventos que mostrar.',
+    note: 'Se abre cuando exista una comunidad que publique. Todavía no hay eventos que mostrar.',
   },
 ];
 
@@ -144,8 +144,13 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
         </div>
 
         <div className="drawer-foot">
-          <p>Sin cuentas. Sin anuncios. Sin algoritmo.</p>
-          <p className="drawer-version">Prototipo 0.3 · ZMST · dic 2026</p>
+          <p>
+            <a href={hrefFor({ name: 'rules' })} onClick={onClose}>
+              Reglas y privacidad
+            </a>
+          </p>
+          <p>Sin anuncios. Sin algoritmo.</p>
+          <p className="drawer-version">Prototipo 0.4 · ZMST · dic 2026</p>
         </div>
       </aside>
     </div>

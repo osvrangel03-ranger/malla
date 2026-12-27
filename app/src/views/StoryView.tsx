@@ -1,28 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Account, Story } from '../lib/social';
-import { markSeen, toggleLike, useSocial } from '../lib/socialState';
+import type { Person, Story } from '../lib/social';
+import { markSeen, toggleStoryLike, useStories } from '../lib/socialState';
 import { goBack, hrefFor } from '../lib/router';
 import { Avatar } from '../components/Avatar';
 import { CloseIcon, HeartIcon } from '../components/Icons';
 
 const HOLD_MS = 300;
 
-export function StoryView({ account, stories }: { account: Account; stories: Story[] }) {
-  const { likes } = useSocial();
+export function StoryView({ account, stories }: { account: Person; stories: Story[] }) {
+  const { likes } = useStories();
   const [position, setPosition] = useState(0);
   const [paused, setPaused] = useState(false);
   const pressedAt = useRef(0);
   const story = stories[position]!;
   const liked = likes.includes(story.id);
 
-  const close = () => goBack({ name: 'profile', id: account.id });
+  const close = () => goBack({ name: 'profile', id: account.handle });
   const next = () => {
     if (position < stories.length - 1) setPosition(position + 1);
     else close();
   };
   const previous = () => setPosition(Math.max(0, position - 1));
 
-  useEffect(() => markSeen(account.id), [account.id]);
+  useEffect(() => markSeen(account.handle), [account.handle]);
 
   useEffect(() => {
     const overflow = document.body.style.overflow;
@@ -76,7 +76,7 @@ export function StoryView({ account, stories }: { account: Account; stories: Sto
           ))}
         </div>
         <div className="story-head">
-          <a href={hrefFor({ name: 'profile', id: account.id })}>
+          <a href={hrefFor({ name: 'profile', id: account.handle })}>
             <Avatar account={account} size={36} />
             <strong>@{account.handle}</strong>
           </a>
@@ -93,7 +93,7 @@ export function StoryView({ account, stories }: { account: Account; stories: Sto
           aria-pressed={liked}
           aria-label="Me gusta"
           className={liked ? 'is-liked' : ''}
-          onClick={() => toggleLike(story.id)}
+          onClick={() => toggleStoryLike(story.id)}
         >
           <HeartIcon size={30} filled={liked} />
         </button>

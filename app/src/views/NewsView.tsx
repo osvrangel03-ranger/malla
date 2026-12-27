@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
+import { hrefFor } from '../lib/router';
 import { share } from '../lib/share';
 import { formatDate } from '../lib/format';
 import { ArrowRightIcon, CheckIcon, FlagIcon, ShareIcon } from '../components/Icons';
 import { SectionHeader } from '../components/ui';
 
 const NEWS = [
+  {
+    date: '27 dic 2026',
+    title: 'Cuentas y publicaciones de verdad',
+    text: 'Entra con Google, publica fotos, sigue a tu gente y comenta. Cada publicación se puede reportar.',
+  },
   {
     date: '26 dic 2026',
     title: 'Transporte más simple',
@@ -38,8 +44,8 @@ const UPCOMING = [
     text: 'Confirmar en la calle hacia dónde va, cada cuánto y a qué hora pasa cada ruta.',
   },
   {
-    title: 'Cuentas y publicaciones de verdad',
-    text: 'Una cuenta por persona, verificada por teléfono, para publicar, seguir y comentar.',
+    title: 'Historias y grupos',
+    text: 'Que cualquiera pueda subir historias y armar un grupo con sus vecinos.',
   },
 ];
 
@@ -142,12 +148,15 @@ export function NewsView() {
           le mandamos tu nombre ni tus rutas fijadas.
         </p>
         <p>
-          No pedimos cuenta ni usamos cookies de rastreo. Transporte pide tu ubicación para abrir
-          el mapa donde estás; no se guarda ni se envía. Lo que buscas tampoco sale del teléfono. Tus
-          rutas fijadas, me gusta y comentarios se quedan en este teléfono. Las rutas funcionan sin conexión después de
-          la primera visita; las calles, solo en las zonas que ya hayas visto.
+          Ver publicaciones y usar Transporte no pide cuenta, y no hay cookies de rastreo.
+          Transporte pide tu ubicación para abrir el mapa donde estás; no se guarda ni se envía. Lo
+          que buscas y tus rutas fijadas se quedan en este teléfono. Las rutas funcionan sin
+          conexión después de la primera visita; las calles, solo en las zonas que ya hayas visto.
         </p>
         <div className="about-links">
+          <a href={hrefFor({ name: 'rules' })}>
+            Reglas y privacidad <ArrowRightIcon size={15} />
+          </a>
           <a href="https://rutadirecta.com/city/tampico.tamaulipas" target="_blank" rel="noreferrer">
             Ver fuente de datos <ArrowRightIcon size={15} />
           </a>

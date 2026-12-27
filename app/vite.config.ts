@@ -51,6 +51,16 @@ export default defineConfig({
         // Solo se guarda lo que la persona ya vio: no se descargan zonas por adelantado.
         runtimeCaching: [
           {
+            // Las fotos nunca cambian: verlas otra vez no gasta datos ni el límite del servidor.
+            urlPattern: /\/storage\/v1\/object\/public\/fotos\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fotos',
+              expiration: { maxEntries: 200, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/tiles\.openfreemap\.org\/planet$/,
             handler: 'NetworkFirst',
             options: { cacheName: 'mapa-indice', networkTimeoutSeconds: 4 },

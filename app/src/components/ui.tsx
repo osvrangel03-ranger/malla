@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { hrefFor } from '../lib/router';
 
 export function SectionHeader({
   title,
@@ -53,6 +54,18 @@ export function EmptyState({
       <h2>{title}</h2>
       <p>{text}</p>
       {action}
+    </div>
+  );
+}
+
+export function Missing() {
+  return (
+    <div className="view boot-view">
+      <h1>Esto ya no está.</h1>
+      <p className="muted">Puede que el enlace esté viejo.</p>
+      <a className="button button-primary" href={hrefFor({ name: 'explore' })}>
+        Ir a Explorar
+      </a>
     </div>
   );
 }

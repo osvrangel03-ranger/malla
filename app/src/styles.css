@@ -49,7 +49,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -816,16 +817,6 @@ a {
   white-space: nowrap;
 }
 
-.sample-tag {
-  flex: 0 0 auto;
-  padding: 1px 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-}
-
 .post-caption {
   display: block;
   margin: 5px 0 0;
@@ -908,8 +899,10 @@ a {
 }
 
 .avatar-empty {
-  background: #c9c9d1;
+  background: #6d6d78;
   color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .avatar.has-ring {
@@ -1200,18 +1193,10 @@ a {
   font-size: 15px;
 }
 
-.profile-posts,
-.profile-empty {
+.profile-posts {
   display: grid;
   gap: 4px;
   margin-top: 14px;
-}
-
-.profile-empty p {
-  margin: 0;
-  padding: 14px 16px 24px;
-  color: var(--muted);
-  font-size: 14px;
 }
 
 /* Historias */
@@ -1887,6 +1872,252 @@ a {
   padding: 18px;
   color: var(--muted);
   font-size: 16px;
+}
+
+/* Cuenta, publicar y reportar */
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.button-plain {
+  background: none;
+  color: var(--muted);
+}
+
+.button-plain.is-danger {
+  color: #b3261e;
+}
+
+.form,
+.form-view {
+  display: grid;
+  gap: 14px;
+}
+
+.form-view {
+  padding: 20px 16px 32px;
+}
+
+.form-view h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.form-view > p {
+  margin: -8px 0 0;
+  font-size: 15px;
+}
+
+.form label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.form small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.form .small-muted {
+  margin: 0;
+}
+
+.form .button,
+.form-view > .button {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 15px;
+}
+
+.form-check input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.form-check a,
+.rules-view a,
+.drawer-foot a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.publish-photo {
+  display: block;
+  cursor: pointer;
+}
+
+.publish-photo > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.publish-photo:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.publish-photo .post-photo--empty {
+  color: #e2e2e8;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.publish-photo .post-photo--empty > span {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.post-owner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-owner > a {
+  min-width: 0;
+}
+
+.post-owner > button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  place-items: center;
+}
+
+p.post-notice {
+  margin: 0;
+}
+
+.comment-login {
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.comments .form-error {
+  padding: 12px 4px 0;
+}
+
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.sheet {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  width: min(100%, 430px);
+  max-height: 85dvh;
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 16px 16px 0 0;
+  transform: translateX(-50%);
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sheet p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sheet p.form-error {
+  color: #b3261e;
+}
+
+.sheet-option {
+  min-height: 50px;
+  padding: 10px 14px;
+  background: var(--ground);
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rules-view h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.rules-view ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.rules-view li,
+.rules-view p {
+  color: var(--body);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.rules-view p {
+  margin: 12px 0 0;
 }
 
 /* Barra inferior: solo iconos y una raya bajo el activo */

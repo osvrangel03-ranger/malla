@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { Post } from '../lib/social';
-import { accountOf, feedRatio, isSample } from '../lib/social';
-import { toggleLike, useSocial } from '../lib/socialState';
+import { feedRatio } from '../lib/social';
+import { toggleLike } from '../lib/posts';
 import { formatNumber } from '../lib/format';
 import { hrefFor } from '../lib/router';
 import { share } from '../lib/share';
+import { photoUrl } from '../lib/supabase';
 import { Avatar } from './Avatar';
-import { CommentIcon, HeartIcon, ImageIcon, PinIcon, ShareIcon } from './Icons';
+import { CommentIcon, HeartIcon, PinIcon, ShareIcon } from './Icons';
 
 type PostPhotoProps = {
   post: Post;
@@ -17,40 +18,36 @@ type PostPhotoProps = {
 
 export function PostPhoto({ post, eager = false, full = false }: PostPhotoProps) {
   const [width, height] = post.size;
-  const style = { aspectRatio: full ? width / height : feedRatio(post.size) };
-  if (!post.image) {
-    return (
-      <span className="post-photo post-photo--empty" style={style} role="img" aria-label={post.alt}>
-        <ImageIcon size={46} />
-      </span>
-    );
-  }
+  const isMap = post.image.startsWith('/');
   return (
-    <span className="post-photo" style={style}>
+    <span
+      className="post-photo"
+      style={{ aspectRatio: full ? width / height : feedRatio(post.size) }}
+    >
       <img
-        src={post.image}
-        alt={post.alt}
+        src={photoUrl(post.image)}
+        // Permite guardar la foto en el teléfono y no volver a descargarla.
+        crossOrigin={isMap ? undefined : 'anonymous'}
+        alt={post.alt || `Foto de @${post.author.handle}`}
         width={width}
         height={height}
         loading={eager ? 'eager' : 'lazy'}
       />
-      <small>© OpenStreetMap</small>
+      {isMap ? <small>© OpenStreetMap</small> : null}
     </span>
   );
 }
 
 export function PostByline({ post }: { post: Post }) {
-  const account = accountOf(post.accountId);
   return (
-    <a className="post-byline" href={hrefFor({ name: 'profile', id: account.id })}>
-      <Avatar account={account} size={34} ring />
-      <strong>@{account.handle}</strong>
-      {isSample(account) ? <span className="sample-tag">Ejemplo</span> : null}
+    <a className="post-byline" href={hrefFor({ name: 'profile', id: post.author.handle })}>
+      <Avatar account={post.author} size={34} ring />
+      <strong>@{post.author.handle}</strong>
     </a>
   );
 }
 
-export function PostPlace({ place }: { place?: string }) {
+export function PostPlace({ place }: { place: string | null }) {
   if (!place) return null;
   return (
     <p className="post-place">
@@ -61,12 +58,7 @@ export function PostPlace({ place }: { place?: string }) {
 }
 
 export function PostActions({ post, onComment }: { post: Post; onComment?: () => void }) {
-  const { likes, comments } = useSocial();
   const [notice, setNotice] = useState('');
-  const liked = likes.includes(post.id);
-  const likeCount = post.likes + (liked ? 1 : 0);
-  const commentCount =
-    post.comments.length + comments.filter((comment) => comment.postId === post.id).length;
 
   useEffect(() => {
     if (!notice) return;
@@ -76,18 +68,18 @@ export function PostActions({ post, onComment }: { post: Post; onComment?: () =>
 
   const handleShare = async () => {
     const result = await share(
-      `${post.caption} — @${accountOf(post.accountId).handle} en Malla`,
+      [post.caption, `@${post.author.handle} en Malla`].filter(Boolean).join(' — '),
       hrefFor({ name: 'post', id: post.id }),
     );
     if (result === 'copied') setNotice('Copiado');
     if (result === 'failed') setNotice('No se pudo compartir');
   };
 
-  const commentLabel = `Comentarios: ${commentCount}`;
+  const commentLabel = `Comentarios: ${post.comments}`;
   const commentContent = (
     <>
       <CommentIcon size={25} />
-      {formatNumber(commentCount)}
+      {formatNumber(post.comments)}
     </>
   );
 
@@ -95,13 +87,13 @@ export function PostActions({ post, onComment }: { post: Post; onComment?: () =>
     <div className="post-actions">
       <button
         type="button"
-        className={`post-action ${liked ? 'is-liked' : ''}`}
-        aria-pressed={liked}
-        aria-label={`Me gusta: ${likeCount}`}
-        onClick={() => toggleLike(post.id)}
+        className={`post-action ${post.liked ? 'is-liked' : ''}`}
+        aria-pressed={post.liked}
+        aria-label={`Me gusta: ${post.likes}`}
+        onClick={() => void toggleLike(post)}
       >
-        <HeartIcon size={25} filled={liked} />
-        {formatNumber(likeCount)}
+        <HeartIcon size={25} filled={post.liked} />
+        {formatNumber(post.likes)}
       </button>
       {onComment ? (
         <button type="button" className="post-action" aria-label={commentLabel} onClick={onComment}>
@@ -130,14 +122,16 @@ export function PostCard({ post, eager }: { post: Post; eager?: boolean }) {
   const href = hrefFor({ name: 'post', id: post.id });
   return (
     <article className="post-card">
-      <a href={href} aria-label={`Abrir publicación: ${post.caption}`}>
+      <a href={href} aria-label={`Abrir publicación: ${post.caption || `foto de @${post.author.handle}`}`}>
         <PostPhoto post={post} eager={eager} />
       </a>
       <div className="post-body">
         <PostByline post={post} />
-        <a className="post-caption" href={href}>
-          {post.caption}
-        </a>
+        {post.caption ? (
+          <a className="post-caption" href={href}>
+            {post.caption}
+          </a>
+        ) : null}
         <PostPlace place={post.place} />
         <PostActions post={post} />
       </div>

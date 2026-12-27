@@ -9,7 +9,12 @@ export type AppRoute =
   | { name: 'story'; id: string }
   | { name: 'marketplace' }
   | { name: 'routes'; id?: string }
-  | { name: 'news' };
+  | { name: 'news' }
+  | { name: 'login' }
+  | { name: 'publish' }
+  | { name: 'edit' }
+  | { name: 'reports' }
+  | { name: 'rules' };
 
 function decode(value: string): string {
   try {
@@ -45,6 +50,16 @@ export function parseHash(hash: string): AppRoute {
       return id ? { name: 'routes', id } : { name: 'routes' };
     case 'novedades':
       return { name: 'news' };
+    case 'entrar':
+      return { name: 'login' };
+    case 'publicar':
+      return { name: 'publish' };
+    case 'editar':
+      return { name: 'edit' };
+    case 'reportes':
+      return { name: 'reports' };
+    case 'reglas':
+      return { name: 'rules' };
     default:
       return { name: 'explore' };
   }
@@ -70,6 +85,16 @@ export function hrefFor(route: AppRoute): string {
       return route.id ? `#/rutas/${encodeURIComponent(route.id)}` : '#/rutas';
     case 'news':
       return '#/novedades';
+    case 'login':
+      return '#/entrar';
+    case 'publish':
+      return '#/publicar';
+    case 'edit':
+      return '#/editar';
+    case 'reports':
+      return '#/reportes';
+    case 'rules':
+      return '#/reglas';
   }
 }
 

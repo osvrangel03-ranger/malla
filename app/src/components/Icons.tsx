@@ -34,17 +34,6 @@ export function HomeIcon({ size = 22, className }: IconProps) {
   );
 }
 
-export function GroupsIcon({ size = 22, className }: IconProps) {
-  return (
-    <svg {...svgProps(size, className)}>
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" />
-      <path d="M16 5.4a3 3 0 0 1 0 5.8" />
-      <path d="M17.4 14.4c1.9.8 3.1 2.5 3.1 4.6" />
-    </svg>
-  );
-}
-
 export function ProfileIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
@@ -131,6 +120,23 @@ export function PushpinIcon({ size = 22, className, filled = false }: IconProps 
     <svg {...svgProps(size, className)} fill={filled ? 'currentColor' : 'none'}>
       <path d="M8.5 3.5h7l-1 6.2 3.5 3.6v1.9H6v-1.9l3.5-3.6-1-6.2Z" />
       <path d="M12 15.2v5.6" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <path d="M12 8.2v7.6M8.2 12h7.6" />
+    </svg>
+  );
+}
+
+export function TrashIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5" />
     </svg>
   );
 }
