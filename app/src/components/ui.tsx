@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react';
-import type { VerificationStatus } from '../types';
-import { VERIFICATION_LABEL } from '../lib/format';
 
 export function SectionHeader({
   title,
@@ -15,25 +13,6 @@ export function SectionHeader({
       {action}
     </div>
   );
-}
-
-export function StatusLine({ status }: { status: VerificationStatus }) {
-  return (
-    <span className={`status-line status-${status}`}>
-      <span className="status-dot" aria-hidden="true" />
-      {VERIFICATION_LABEL[status]}
-    </span>
-  );
-}
-
-export function InfoNote({
-  children,
-  tone = 'neutral',
-}: {
-  children: ReactNode;
-  tone?: 'neutral' | 'warning' | 'success';
-}) {
-  return <p className={`info-note info-${tone}`}>{children}</p>;
 }
 
 export function LoadingBlock({ lines = 3 }: { lines?: number }) {

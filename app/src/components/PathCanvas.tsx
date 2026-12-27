@@ -9,7 +9,6 @@ export type MapPath = {
   points: LatLng[];
   color: string;
   width?: number;
-  dimmed?: boolean;
 };
 
 export type MapMarker = {
@@ -20,18 +19,11 @@ export type MapMarker = {
   radius?: number;
 };
 
-export type MapLabel = {
-  point: LatLng;
-  text: string;
-};
-
 type PathCanvasProps = {
   projection: Projection;
   paths: MapPath[];
   markers?: MapMarker[];
-  labels?: MapLabel[];
   onPick?: (point: LatLng) => void;
-  onPathClick?: (id: string) => void;
   ariaLabel: string;
   className?: string;
 };
@@ -40,9 +32,7 @@ export function PathCanvas({
   projection,
   paths,
   markers = [],
-  labels = [],
   onPick,
-  onPathClick,
   ariaLabel,
   className,
 }: PathCanvasProps) {
@@ -106,7 +96,7 @@ export function PathCanvas({
         const d = pathToD(path.points, projection);
         const width = path.width ?? 12;
         return (
-          <g key={path.id} opacity={path.dimmed ? 0.14 : 1}>
+          <g key={path.id}>
             <path
               d={d}
               fill="none"
@@ -123,48 +113,8 @@ export function PathCanvas({
               strokeWidth={width}
               strokeLinecap="round"
               strokeLinejoin="round"
-              className={onPathClick ? 'map-path is-clickable' : 'map-path'}
-              onClick={
-                onPathClick
-                  ? (event) => {
-                      event.stopPropagation();
-                      onPathClick(path.id);
-                    }
-                  : undefined
-              }
             />
-            {onPathClick ? (
-              <path
-                d={d}
-                fill="none"
-                stroke="transparent"
-                strokeWidth={width + 28}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="map-path-hit"
-                pointerEvents="stroke"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onPathClick(path.id);
-                }}
-              />
-            ) : null}
           </g>
-        );
-      })}
-
-      {labels.map((label) => {
-        const [x, y] = projection.project(label.point);
-        return (
-          <text
-            key={`${label.text}-${x}-${y}`}
-            x={x}
-            y={y}
-            textAnchor="middle"
-            className="map-city-label"
-          >
-            {label.text}
-          </text>
         );
       })}
 

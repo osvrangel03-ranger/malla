@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { LatLng } from '../types';
 
-/** Ubicación puntual, solo cuando la persona toca el botón. No se guarda ni se envía. */
-export function useLocate(onFound: (point: LatLng) => void) {
+/** Ubicación puntual, al abrir Transporte o al tocar el botón. No se guarda ni se envía. */
+export function useLocate() {
   const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const locate = () => {
+  const locate = (onFound: (point: LatLng) => void) => {
     if (!navigator.geolocation) {
-      setMessage('Este navegador no permite usar la ubicación. Toca el mapa.');
+      setMessage('Aquí no se puede usar tu ubicación. Escribe de dónde sales.');
       return;
     }
     setLocating(true);
@@ -22,10 +22,10 @@ export function useLocate(onFound: (point: LatLng) => void) {
         setLocating(false);
         setMessage(
           error.code === error.PERMISSION_DENIED
-            ? 'No diste permiso de ubicación. Puedes tocar el mapa.'
+            ? 'Sin permiso de ubicación. Escribe de dónde sales.'
             : error.code === error.TIMEOUT
-              ? 'La ubicación tardó demasiado. Intenta otra vez o toca el mapa.'
-              : 'No se pudo obtener tu ubicación. Toca el mapa.',
+              ? 'La ubicación tardó demasiado. Escribe de dónde sales.'
+              : 'No encontré tu ubicación. Escribe de dónde sales.',
         );
       },
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },

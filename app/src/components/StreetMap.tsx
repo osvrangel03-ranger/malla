@@ -10,7 +10,6 @@ export type StreetPath = {
   points: LatLng[];
   color: string;
   width?: number;
-  dimmed?: boolean;
 };
 
 export type StreetMarker = {
@@ -27,9 +26,6 @@ type StreetMapProps = {
   /** Al cambiar, la cámara se acerca a estos puntos. */
   focus?: LatLng[] | null;
   onPick?: (point: LatLng) => void;
-  onPathClick?: (id: string) => void;
-  /** Dentro de una página larga: un dedo desplaza la página, dos mueven el mapa. */
-  inPage?: boolean;
   /** Esquema sin conexión: se ve mientras carga el mapa o si no se puede cargar. */
   sketch: ReactNode;
   ariaLabel: string;
@@ -43,9 +39,6 @@ const LOCALE = {
   'NavigationControl.ZoomOut': 'Alejar',
   'NavigationControl.ResetBearing': 'Volver al norte',
   'AttributionControl.ToggleAttribution': 'Ver créditos del mapa',
-  'CooperativeGesturesHandler.WindowsHelpText': 'Usa Ctrl + rueda para acercar el mapa',
-  'CooperativeGesturesHandler.MacHelpText': 'Usa ⌘ + rueda para acercar el mapa',
-  'CooperativeGesturesHandler.MobileHelpText': 'Usa dos dedos para mover el mapa',
 };
 
 function toBounds(points: LatLng[]): [[number, number], [number, number]] {
@@ -65,7 +58,7 @@ function toFeatures(paths: StreetPath[]) {
         id: path.id,
         color: path.color,
         width: path.width ?? 6,
-        opacity: path.dimmed ? 0.18 : 0.95,
+        opacity: 0.95,
       },
       geometry: {
         type: 'LineString' as const,
@@ -87,7 +80,7 @@ function markerElement(marker: StreetMarker): HTMLElement {
 }
 
 export function StreetMap(props: StreetMapProps) {
-  const { paths, markers = [], focus, sketch, ariaLabel, inPage = false } = props;
+  const { paths, markers = [], focus, sketch, ariaLabel } = props;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerClass = useRef<typeof Marker | null>(null);
@@ -117,7 +110,6 @@ export function StreetMap(props: StreetMapProps) {
           minZoom: 8,
           maxPitch: 65,
           attributionControl: false,
-          cooperativeGestures: inPage,
           locale: LOCALE,
         });
         const created = map;
@@ -171,19 +163,7 @@ export function StreetMap(props: StreetMapProps) {
           });
         });
         created.on('click', (event) => {
-          const { onPick, onPathClick } = latest.current;
-          onPick?.([event.lngLat.lat, event.lngLat.lng]);
-          if (onPathClick && created.getLayer('route-line')) {
-            const { x, y } = event.point;
-            const hit = created.queryRenderedFeatures(
-              [
-                [x - 10, y - 10],
-                [x + 10, y + 10],
-              ],
-              { layers: ['route-line'] },
-            )[0];
-            if (hit) onPathClick(String(hit.properties.id));
-          }
+          latest.current.onPick?.([event.lngLat.lat, event.lngLat.lng]);
         });
       })
       .catch(() => {
@@ -202,7 +182,7 @@ export function StreetMap(props: StreetMapProps) {
       placed.current = [];
       map?.remove();
     };
-  }, [attempt, inPage]);
+  }, [attempt]);
 
   useEffect(() => {
     if (status !== 'sketch') return;
@@ -231,10 +211,13 @@ export function StreetMap(props: StreetMapProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (status !== 'map' || !map || !focus || focus.length === 0) return;
+    // El panel de abajo cambia de alto: primero se mide el espacio que quedó.
+    map.resize();
     map.fitBounds(toBounds(focus), {
-      padding: { top: 64, right: 72, bottom: 88, left: 64 },
+      padding: { top: 56, right: 60, bottom: 84, left: 48 },
       maxZoom: 16.6,
-      pitch: 45,
+      // Un punto se ve inclinado, con edificios; un recorrido, desde arriba.
+      pitch: focus.length === 1 ? 45 : 0,
       duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900,
     });
   }, [focus, status]);

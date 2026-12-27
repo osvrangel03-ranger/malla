@@ -1,30 +1,26 @@
 import { useEffect, useState } from 'react';
 import type { RouteIndex } from './types';
 import { clearDataCache, loadIndex } from './lib/data';
-import { hrefFor, useAppRoute } from './lib/router';
+import { useOverlay } from './lib/useOverlay';
+import { goBack, hrefFor, useAppRoute } from './lib/router';
 import type { AppRoute } from './lib/router';
-import { activeTabFor, BottomNav } from './components/BottomNav';
-import { ToolNav, toolTabFor } from './components/ToolNav';
+import { accountOf, findAccount, findPost, ME, STORIES } from './lib/social';
+import { BottomNav } from './components/BottomNav';
 import { Drawer } from './components/Drawer';
-import { ChevronLeftIcon, MenuIcon } from './components/Icons';
+import { ChevronLeftIcon, MenuIcon, NewsIcon, OfficialIcon, RoutesIcon } from './components/Icons';
 import { ErrorState, LoadingBlock } from './components/ui';
-import { RoutesView } from './views/RoutesView';
-import { RouteDetailView } from './views/RouteDetailView';
-import { DropoffView } from './views/DropoffView';
-import { MapView } from './views/MapView';
-import { TripView } from './views/TripView';
-import { SavedView } from './views/SavedView';
+import { TransitView } from './views/TransitView';
 import { NewsView } from './views/NewsView';
-import { FeedView, GroupsView, MarketplaceView, ProfileView } from './views/SoonView';
+import { ExploreView, HomeView } from './views/FeedView';
+import { MarketplaceView } from './views/MarketplaceView';
+import { PostView } from './views/PostView';
+import { ProfileView } from './views/ProfileView';
+import { StoryView } from './views/StoryView';
 
 const TITLES: Partial<Record<AppRoute['name'], string>> = {
-  groups: 'Grupos',
+  post: 'Publicación',
   marketplace: 'Marketplace',
-  profile: 'Perfil',
-  routes: 'Rutas de la zona',
-  trip: '¿Cómo llego?',
-  map: 'Mapa',
-  saved: 'Guardadas',
+  routes: 'Transporte',
   news: 'Novedades',
 };
 
@@ -34,6 +30,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const routesMenu = useOverlay();
 
   useEffect(() => {
     let alive = true;
@@ -62,50 +59,39 @@ export function App() {
     setAttempt((value) => value + 1);
   };
 
-  const isSocial =
-    route.name === 'feed' ||
-    route.name === 'groups' ||
-    route.name === 'marketplace' ||
-    route.name === 'profile';
-  const isDetail = route.name === 'detail' || route.name === 'dropoff';
-  const toolTab = isDetail || isSocial ? null : toolTabFor(route);
+  const account = route.name === 'profile' ? findAccount(route.id) : null;
+  const post = route.name === 'post' ? findPost(route.id) : null;
+  const socialView = renderSocial(route);
+  const isTransit = route.name === 'routes';
+  const hasBack = ['profile', 'post', 'news'].includes(route.name);
 
-  const entry =
-    index && (route.name === 'detail' || route.name === 'dropoff')
-      ? index.routes.find((item) => item.id === route.id) ?? null
-      : null;
-
-  const backHref =
-    route.name === 'dropoff' && entry
-      ? hrefFor({ name: 'detail', id: entry.id })
-      : hrefFor({ name: 'routes' });
   const title =
-    route.name === 'dropoff'
-      ? '¿Dónde me bajo?'
-      : route.name === 'detail'
-        ? `Ruta ${entry?.shortName ?? ''}`.trim()
+    route.name === 'me'
+      ? `@${accountOf(ME).handle}`
+      : route.name === 'profile'
+        ? account
+          ? `@${account.handle}`
+          : 'Perfil'
         : TITLES[route.name];
-  const strip = isSocial ? 'Prototipo · en construcción' : 'Prototipo · datos en revisión';
   const routeCount = index ? index.routes.length : null;
 
-  const socialView =
-    route.name === 'groups' ? (
-      <GroupsView />
-    ) : route.name === 'marketplace' ? (
-      <MarketplaceView />
-    ) : route.name === 'profile' ? (
-      <ProfileView />
-    ) : (
-      <FeedView />
-    );
+  if (route.name === 'story') {
+    const stories = STORIES[route.id];
+    if (stories) return <StoryView account={accountOf(route.id)} stories={stories} />;
+  }
 
   return (
-    <div className={`app ${route.name === 'feed' ? '' : 'app--cards'}`}>
+    <div className={`app ${socialView ? '' : 'app--cards'}`}>
       <header className="topbar">
-        {isDetail ? (
-          <a className="topbar-button" href={backHref} aria-label="Volver">
+        {hasBack ? (
+          <button
+            type="button"
+            className="topbar-button"
+            aria-label="Volver"
+            onClick={() => goBack({ name: 'explore' })}
+          >
             <ChevronLeftIcon size={24} />
-          </a>
+          </button>
         ) : (
           <button
             type="button"
@@ -122,19 +108,50 @@ export function App() {
           {title ? (
             <span>{title}</span>
           ) : (
-            <a className="brand" href={hrefFor({ name: 'feed' })}>
+            <a className="brand" href={hrefFor({ name: 'explore' })}>
               <span className="brand-name">malla</span>
               <span className="brand-dot" aria-hidden="true" />
             </a>
           )}
-          <small>{strip}</small>
+          {isTransit ? <small>Datos en revisión</small> : null}
         </div>
+        {hasBack ? (
+          account?.kind === 'team' ? (
+            <span className="topbar-button" role="img" aria-label="Cuenta oficial de Malla">
+              <OfficialIcon size={24} />
+            </span>
+          ) : null
+        ) : isTransit ? (
+          <button
+            type="button"
+            className="topbar-button"
+            aria-label="Ver todas las rutas"
+            aria-expanded={routesMenu.open}
+            aria-controls="routes-menu"
+            disabled={!index}
+            onClick={routesMenu.show}
+          >
+            <RoutesIcon size={28} />
+          </button>
+        ) : (
+          <a
+            className="topbar-button"
+            href={hrefFor({ name: 'news' })}
+            aria-label="Noticias y próximas actualizaciones"
+            title="Noticias"
+          >
+            <NewsIcon size={24} />
+          </a>
+        )}
       </header>
-      {toolTab ? <ToolNav active={toolTab} /> : null}
 
       <main className="app-main">
-        {isSocial ? (
+        {socialView ? (
           socialView
+        ) : route.name === 'marketplace' ? (
+          <MarketplaceView />
+        ) : route.name === 'news' ? (
+          <NewsView />
         ) : error ? (
           <div className="view boot-view">
             <ErrorState message={error} onRetry={retry} />
@@ -148,31 +165,17 @@ export function App() {
             <LoadingBlock lines={2} />
           </div>
         ) : route.name === 'routes' ? (
-          <RoutesView index={index} />
-        ) : route.name === 'detail' ? (
-          entry ? (
-            <RouteDetailView entry={entry} />
-          ) : (
-            <NotFound />
-          )
-        ) : route.name === 'dropoff' ? (
-          entry ? (
-            <DropoffView entry={entry} />
-          ) : (
-            <NotFound />
-          )
-        ) : route.name === 'trip' ? (
-          <TripView index={index} />
-        ) : route.name === 'map' ? (
-          <MapView index={index} />
-        ) : route.name === 'saved' ? (
-          <SavedView index={index} />
-        ) : (
-          <NewsView />
-        )}
+          <TransitView
+            key={route.id}
+            index={index}
+            routeId={route.id ?? null}
+            routesOpen={routesMenu.open}
+            onCloseRoutes={routesMenu.hide}
+          />
+        ) : null}
       </main>
 
-      {!isDetail ? <BottomNav active={activeTabFor(route)} /> : null}
+      {post ? null : <BottomNav route={route} />}
 
       {menuOpen ? (
         <Drawer onClose={() => setMenuOpen(false)} routeCount={routeCount} />
@@ -181,13 +184,36 @@ export function App() {
   );
 }
 
-function NotFound() {
+function renderSocial(route: AppRoute) {
+  switch (route.name) {
+    case 'explore':
+      return <ExploreView />;
+    case 'home':
+      return <HomeView />;
+    case 'me':
+      return <ProfileView account={accountOf(ME)} />;
+    case 'profile': {
+      const account = findAccount(route.id);
+      return account ? <ProfileView key={account.id} account={account} /> : <Missing />;
+    }
+    case 'post': {
+      const post = findPost(route.id);
+      return post ? <PostView key={post.id} post={post} /> : <Missing />;
+    }
+    case 'story':
+      return <Missing />;
+    default:
+      return null;
+  }
+}
+
+function Missing() {
   return (
     <div className="view boot-view">
-      <h1>Esa ruta no está en el índice.</h1>
-      <p className="muted">Puede que el enlace esté viejo o que la ruta haya cambiado de nombre.</p>
-      <a className="button button-primary" href={hrefFor({ name: 'routes' })}>
-        Volver a las rutas
+      <h1>Esto ya no está.</h1>
+      <p className="muted">Puede que el enlace esté viejo.</p>
+      <a className="button button-primary" href={hrefFor({ name: 'explore' })}>
+        Ir a Explorar
       </a>
     </div>
   );

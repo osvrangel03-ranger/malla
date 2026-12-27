@@ -26,7 +26,7 @@ export function MenuIcon({ size = 22, className }: IconProps) {
   );
 }
 
-export function FeedIcon({ size = 22, className }: IconProps) {
+export function HomeIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
       <path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6h-3.6v-5.4a2.8 2.8 0 0 0-5.6 0v5.4H5.6A1.6 1.6 0 0 1 4 19v-8.4Z" />
@@ -45,15 +45,6 @@ export function GroupsIcon({ size = 22, className }: IconProps) {
   );
 }
 
-export function TagIcon({ size = 22, className }: IconProps) {
-  return (
-    <svg {...svgProps(size, className)}>
-      <path d="M20 12.6 12.6 20 4 11.4V4h7.4L20 12.6Z" />
-      <circle cx="8.2" cy="8.2" r="1.2" />
-    </svg>
-  );
-}
-
 export function ProfileIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
@@ -63,12 +54,55 @@ export function ProfileIcon({ size = 22, className }: IconProps) {
   );
 }
 
-export function RouteIcon({ size = 22, className }: IconProps) {
+export function EyeIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
-      <circle cx="6" cy="18" r="2.2" />
-      <circle cx="18" cy="6" r="2.2" />
-      <path d="M8.2 18H14a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h.8" />
+      <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </svg>
+  );
+}
+
+export function HeartIcon({ size = 22, className, filled = false }: IconProps & { filled?: boolean }) {
+  return (
+    <svg {...svgProps(size, className)} fill={filled ? 'currentColor' : 'none'}>
+      <path d="M12 20.2S3.4 15.4 3.4 9.3A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.6 2.6c0 6.1-8.6 10.9-8.6 10.9Z" />
+    </svg>
+  );
+}
+
+export function CommentIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M6 4.2h12A2.3 2.3 0 0 1 20.3 6.5v8.2a2.3 2.3 0 0 1-2.3 2.3h-7l-4.6 3.5V17H6a2.3 2.3 0 0 1-2.3-2.3V6.5A2.3 2.3 0 0 1 6 4.2Z" />
+    </svg>
+  );
+}
+
+export function OfficialIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M8.7 4.1A3.6 3.6 0 0 1 15.3 4.1A3.6 3.6 0 0 1 19.9 8.7A3.6 3.6 0 0 1 19.9 15.3A3.6 3.6 0 0 1 15.3 19.9A3.6 3.6 0 0 1 8.7 19.9A3.6 3.6 0 0 1 4.1 15.3A3.6 3.6 0 0 1 4.1 8.7A3.6 3.6 0 0 1 8.7 4.1Z" />
+      <path d="m8.6 12.2 2.4 2.4 4.5-4.8" />
+    </svg>
+  );
+}
+
+export function SendIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M4 11.8 20.5 4 15 20.5l-3.6-6.6L4 11.8Z" />
+      <path d="M20.5 4 11.4 13.9" />
+    </svg>
+  );
+}
+
+export function ImageIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <circle cx="8.7" cy="9.5" r="1.5" />
+      <path d="m4 17 5-4.5 3.5 3 3-2.5 5 4.5" />
     </svg>
   );
 }
@@ -82,10 +116,29 @@ export function MapIcon({ size = 22, className }: IconProps) {
   );
 }
 
-export function BookmarkIcon({ size = 22, className, filled = false }: IconProps & { filled?: boolean }) {
+/** La primera “M” de Malla: un trazo que llega a su punto. Abre el menú de rutas. */
+export function RoutesIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)} strokeWidth={2.2}>
+      <path d="M4.8 19V6.6l7.2 7 7.2-7v8.6" />
+      <circle cx="19.2" cy="19" r="1.9" fill="var(--accent)" stroke="none" />
+    </svg>
+  );
+}
+
+export function PushpinIcon({ size = 22, className, filled = false }: IconProps & { filled?: boolean }) {
   return (
     <svg {...svgProps(size, className)} fill={filled ? 'currentColor' : 'none'}>
-      <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z" />
+      <path d="M8.5 3.5h7l-1 6.2 3.5 3.6v1.9H6v-1.9l3.5-3.6-1-6.2Z" />
+      <path d="M12 15.2v5.6" />
+    </svg>
+  );
+}
+
+export function SwapIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5" />
     </svg>
   );
 }
@@ -105,15 +158,6 @@ export function SearchIcon({ size = 20, className }: IconProps) {
     <svg {...svgProps(size, className)}>
       <circle cx="11" cy="11" r="7" />
       <path d="m16.5 16.5 4 4" />
-    </svg>
-  );
-}
-
-export function ArrowLeftIcon({ size = 20, className }: IconProps) {
-  return (
-    <svg {...svgProps(size, className)}>
-      <path d="M19 12H5" />
-      <path d="m11 18-6-6 6-6" />
     </svg>
   );
 }

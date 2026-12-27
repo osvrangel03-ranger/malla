@@ -1,47 +1,36 @@
 import type { AppRoute } from '../lib/router';
 import { hrefFor } from '../lib/router';
-import { FeedIcon, GroupsIcon, ProfileIcon, RouteIcon, TagIcon } from './Icons';
+import { EyeIcon, HomeIcon, ProfileIcon } from './Icons';
 
-export type TabName = 'feed' | 'groups' | 'routes' | 'marketplace' | 'profile';
+type TabName = 'home' | 'explore' | 'me';
 
-const items: { name: TabName; label: string; href: string; Icon: typeof FeedIcon }[] = [
-  { name: 'feed', label: 'Feed', href: hrefFor({ name: 'feed' }), Icon: FeedIcon },
-  { name: 'groups', label: 'Grupos', href: hrefFor({ name: 'groups' }), Icon: GroupsIcon },
-  { name: 'routes', label: 'Rutas', href: hrefFor({ name: 'routes' }), Icon: RouteIcon },
-  { name: 'marketplace', label: 'Marketplace', href: hrefFor({ name: 'marketplace' }), Icon: TagIcon },
-  { name: 'profile', label: 'Perfil', href: hrefFor({ name: 'profile' }), Icon: ProfileIcon },
+const items: { name: TabName; label: string; Icon: typeof HomeIcon }[] = [
+  { name: 'home', label: 'Tu gente', Icon: HomeIcon },
+  { name: 'explore', label: 'Explorar', Icon: EyeIcon },
+  { name: 'me', label: 'Perfil', Icon: ProfileIcon },
 ];
 
-export function BottomNav({ active }: { active: TabName }) {
+export function BottomNav({ route }: { route: AppRoute }) {
   return (
     <nav className="bottom-nav" aria-label="Navegación principal">
-      {items.map(({ name, label, href, Icon }) => {
-        const isActive = name === active;
+      {items.map(({ name, label, Icon }) => {
+        const isActive = name === route.name;
         return (
           <a
             key={name}
             className={`nav-item ${isActive ? 'is-active' : ''}`}
-            href={href}
+            href={hrefFor({ name })}
             aria-label={label}
             title={label}
             aria-current={isActive ? 'page' : undefined}
+            onClick={() => {
+              if (isActive) window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           >
-            <Icon size={25} />
+            <Icon size={27} />
           </a>
         );
       })}
     </nav>
   );
-}
-
-export function activeTabFor(route: AppRoute): TabName {
-  switch (route.name) {
-    case 'feed':
-    case 'groups':
-    case 'marketplace':
-    case 'profile':
-      return route.name;
-    default:
-      return 'routes';
-  }
 }

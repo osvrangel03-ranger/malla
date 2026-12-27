@@ -1,9 +1,8 @@
-import type { RouteDetail, RouteIndex, RouteIndexEntry } from '../types';
+import type { RouteIndex } from '../types';
 import type { RoutePath } from './trip';
 
 let indexCache: RouteIndex | null = null;
 let pathsCache: RoutePath[] | null = null;
-const routeCache = new Map<string, RouteDetail>();
 
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url, { cache: 'no-cache' });
@@ -18,15 +17,7 @@ export async function loadIndex(): Promise<RouteIndex> {
   return indexCache;
 }
 
-export async function loadRoute(entry: RouteIndexEntry): Promise<RouteDetail> {
-  const cached = routeCache.get(entry.id);
-  if (cached) return cached;
-  const detail = await getJson<RouteDetail>(`/data/${entry.file}`);
-  routeCache.set(entry.id, detail);
-  return detail;
-}
-
-/** Todos los trazados en un solo archivo, para comparar rutas sin pedir 140. */
+/** Todos los trazados en un solo archivo, para dibujar y comparar rutas. */
 export async function loadPaths(): Promise<RoutePath[]> {
   pathsCache ??= await getJson<RoutePath[]>('/data/trazados.json');
   return pathsCache;
@@ -35,5 +26,4 @@ export async function loadPaths(): Promise<RoutePath[]> {
 export function clearDataCache(): void {
   indexCache = null;
   pathsCache = null;
-  routeCache.clear();
 }

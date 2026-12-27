@@ -4,15 +4,23 @@ import { ChevronRightIcon, CloseIcon } from './Icons';
 
 type Tool =
   | { id: string; name: string; description: string; status: 'active'; href: string }
+  | { id: string; name: string; description: string; status: 'preview'; href: string }
   | { id: string; name: string; description: string; status: 'soon'; note: string };
 
 const TOOLS: Tool[] = [
   {
     id: 'rutas',
-    name: 'Rutas de la zona',
-    description: 'Mapa con calles, “¿cómo llego?” y guardadas.',
+    name: 'Transporte',
+    description: 'rutas en el mapa.',
     status: 'active',
     href: hrefFor({ name: 'routes' }),
+  },
+  {
+    id: 'marketplace',
+    name: 'Marketplace',
+    description: 'Comprar y vender cerca de casa.',
+    status: 'preview',
+    href: hrefFor({ name: 'marketplace' }),
   },
   {
     id: 'directorio',
@@ -92,18 +100,21 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
           <p className="drawer-label">Herramientas</p>
           <ul className="drawer-list">
             {TOOLS.map((tool) =>
-              tool.status === 'active' ? (
+              tool.status !== 'soon' ? (
                 <li key={tool.id}>
-                  <a className="drawer-tool is-active" href={tool.href} onClick={onClose}>
+                  <a className="drawer-tool" href={tool.href} onClick={onClose}>
                     <span className="drawer-tool-text">
                       <span className="drawer-tool-name">{tool.name}</span>
                       <span className="drawer-tool-desc">
-                        {routeCount ? `${routeCount} rutas · ` : ''}
+                        {tool.status === 'active' && routeCount ? `${routeCount} ` : ''}
                         {tool.description}
                       </span>
                     </span>
-                    <span className="drawer-tool-tag">Activa</span>
-                    <ChevronRightIcon size={16} />
+                    {tool.status === 'preview' ? (
+                      <span className="drawer-tool-tag is-soon">En proceso</span>
+                    ) : (
+                      <ChevronRightIcon size={18} />
+                    )}
                   </a>
                 </li>
               ) : (
@@ -130,12 +141,11 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
               ),
             )}
           </ul>
-          <p className="drawer-hint">Las herramientas se activan una por una.</p>
         </div>
 
         <div className="drawer-foot">
           <p>Sin cuentas. Sin anuncios. Sin algoritmo.</p>
-          <p className="drawer-version">Prototipo 0.1 · ZMST · dic 2026</p>
+          <p className="drawer-version">Prototipo 0.3 · ZMST · dic 2026</p>
         </div>
       </aside>
     </div>

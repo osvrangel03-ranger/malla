@@ -1,5 +1,5 @@
 // Genera las imágenes del feed: vistas reales del mapa de la zona con el estilo de Malla.
-// Uso: bun scripts/feed-images.mjs   (necesita internet y Edge o Chrome)
+// Uso: bun run feed [nombre...]   (necesita internet y Edge o Chrome)
 // Mapa: © OpenStreetMap, OpenMapTiles y OpenFreeMap. El crédito se ve sobre cada imagen.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -74,12 +74,17 @@ function paintMood(style, mood) {
   return style;
 }
 
-const SHOTS = [
-  { file: 'centro', mood: 'dusk', color: '#cf4425', center: [-97.8552, 22.2168], zoom: 16.2, pitch: 74, bearing: -28, ids: byNumber('7') },
+const STORY = [720, 1280];
+const ALL_SHOTS = [
+  { file: 'centro', size: [900, 1200], mood: 'dusk', color: '#cf4425', center: [-97.8552, 22.2168], zoom: 16.2, pitch: 74, bearing: -28, ids: byNumber('7') },
   { file: 'zona', center: [-97.853, 22.255], zoom: 11.9, pitch: 0, bearing: 0, ids: featured },
-  { file: 'playa', mood: 'day', color: '#cf4425', center: [-97.8175, 22.2835], zoom: 14.6, pitch: 72, bearing: 62, ids: byNumber('7') },
-  { file: 'altamira', mood: 'night', color: '#ff5a36', center: [-97.9375, 22.3935], zoom: 15.6, pitch: 70, bearing: 24, ids: byNumber('53') },
+  { file: 'playa', size: [1280, 640], mood: 'day', color: '#cf4425', center: [-97.8175, 22.2835], zoom: 14.6, pitch: 72, bearing: 62, ids: byNumber('7') },
+  { file: 'altamira', size: [800, 1200], mood: 'night', color: '#ff5a36', center: [-97.9375, 22.3935], zoom: 15.6, pitch: 70, bearing: 24, ids: byNumber('53') },
+  { file: 'historia-centro', size: STORY, mood: 'night', color: '#ff5a36', center: [-97.8552, 22.2168], zoom: 16, pitch: 68, bearing: -28, ids: byNumber('7') },
+  { file: 'historia-playa', size: STORY, mood: 'dusk', color: '#cf4425', center: [-97.8175, 22.2835], zoom: 14.6, pitch: 68, bearing: 62, ids: byNumber('7') },
 ];
+const wanted = process.argv.slice(2);
+const SHOTS = wanted.length ? ALL_SHOTS.filter((shot) => wanted.includes(shot.file)) : ALL_SHOTS;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const page = `<!doctype html><link rel="stylesheet" href="/maplibre-gl.css">
@@ -89,6 +94,7 @@ import {Map,setWorkerUrl} from '/maplibre-gl.mjs';
 setWorkerUrl('/maplibre-gl-worker.mjs');
 window.shot=(s)=>new Promise((done,fail)=>{
   setTimeout(()=>fail(new Error('El mapa tardó demasiado')),25000);
+  Object.assign(document.getElementById('m').style,{width:s.size[0]+'px',height:s.size[1]+'px'});
   const m=new Map({container:'m',style:s.style,center:s.center,zoom:s.zoom,pitch:s.pitch,maxPitch:85,bearing:s.bearing,attributionControl:false,interactive:false,fadeDuration:0,canvasContextAttributes:{preserveDrawingBuffer:true}});
   m.on('load',()=>{
     m.addSource('r',{type:'geojson',data:s.data});
@@ -151,6 +157,7 @@ try {
 
   fs.mkdirSync(OUT, { recursive: true });
   for (const shot of SHOTS) {
+    const size = shot.size ?? [SIZE, SIZE];
     const features = shot.ids.map((routeId) => {
       const route = JSON.parse(fs.readFileSync(path.join(DATA, `rutas/${routeId}.json`), 'utf8'));
       return {
@@ -162,13 +169,14 @@ try {
     const png = await evaluate(
       `shot(${JSON.stringify({
         ...shot,
+        size,
         style: paintMood(buildMapStyle(), shot.mood),
         width: shot.ids.length > 1 ? 4 : 9,
         data: { type: 'FeatureCollection', features },
       })})`,
     );
     const file = path.join(OUT, `${shot.file}.webp`);
-    await sharp(Buffer.from(png.split(',')[1], 'base64')).resize(SIZE, SIZE).webp({ quality: 80 }).toFile(file);
+    await sharp(Buffer.from(png.split(',')[1], 'base64')).resize(...size).webp({ quality: 80 }).toFile(file);
     console.log(`  ${shot.file}.webp ${Math.round(fs.statSync(file).size / 1024)} KB`);
   }
   await send('Browser.close');

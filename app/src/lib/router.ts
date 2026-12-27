@@ -1,101 +1,124 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 export type AppRoute =
-  | { name: 'feed' }
-  | { name: 'groups' }
+  | { name: 'explore' }
+  | { name: 'home' }
+  | { name: 'me' }
+  | { name: 'profile'; id: string }
+  | { name: 'post'; id: string }
+  | { name: 'story'; id: string }
   | { name: 'marketplace' }
-  | { name: 'profile' }
-  | { name: 'routes' }
-  | { name: 'detail'; id: string }
-  | { name: 'dropoff'; id: string }
-  | { name: 'map' }
-  | { name: 'trip' }
-  | { name: 'saved' }
+  | { name: 'routes'; id?: string }
   | { name: 'news' };
+
+function decode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
 
 export function parseHash(hash: string): AppRoute {
   const clean = hash.replace(/^#\/?/, '').replace(/\/+$/, '');
-  if (!clean) return { name: 'feed' };
-
   const [section, rawId] = clean.split('/');
-  const id = rawId ? decodeURIComponent(rawId) : '';
+  const id = rawId ? decode(rawId) : '';
 
   switch (section) {
+    case 'inicio':
     case 'grupos':
-      return { name: 'groups' };
+      return { name: 'home' };
+    case 'perfil':
+      return id ? { name: 'profile', id } : { name: 'me' };
+    case 'publicacion':
+      return id ? { name: 'post', id } : { name: 'explore' };
+    case 'historia':
+      return id ? { name: 'story', id } : { name: 'explore' };
     case 'marketplace':
       return { name: 'marketplace' };
-    case 'perfil':
-      return { name: 'profile' };
     case 'rutas':
-      return id ? { name: 'detail', id } : { name: 'routes' };
+    // Direcciones de versiones anteriores: ahora todo vive en la misma pantalla.
     case 'bajada':
-      return id ? { name: 'dropoff', id } : { name: 'routes' };
     case 'viaje':
-      return { name: 'trip' };
     case 'mapa':
-      return { name: 'map' };
     case 'guardadas':
-      return { name: 'saved' };
+      return id ? { name: 'routes', id } : { name: 'routes' };
     case 'novedades':
       return { name: 'news' };
     default:
-      return { name: 'feed' };
+      return { name: 'explore' };
   }
-}
-
-export function toHash(route: AppRoute): string {
-  switch (route.name) {
-    case 'groups':
-      return '#/grupos';
-    case 'marketplace':
-      return '#/marketplace';
-    case 'profile':
-      return '#/perfil';
-    case 'detail':
-      return `#/rutas/${encodeURIComponent(route.id)}`;
-    case 'dropoff':
-      return `#/bajada/${encodeURIComponent(route.id)}`;
-    case 'trip':
-      return '#/viaje';
-    case 'map':
-      return '#/mapa';
-    case 'saved':
-      return '#/guardadas';
-    case 'news':
-      return '#/novedades';
-    case 'routes':
-      return '#/rutas';
-    default:
-      return '#/';
-  }
-}
-
-export function useAppRoute(): AppRoute {
-  const [route, setRoute] = useState<AppRoute>(() => parseHash(window.location.hash));
-
-  useEffect(() => {
-    const onHashChange = () => setRoute(parseHash(window.location.hash));
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [route]);
-
-  return route;
-}
-
-export function navigate(route: AppRoute): void {
-  const hash = toHash(route);
-  if (window.location.hash === hash) {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
-  window.location.hash = hash;
 }
 
 export function hrefFor(route: AppRoute): string {
-  return toHash(route);
+  switch (route.name) {
+    case 'explore':
+      return '#/';
+    case 'home':
+      return '#/inicio';
+    case 'me':
+      return '#/perfil';
+    case 'profile':
+      return `#/perfil/${encodeURIComponent(route.id)}`;
+    case 'post':
+      return `#/publicacion/${encodeURIComponent(route.id)}`;
+    case 'story':
+      return `#/historia/${encodeURIComponent(route.id)}`;
+    case 'marketplace':
+      return '#/marketplace';
+    case 'routes':
+      return route.id ? `#/rutas/${encodeURIComponent(route.id)}` : '#/rutas';
+    case 'news':
+      return '#/novedades';
+  }
+}
+
+// Cada entrada del historial guarda su profundidad: así "volver" nunca saca de la app y al
+// regresar a una lista se conserva el punto donde iba la persona.
+const readDepth = (): number | undefined => {
+  const value = (window.history.state as { depth?: unknown } | null)?.depth;
+  return typeof value === 'number' ? value : undefined;
+};
+const writeDepth = (value: number) => window.history.replaceState({ depth: value }, '');
+
+let depth = readDepth() ?? 0;
+const scrollByDepth = new Map<number, number>();
+
+export function useAppRoute(): AppRoute {
+  const [entry, setEntry] = useState(() => ({
+    route: parseHash(window.location.hash),
+    scroll: 0,
+  }));
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    writeDepth(depth);
+    const onHashChange = () => {
+      const known = readDepth();
+      depth = known ?? depth + 1;
+      if (known === undefined) writeDepth(depth);
+      setEntry({
+        route: parseHash(window.location.hash),
+        scroll: known === undefined ? 0 : scrollByDepth.get(depth) ?? 0,
+      });
+    };
+    const onScroll = () => scrollByDepth.set(depth, window.scrollY);
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: entry.scroll, behavior: 'instant' });
+  }, [entry]);
+
+  return entry.route;
+}
+
+export function goBack(fallback: AppRoute): void {
+  if (depth > 0) window.history.back();
+  else window.location.replace(hrefFor(fallback));
 }

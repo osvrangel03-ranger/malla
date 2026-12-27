@@ -1,7 +1,7 @@
 {
   "name": "malla-rutas",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-data.mjs && vite",
@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "icons": "node scripts/generate-icons.mjs",
-    "feed": "bun scripts/feed-images.mjs"
+    "feed": "bun scripts/feed-images.mjs",
+    "lugares": "node scripts/places.mjs",
+    "apk": "bun run build && node scripts/build-apk.mjs"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",

@@ -73,9 +73,24 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [x] **Rediseño estilo Snapmatic de GTA 6:** foto a sangre, @malla, texto y lugar; barra
       inferior de solo iconos; tarjetas blancas sobre gris. Las imágenes del feed son vistas
       reales del mapa (`bun run feed`). Rutas ahora tiene icono en la barra inferior
+- [x] APK de prueba (`bun run apk`): firma y contenido verificados; falta abrirlo en un
+      teléfono
+- [x] **Maqueta social 0.2 (26 dic 2026):** barra de casita · ojo · perfil; publicaciones que se
+      abren en grande con me gusta, comentarios y compartir; perfiles, historia de Malla y
+      periódico con noticias. Logo nuevo: “m” gruesa con punto rojo. Probado en Edge a 390 y
+      340 px; falta en teléfono
+- [x] **Malla 0.3 (26 dic 2026):** Transporte en una sola pantalla (mapa en tu ubicación, de dónde
+      sales, a dónde vas, rutas recomendadas y menú derecho con búsqueda y pines); buscador de
+      lugares sin conexión; fotos 16:9, 3:4 y 1:1; ubicación opcional; comentarios en tarjetas
 
 ## Pendiente
 
+- [ ] Conseguir el recorrido de la ruta 102 (la fuente lo trae vacío) y revisar la 33, que
+      tiene un tramo recto de 8 km
+- [ ] **En pausa (26 dic 2026, Osvaldo):** servidor de la red social. Google Drive no sirve como
+      red (no junta publicaciones, seguidores ni comentarios de otros); Google sí sirve para
+      entrar. Opción gratis para empezar: Supabase (cuentas y datos; se pausa tras 1 semana sin
+      uso) y Cloudflare R2 (fotos, 10 GB). La demo se puede publicar sin servidor
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
 - [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
@@ -83,8 +98,6 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Verificar trazados con choferes o usuarios de la zona
 - [ ] Probar la PWA en un teléfono real (instalación, offline, tamaño táctil)
 - [ ] Publicar la demo (Cloudflare Pages o GitHub Pages) con “Prototipo · datos en revisión”
-- [ ] Decidir si la PWA instalada se llama “Malla” y abre en Feed, o conserva
-      “Malla - Rutas de la zona” y abre directo en Rutas
 - [ ] Definir el contacto para reportes: hoy WhatsApp se abre sin destinatario
 - [ ] Aprobar el plan de fase 1 y sus decisiones abiertas
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
@@ -126,6 +139,16 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       habla de calles, nunca de paradas, y el mapa no muestra paraderos.
 - **El mapa de calles es la vista principal** y el esquema queda como respaldo sin señal.
       Reemplaza la decisión “mapa esquemático primero”.
+- **Transporte y Marketplace son herramientas, no funciones sociales (26 dic 2026, Osvaldo).**
+      Viven solo en el menú ☰. El ojo es explorar; la casita, grupos y gente que sigues.
+      Reemplaza la barra Feed · Grupos · Marketplace · Perfil. La app se llama solo “Malla”.
+- **Contenido de ejemplo permitido (26 dic 2026, Osvaldo)** para mostrar la maqueta, siempre
+      marcado como “Ejemplo”. A @malla no se le inflan números.
+- **Transporte es una sola pantalla (26 dic 2026, Osvaldo)**, al estilo de Rutadirecta y DiDi.
+      Reemplaza las pestañas Rutas · ¿Cómo llego? · Mapa · Guardadas, el detalle de ruta y
+      “¿Dónde me bajo?” por ruta. Guardar ahora es fijar con un pin.
+- **Formatos de foto (26 dic 2026, Osvaldo):** 16:9, 3:4 y 1:1 en publicaciones, 9:16 en
+      historias. Se recorta en las listas y se ve completa al abrir.
 
 ## Notas
 

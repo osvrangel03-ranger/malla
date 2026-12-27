@@ -130,20 +130,6 @@ export function nearestPointOnPath(destination: LatLng, path: LatLng[]): Nearest
   return best;
 }
 
-export function nearestStop<T extends { lat: number; lng: number }>(
-  stops: T[],
-  point: LatLng,
-): { stop: T; distanceMeters: number } | null {
-  let best: { stop: T; distanceMeters: number } | null = null;
-  for (const stop of stops) {
-    const distanceMeters = haversine(point, [stop.lat, stop.lng]);
-    if (!best || distanceMeters < best.distanceMeters) {
-      best = { stop, distanceMeters };
-    }
-  }
-  return best;
-}
-
 /** Rumbo en grados del tramo del trazado donde cae un punto. */
 export function pathBearing(path: LatLng[], segmentIndex: number): number | null {
   const a = path[segmentIndex];

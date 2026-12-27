@@ -3,15 +3,14 @@
 PWA estática de las rutas de la Zona Metropolitana del Sur de Tamaulipas
 (Tampico, Ciudad Madero y Altamira). No tiene backend, cuentas ni anuncios.
 
-La interfaz ya viste el shell completo de Malla: barra inferior **Feed · Grupos · Rutas ·
-Marketplace · Perfil** y un menú lateral de herramientas. La única herramienta activa
-son las rutas; las demás se muestran como **“En proceso”** con una explicación, sin
-botones muertos. La app abre en Feed, con acceso directo a Rutas.
+La app abre en **Explorar** (el ojo). Abajo solo hay tres iconos: **Tu gente** (la casita:
+grupos y cuentas que sigues), **Explorar** y **Perfil**. Transporte y Marketplace están en el
+menú de herramientas; las noticias y próximas actualizaciones, en el periódico de arriba.
 
-El Feed abre con cuatro **publicaciones de muestra de Malla**: una vista real del
-mapa de la zona, texto, lugar y un enlace a la herramienta. No hay likes, comentarios ni métricas
-inventadas; la pantalla se marca como vista previa y aclara que por ahora solo publica
-Malla.
+Lo social es una **maqueta sin servidor** (`src/lib/social.ts`): las cuentas `.ejemplo` no son
+personas, llevan la etiqueta “Ejemplo” y usan marcos grises. Los números de @malla empiezan en
+cero. Me gusta, comentarios y seguidos se guardan solo en el teléfono
+(`src/lib/socialState.ts`).
 
 La fuente de verdad de los datos **no** está aquí: vive en
 [`../data/zona-metropolitana-sur-tamaulipas`](../data/zona-metropolitana-sur-tamaulipas).
@@ -31,6 +30,7 @@ bun run build        # datos + typecheck + build de producción en dist/
 bun run preview      # sirve dist/ en http://localhost:4173
 bun run typecheck    # solo TypeScript
 bun run icons        # regenera los PNG del icono desde los SVG
+bun run lugares      # rehace el buscador de lugares (internet)
 bun run feed         # regenera las imágenes del feed (internet y Edge o Chrome)
 ```
 
@@ -51,7 +51,7 @@ app/
 │   ├── types.ts         tipos del JSON de rutas
 │   ├── components/      navegación, menú, tarjetas, SVG, avisos
 │   ├── lib/             datos, geo, formato, router, guardadas
-│   └── views/           Feed, grupos, marketplace, perfil, rutas, detalle, mapa…
+│   └── views/           explorar, casita, publicación, perfil, historia, transporte…
 └── vite.config.ts       PWA (manifest + service worker)
 ```
 
@@ -63,8 +63,13 @@ app/
 
 `public/data` es generado y está en `.gitignore`. No lo edites a mano.
 
-La app carga `index.json` al arrancar y el archivo de una ruta solo al abrirla.
-`trazados.json` junta todos los recorridos para “¿Cómo llego?”; lo genera `sync-data.mjs`.
+La app carga tres archivos: `index.json` (la lista), `trazados.json` (los recorridos, lo arma
+`sync-data.mjs`) y `lugares.json` (el buscador). La fuente no trae el recorrido de la ruta 102:
+aparece en la lista y avisa.
+
+`lugares.json` sale de OpenStreetMap con `bun run lugares`. Son colonias, comercios, escuelas y
+calles. Los nombres vienen tal cual del mapa: si falta un lugar, se agrega en OpenStreetMap o en
+`EXTRA`, dentro de `scripts/places.mjs`.
 
 ## Mapa
 
@@ -76,37 +81,31 @@ Tampico hay muchos y en otras colonias casi ninguno. Cualquiera puede agregarlos
 
 ## Rutas de la interfaz
 
-Se usa hash routing para que funcione en hosting estático sin rewrites:
+Se usa hash routing para que funcione en hosting estático sin rewrites: `#/` (Explorar),
+`#/inicio`, `#/perfil`, `#/perfil/<id>`, `#/publicacion/<id>`, `#/historia/<id>`,
+`#/marketplace`, `#/novedades`, `#/rutas` y `#/rutas/<id>` (abre el mapa con esa ruta). Las
+direcciones viejas (`#/viaje`, `#/mapa`, `#/guardadas`, `#/bajada/<id>`) llevan a Transporte.
 
-- `#/` (Feed), `#/grupos`, `#/marketplace`, `#/perfil`
-- `#/rutas`
-- `#/rutas/<id>`
-- `#/bajada/<id>`
-- `#/viaje` (¿Cómo llego?)
-- `#/mapa`
-- `#/guardadas`
-- `#/novedades`
+## Publicaciones
 
-Dentro de Rutas, las pestañas **Rutas · ¿Cómo llego? · Mapa · Guardadas · Novedades**
-viven bajo la misma herramienta. El menú lateral ☰ está en todas las pantallas menos en el
-detalle y “¿Dónde me bajo?”, que llevan botón de regreso.
+Tres formatos: 16:9, 1:1 y 3:4; las historias, 9:16. En las listas cada foto se recorta al más
+cercano (`feedRatio`, en `src/lib/social.ts`) y al abrirla se ve completa. El lugar es opcional.
 
-## ¿Dónde me bajo?
+## Transporte
 
-No hay paradas formales en Tampico ni Madero. Al tocar el mapa, la app proyecta el punto
-elegido sobre cada segmento del trazado, elige el más cercano y lee el nombre de esa calle
-en el mosaico de OpenStreetMap (`src/lib/streets.ts`). Sin señal dice “el punto marcado”.
-El cálculo es local y no guarda coordenadas.
+Una sola pantalla (`TransitView`): mapa, de dónde sales y a dónde vas. Al entrar pide la
+ubicación para abrir el mapa ahí. El icono de arriba a la derecha abre las 140 rutas con
+buscador; tocar una la traza y dejarla presionada la fija arriba.
 
-## ¿Cómo llego?
-
-Busca rutas que pasen a 500 m o menos de los dos puntos y las ordena por lo que se camina.
-No calcula transbordos ni afirma el sentido: ese dato no está verificado y la app lo avisa.
+Recomienda rutas que pasen a 500 m o menos de los dos puntos, primero las que piden caminar
+menos y dan menos vuelta (`src/lib/trip.ts`). No calcula transbordos ni afirma el sentido: ese
+dato no está verificado y la app lo avisa. Aquí no hay paradas: dice en qué calle subirte y
+bajarte, leída del mapa (`src/lib/streets.ts`).
 
 ## PWA y offline
 
 `vite-plugin-pwa` precachea la app, el mapa, las imágenes y **todos** los JSON
-(~3.5 MB). Las calles se guardan solo en las zonas ya vistas (hasta 500 archivos, 30 días). Después de la primera visita funciona sin internet. El service worker se
+(~3.3 MB). Las calles se guardan solo en las zonas ya vistas (hasta 500 archivos, 30 días). Después de la primera visita funciona sin internet. El service worker se
 registra solo en producción.
 
 ### Nota sobre Windows
@@ -115,12 +114,20 @@ Workbox escribe un archivo temporal en el directorio temporal del sistema. En eq
 donde ese directorio está restringido, el build falla con `EPERM`. `vite.config.ts`
 redirige `TEMP`/`TMP` a `app/.tmp` antes de compilar; esa carpeta está ignorada por git.
 
+## APK de prueba
+
+`bun run apk` compila la PWA y la mete en una app mínima de Android (`android/`), sin Gradle.
+Necesita `JAVA_HOME` y `ANDROID_HOME` (con `build-tools` y una plataforma). El resultado queda
+en `apk/`, fuera de git, firmado con la llave de depuración: sirve para probar, no para Google
+Play. En el APK, "Compartir" copia una dirección interna que no abre en otros teléfonos.
+
 ## Privacidad
 
 - Sin cuentas, cookies de rastreo ni analítica.
-- Las rutas guardadas viven en `localStorage` (`malla:saved:v1`).
+- Las rutas fijadas viven en `localStorage` (`malla:saved:v1`).
 - OpenFreeMap recibe la dirección IP y la zona del mapa que se está viendo.
-- La ubicación solo se pide si el usuario toca “Usar mi ubicación” y no se almacena.
+- La ubicación se pide al abrir Transporte o al tocar su botón. No se guarda ni se envía.
+- Lo que se escribe en el buscador se resuelve en el teléfono.
 
 ## Aviso
 

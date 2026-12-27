@@ -20,10 +20,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'favicon-32.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Malla - Rutas de la zona',
-        short_name: 'Malla Rutas',
+        name: 'Malla',
+        short_name: 'Malla',
         description:
-          'Las rutas de Tampico, Ciudad Madero y Altamira. Gratis, sin cuentas y sin anuncios.',
+          'Lo que pasa cerca de ti en Tampico, Ciudad Madero y Altamira. Prototipo sin anuncios.',
         lang: 'es-MX',
         start_url: '/',
         scope: '/',
@@ -31,7 +31,7 @@ export default defineConfig({
         orientation: 'portrait',
         theme_color: '#ffffff',
         background_color: '#ffffff',
-        categories: ['travel', 'navigation'],
+        categories: ['social', 'navigation'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

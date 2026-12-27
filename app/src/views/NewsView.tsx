@@ -1,29 +1,60 @@
 import { useEffect, useState } from 'react';
+import { share } from '../lib/share';
 import { formatDate } from '../lib/format';
-import { hrefFor } from '../lib/router';
 import { ArrowRightIcon, CheckIcon, FlagIcon, ShareIcon } from '../components/Icons';
 import { SectionHeader } from '../components/ui';
 
-const ROADMAP = [
+const NEWS = [
   {
-    title: 'Marketplace local',
-    phase: 'Fase 2',
-    text: 'Vender y comprar dentro de la zona, con verificación de vendedor. Se activa cuando haya comunidad y presupuesto.',
+    date: '26 dic 2026',
+    title: 'Transporte más simple',
+    text: 'Una sola pantalla: el mapa, de dónde sales y a dónde vas. Las 140 rutas están en el menú de la derecha; deja presionada una para fijarla.',
   },
+  {
+    date: '26 dic 2026',
+    title: 'Fotos en tres formatos',
+    text: 'Horizontal, vertical y cuadrada. Al abrir la publicación la foto se ve completa.',
+  },
+  {
+    date: '26 dic 2026',
+    title: 'Malla se siente más red social',
+    text: 'Perfiles, historias, me gusta y comentarios de muestra. Las rutas y el Marketplace pasaron al menú de herramientas.',
+  },
+  {
+    date: '26 dic 2026',
+    title: 'Mapa con calles y ¿Cómo llego?',
+    text: 'Ya se ven calles, edificios y negocios. Marca de dónde sales y a dónde vas para saber qué ruta te sirve.',
+  },
+  {
+    date: '14 dic 2026',
+    title: 'Prototipo 0.1',
+    text: '140 rutas de la zona, con búsqueda y guardadas. Funcionan sin conexión.',
+  },
+];
+
+const UPCOMING = [
+  {
+    title: 'Sentido, frecuencia y horario',
+    text: 'Confirmar en la calle hacia dónde va, cada cuánto y a qué hora pasa cada ruta.',
+  },
+  {
+    title: 'Cuentas y publicaciones de verdad',
+    text: 'Una cuenta por persona, verificada por teléfono, para publicar, seguir y comentar.',
+  },
+];
+
+const IDEAS = [
   {
     title: 'Mensajes',
-    phase: 'Fase 2',
-    text: 'Conversaciones 1:1 para acordar una compra o pedir ayuda. Sin feed algorítmico.',
+    text: 'Conversaciones uno a uno para acordar una compra o pedir ayuda.',
   },
   {
-    title: 'Verificación por teléfono',
-    phase: 'Fase 2',
-    text: 'Una cuenta por persona para poder confiar en quien vende. No se activa en la fase de rutas.',
+    title: 'Marketplace local',
+    text: 'Vender y comprar dentro de la zona, con vendedores verificados.',
   },
   {
-    title: 'Más zonas',
-    phase: 'Fase 3',
-    text: 'Llevar el mismo modelo a otras ciudades, con datos y temas propios de cada lugar.',
+    title: 'Más ciudades',
+    text: 'Llevar Malla a otros lugares, con datos y temas propios de cada uno.',
   },
 ];
 
@@ -36,89 +67,36 @@ export function NewsView() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const shareUrl = `${window.location.origin}${window.location.pathname}`;
   const reportText =
     'Hola, quiero reportar un cambio en las rutas de Malla (Tampico, Madero o Altamira): ';
   const reportUrl = `https://wa.me/?text=${encodeURIComponent(reportText)}`;
 
   const handleShare = async () => {
-    const data = {
-      title: 'Malla - Rutas de la zona',
-      text: 'Las rutas de Tampico, Ciudad Madero y Altamira. Sin cuentas y sin anuncios.',
-      url: shareUrl,
-    };
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+    const result = await share('Malla: lo que pasa cerca de ti en Tampico, Ciudad Madero y Altamira.');
+    setCopied(result === 'copied');
   };
 
   return (
     <div className="view news-view">
       <header className="page-head">
         <h1>Novedades</h1>
-        <p>Lo que cambió y lo que sigue.</p>
       </header>
 
-      <section className="section">
-        <SectionHeader title="Ahora" />
+      <section>
+        <SectionHeader title="Noticias" />
         <div className="news-list">
-          <article className="news-item">
-            <span className="news-date">26 dic 2026</span>
-            <h3>Mapa con calles y ¿Cómo llego?</h3>
-            <p>
-              Ya se ven calles, edificios y negocios. Marca de dónde sales y a dónde vas para saber
-              qué ruta te sirve, en qué calle subirte y en cuál bajarte.
-            </p>
-          </article>
-          <article className="news-item">
-            <span className="news-date">14 dic 2026</span>
-            <h3>Prototipo 0.1</h3>
-            <p>
-              140 rutas de la zona, búsqueda, guardadas y funcionamiento sin conexión. Los datos
-              vienen de Rutadirecta y están marcados como “en revisión”.
-            </p>
-          </article>
-          <article className="news-item">
-            <span className="news-date">Próximo</span>
-            <h3>Sentido, frecuencia y horario</h3>
-            <p>
-              Confirmar en campo hacia dónde va, cada cuánto y a qué hora pasa cada ruta. La tarifa se queda
-              fuera por ahora: cambia según la ruta y la zona, y no queremos publicar un
-              precio que no se cumpla.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section">
-        <SectionHeader title="Después" />
-        <div className="roadmap-list">
-          {ROADMAP.map((item) => (
-            <article className="roadmap-row" key={item.title}>
-              <span className="roadmap-phase">{item.phase}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+          {NEWS.map((item) => (
+            <article className="news-item" key={item.title}>
+              <span className="news-date">{item.date}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </article>
           ))}
         </div>
-        <p className="small-muted">
-          No son botones muertos ni promesas con fecha. Se construyen cuando la fase de rutas
-          tenga comunidad y financiamiento.
-        </p>
       </section>
+
+      <NewsBlock title="Próximas actualizaciones" items={UPCOMING} />
+      <NewsBlock title="Ideas" items={IDEAS} note="Todavía no tienen fecha." />
 
       <section className="section">
         <SectionHeader title="Ayuda" />
@@ -135,7 +113,7 @@ export function NewsView() {
         {copied ? (
           <p className="share-toast" role="status">
             <CheckIcon size={16} />
-            Enlace copiado
+            Copiado
           </p>
         ) : null}
       </section>
@@ -152,20 +130,21 @@ export function NewsView() {
           sentido, la frecuencia y los horarios están en revisión.
         </p>
         <p>
-          El mapa de calles es de{' '}
+          El mapa y el buscador de lugares usan datos de{' '}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
             OpenStreetMap
           </a>{' '}
-          y lo entrega{' '}
+          ; el mapa lo entrega{' '}
           <a href="https://openfreemap.org" target="_blank" rel="noreferrer">
             OpenFreeMap
           </a>
           . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no
-          le mandamos tu nombre ni tus rutas guardadas.
+          le mandamos tu nombre ni tus rutas fijadas.
         </p>
         <p>
-          No pedimos cuenta, no usamos cookies de rastreo y no guardamos tu ubicación. Las
-          rutas guardadas viven en este navegador. Las rutas funcionan sin conexión después de
+          No pedimos cuenta ni usamos cookies de rastreo. Transporte pide tu ubicación para abrir
+          el mapa donde estás; no se guarda ni se envía. Lo que buscas tampoco sale del teléfono. Tus
+          rutas fijadas, me gusta y comentarios se quedan en este teléfono. Las rutas funcionan sin conexión después de
           la primera visita; las calles, solo en las zonas que ya hayas visto.
         </p>
         <div className="about-links">
@@ -175,11 +154,33 @@ export function NewsView() {
           <a href="https://github.com/osvrangel03-ranger/malla" target="_blank" rel="noreferrer">
             Ver el proyecto en GitHub <ArrowRightIcon size={15} />
           </a>
-          <a href={hrefFor({ name: 'routes' })}>
-            Volver a las rutas <ArrowRightIcon size={15} />
-          </a>
         </div>
       </section>
     </div>
+  );
+}
+
+function NewsBlock({
+  title,
+  items,
+  note,
+}: {
+  title: string;
+  items: { title: string; text: string }[];
+  note?: string;
+}) {
+  return (
+    <section className="section">
+      <SectionHeader title={title} />
+      <div className="news-list">
+        {items.map((item) => (
+          <article className="news-item" key={item.title}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      {note ? <p className="small-muted">{note}</p> : null}
+    </section>
   );
 }

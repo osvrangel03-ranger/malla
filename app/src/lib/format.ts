@@ -1,5 +1,3 @@
-import type { StopKind, VerificationStatus } from '../types';
-
 export function normalizeText(value: string): string {
   return value
     .normalize('NFD')
@@ -40,17 +38,3 @@ export function formatDate(value: string | null | undefined): string {
   if (Number.isNaN(date.getTime())) return value;
   return dateFormatter.format(date);
 }
-
-export const VERIFICATION_LABEL: Record<VerificationStatus, string> = {
-  unverified: 'Sin verificar',
-  partial: 'Parcial',
-  verified: 'Verificada',
-  outdated: 'Desactualizada',
-};
-
-export const KIND_LABEL: Record<StopKind, string> = {
-  corner: 'Esquina',
-  landmark: 'Referencia',
-  formal: 'Parada',
-  terminal: 'Base',
-};
