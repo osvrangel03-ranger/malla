@@ -28,7 +28,7 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 1. **Ciudad primero.** El contenido de tu ciudad es el corazón.
 2. **Cronología, no algoritmo.** Nada está por encima de otra cosa por pago o engagement.
-3. **Identidad real.** Verificación por teléfono + ciudad. Sin fantasmas.
+3. **Identidad real.** Hoy se entra con Google; para vender hará falta verificación adicional.
 4. **Cero publicidad.** Ningún anuncio, ningún contenido patrocinado disfrazado.
 5. **Publicaciones personales.** Hechas por personas, no granjas automatizadas.
 6. **Es una herramienta.** Si no sirve para resolver algo concreto, no es prioridad.
@@ -36,15 +36,15 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Fase 1 — Malla Rutas.** La PWA ya existe en [`app/`](app/): navegador de las 140
-rutas de Tampico, Ciudad Madero y Altamira, con búsqueda, detalle, mapa de calles, “¿Cómo llego?”,
-guardadas y “¿Dónde me bajo?”. No tiene backend ni cuentas.
+**Malla 0.4, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
 
-La interfaz ya viste el **shell completo de Malla**: barra inferior Feed · Grupos · Rutas ·
-Marketplace · Perfil y menú lateral de herramientas. Solo Rutas está activa; lo demás
-se muestra como “En proceso” con una explicación, sin botones muertos. El Feed abre
-con publicaciones de muestra de Malla —arte propio y enlaces reales— sin métricas
-inventadas.
+- **Red social:** entras con Google, eliges tu usuario y puedes publicar fotos, dar me gusta,
+  comentar, seguir a tu gente y reportar. Orden cronológico, sin métricas inventadas. Usa
+  Supabase; por ahora solo entran cuentas de prueba invitadas.
+- **Transporte:** 140 rutas de Tampico, Ciudad Madero y Altamira en un mapa de calles. Dices de
+  dónde sales y a dónde vas, y te muestra las rutas directas. Funciona sin cuenta.
+
+Marketplace, grupos e historias de la gente siguen en proceso.
 
 Sigue siendo un **prototipo con datos en revisión**: la fuente solo publica geometría,
 así que el sentido, la frecuencia y los horarios faltan por confirmar en 14 rutas
@@ -69,8 +69,8 @@ Instrucciones completas en [`app/README.md`](app/README.md). Los datos se editan
 | Fase | Objetivo | Estado |
 |---|---|---|
 | 0 | Visión, alcance y decisiones abiertas | Hecho |
-| 1 | **Malla Rutas**: 140 rutas, búsqueda, detalle, mapa, guardadas, offline, “¿dónde me bajo?” y referencias de 10–15 líneas | Prototipo funcional |
-| 2 | Marketplace, mensajes 1:1, verificación por teléfono y reputación de vendedores | Futuro, con comunidad y financiamiento |
+| 1 | **Red social y Transporte**: cuentas, fotos, comentarios, moderación y 140 rutas en el mapa | En prueba |
+| 2 | Marketplace, mensajes 1:1, verificación para vender y reputación de vendedores | Futuro, con comunidad y financiamiento |
 | 3 | Otras zonas, temas, apps nativas, federación multi-ciudad | Exploratorio |
 
 Detalle completo en [`docs/VISION-Y-ALCANCE.md`](docs/VISION-Y-ALCANCE.md).

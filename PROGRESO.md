@@ -93,11 +93,13 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       tiene un tramo recto de 8 km
 - [x] **Supabase real (28 dic 2026):** proyecto gratuito `malla` creado, base y reglas corridas,
       acceso por correo apagado y direcciones de regreso puestas. La app ya lee de ahí
-- [ ] **Entrar con Google:** Osvaldo activa la verificación en dos pasos (Google Cloud la exige);
-      se crea el cliente OAuth web con regreso a
-      `https://jqthrtgisnwvvtlrjipf.supabase.co/auth/v1/callback` y se pega en Supabase
-- [ ] Probar con cuentas reales y en teléfono (APK 0.4.0); si funciona, subir a GitHub
-      (autorizado). Hacer moderador a Osvaldo
+- [x] **Entrar con Google (28 dic 2026):** cliente OAuth web creado y activo en Supabase. Osvaldo
+      entró con su cuenta, hizo su perfil y publicó una foto en el servidor real; ya es moderador
+- [ ] Probar el APK 0.4.0 en un teléfono (Google debe regresar solo a la app)
+- [ ] Borrar en Google Cloud la primera clave secreta del cliente OAuth, que ya no se usa
+- [ ] **Abrir el acceso a todos:** hoy solo entran usuarios de prueba (máximo 100, se agregan por
+      correo). Para publicarlo, Google pide una página web con aviso de privacidad
+- [ ] Pedir permiso a Rutadirecta para usar sus datos antes del lanzamiento público
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
 - [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
