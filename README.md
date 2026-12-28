@@ -28,7 +28,7 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 1. **Ciudad primero.** El contenido de tu ciudad es el corazón.
 2. **Cronología, no algoritmo.** Nada está por encima de otra cosa por pago o engagement.
-3. **Identidad real.** Hoy se entra con Google; para vender hará falta verificación adicional.
+3. **Identidad real.** Se entra con Google, y las páginas confirmadas llevan verificado.
 4. **Cero publicidad.** Ningún anuncio, ningún contenido patrocinado disfrazado.
 5. **Publicaciones personales.** Hechas por personas, no granjas automatizadas.
 6. **Es una herramienta.** Si no sirve para resolver algo concreto, no es prioridad.
@@ -36,15 +36,15 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Malla 0.4, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
+**Malla 0.5, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
 
-- **Red social:** entras con Google, eliges tu usuario y puedes publicar fotos, dar me gusta,
-  comentar, seguir a tu gente y reportar. Orden cronológico, sin métricas inventadas. Usa
-  Supabase; por ahora solo entran cuentas de prueba invitadas.
-- **Transporte:** 140 rutas de Tampico, Ciudad Madero y Altamira en un mapa de calles. Dices de
+- **Red social:** entras con Google y publicas fotos e historias de 24 horas, comentas, sigues a tu
+  gente, abres páginas y grupos, y compras o vendes en el Marketplace. Orden cronológico, sin
+  métricas inventadas. Usa Supabase; por ahora solo entran cuentas de prueba invitadas.
+- **Rutas Públicas:** 140 rutas de Tampico, Ciudad Madero y Altamira en un mapa de calles. Dices de
   dónde sales y a dónde vas, y te muestra las rutas directas. Funciona sin cuenta.
 
-Marketplace, grupos e historias de la gente siguen en proceso.
+Fuera de esas tres ciudades, la app te invita a ser pionero y abrir Malla en la tuya.
 
 Sigue siendo un **prototipo con datos en revisión**: la fuente solo publica geometría,
 así que el sentido, la frecuencia y los horarios faltan por confirmar en 14 rutas
@@ -69,9 +69,9 @@ Instrucciones completas en [`app/README.md`](app/README.md). Los datos se editan
 | Fase | Objetivo | Estado |
 |---|---|---|
 | 0 | Visión, alcance y decisiones abiertas | Hecho |
-| 1 | **Red social y Transporte**: cuentas, fotos, comentarios, moderación y 140 rutas en el mapa | En prueba |
-| 2 | Marketplace, mensajes 1:1, verificación para vender y reputación de vendedores | Futuro, con comunidad y financiamiento |
-| 3 | Otras zonas, temas, apps nativas, federación multi-ciudad | Exploratorio |
+| 1 | **Red social y Rutas Públicas**: cuentas, páginas, grupos, historias, Marketplace, moderación y 140 rutas | En prueba |
+| 2 | Acceso para todos, avisos en el teléfono y la segunda ciudad | Futuro, con comunidad |
+| 3 | Temas, apps nativas, federación multi-ciudad | Exploratorio |
 
 Detalle completo en [`docs/VISION-Y-ALCANCE.md`](docs/VISION-Y-ALCANCE.md).
 

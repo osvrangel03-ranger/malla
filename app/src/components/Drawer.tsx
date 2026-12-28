@@ -1,57 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import type { AppRoute } from '../lib/router';
 import { hrefFor } from '../lib/router';
-import { ChevronRightIcon, CloseIcon } from './Icons';
+import { useSession } from '../lib/session';
+import { ZONE_NAME } from '../lib/zone';
+import {
+  ChevronRightIcon,
+  CloseIcon,
+  GroupIcon,
+  InboxIcon,
+  PinIcon,
+  RoutesIcon,
+  ShieldIcon,
+  StoreIcon,
+} from './Icons';
 
-type Tool =
-  | { id: string; name: string; description: string; status: 'active'; href: string }
-  | { id: string; name: string; description: string; status: 'preview'; href: string }
-  | { id: string; name: string; description: string; status: 'soon'; note: string };
-
-const TOOLS: Tool[] = [
-  {
-    id: 'rutas',
-    name: 'Transporte',
-    description: 'rutas en el mapa.',
-    status: 'active',
-    href: hrefFor({ name: 'routes' }),
-  },
-  {
-    id: 'marketplace',
-    name: 'Marketplace',
-    description: 'Comprar y vender cerca de casa.',
-    status: 'preview',
-    href: hrefFor({ name: 'marketplace' }),
-  },
-  {
-    id: 'directorio',
-    name: 'Directorio local',
-    description: 'Negocios y oficios de tu colonia.',
-    status: 'soon',
-    note: 'Se activa cuando exista verificación de negocios y un directorio revisado. Todavía no recibe registros.',
-  },
-  {
-    id: 'reportes',
-    name: 'Reportes del barrio',
-    description: 'Baches, fugas y luminarias.',
-    status: 'soon',
-    note: 'Necesita un canal con el municipio y moderación. Por ahora no recibe reportes.',
-  },
-  {
-    id: 'eventos',
-    name: 'Eventos',
-    description: 'Qué pasa cerca de ti.',
-    status: 'soon',
-    note: 'Se abre cuando exista una comunidad que publique. Todavía no hay eventos que mostrar.',
-  },
-];
-
-type DrawerProps = {
-  onClose: () => void;
-  routeCount: number | null;
+type Tool = {
+  route: AppRoute;
+  name: string;
+  description: string;
+  Icon: typeof StoreIcon;
+  badge?: number;
 };
 
-export function Drawer({ onClose, routeCount }: DrawerProps) {
-  const [openTool, setOpenTool] = useState<string | null>(null);
+export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCount: number | null }) {
+  const { me } = useSession();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -70,6 +42,70 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
     };
   }, [onClose]);
 
+  const tools: Tool[] = [
+    {
+      route: { name: 'routes' },
+      name: 'Rutas Públicas',
+      description: `${routeCount ? `${routeCount} rutas` : 'Las rutas'} en el mapa`,
+      Icon: RoutesIcon,
+    },
+    {
+      route: { name: 'marketplace' },
+      name: 'Marketplace',
+      description: 'Comprar y vender cerca de casa',
+      Icon: StoreIcon,
+    },
+    {
+      route: { name: 'groups' },
+      name: 'Grupos',
+      description: 'Tu colonia, tu equipo, tu gente',
+      Icon: GroupIcon,
+    },
+  ];
+  const contact: Tool[] = [
+    {
+      route: { name: 'inbox' },
+      name: 'Escribir a Malla',
+      description: 'Ideas, dudas o una ruta que cambió',
+      Icon: InboxIcon,
+      badge: me?.unread,
+    },
+    ...(me?.is_moderator
+      ? [
+          {
+            route: { name: 'admin' } as const,
+            name: 'Administrar',
+            description: 'Buzón, pioneros y reportes',
+            Icon: ShieldIcon,
+            badge: me.pending,
+          },
+        ]
+      : []),
+  ];
+
+  const list = (items: Tool[]) => (
+    <ul className="drawer-list">
+      {items.map(({ route, name, description, Icon, badge }) => (
+        <li key={name}>
+          <a className="drawer-tool" href={hrefFor(route)} onClick={onClose}>
+            <Icon size={24} />
+            <span className="drawer-tool-text">
+              <span className="drawer-tool-name">{name}</span>
+              <span className="drawer-tool-desc">{description}</span>
+            </span>
+            {badge ? (
+              <span className="badge" aria-label={`${badge} sin atender`}>
+                {badge}
+              </span>
+            ) : (
+              <ChevronRightIcon size={18} />
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <div className="drawer-layer">
       <button type="button" className="drawer-scrim" aria-label="Cerrar menú" onClick={onClose} />
@@ -81,10 +117,17 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
         aria-labelledby="drawer-title"
       >
         <div className="drawer-head">
-          <span id="drawer-title" className="brand">
-            <span className="brand-name">malla</span>
-            <span className="brand-dot" aria-hidden="true" />
-          </span>
+          <div>
+            <span id="drawer-title" className="brand">
+              <span className="brand-name">malla</span>
+              <span className="brand-dot" aria-hidden="true" />
+            </span>
+            <a className="drawer-zone" href={hrefFor({ name: 'zone' })} onClick={onClose}>
+              <PinIcon size={16} />
+              <span className="sr-only">Estás en </span>
+              {ZONE_NAME}
+            </a>
+          </div>
           <button
             ref={closeRef}
             type="button"
@@ -98,59 +141,23 @@ export function Drawer({ onClose, routeCount }: DrawerProps) {
 
         <div className="drawer-body">
           <p className="drawer-label">Herramientas</p>
-          <ul className="drawer-list">
-            {TOOLS.map((tool) =>
-              tool.status !== 'soon' ? (
-                <li key={tool.id}>
-                  <a className="drawer-tool" href={tool.href} onClick={onClose}>
-                    <span className="drawer-tool-text">
-                      <span className="drawer-tool-name">{tool.name}</span>
-                      <span className="drawer-tool-desc">
-                        {tool.status === 'active' && routeCount ? `${routeCount} ` : ''}
-                        {tool.description}
-                      </span>
-                    </span>
-                    {tool.status === 'preview' ? (
-                      <span className="drawer-tool-tag is-soon">En proceso</span>
-                    ) : (
-                      <ChevronRightIcon size={18} />
-                    )}
-                  </a>
-                </li>
-              ) : (
-                <li key={tool.id}>
-                  <button
-                    type="button"
-                    className={`drawer-tool ${openTool === tool.id ? 'is-open' : ''}`}
-                    aria-expanded={openTool === tool.id}
-                    onClick={() => setOpenTool(openTool === tool.id ? null : tool.id)}
-                  >
-                    <span className="drawer-tool-text">
-                      <span className="drawer-tool-name">{tool.name}</span>
-                      <span className="drawer-tool-desc">{tool.description}</span>
-                    </span>
-                    <span className="drawer-tool-tag is-soon">En proceso</span>
-                  </button>
-                  {openTool === tool.id ? (
-                    <div className="drawer-note" role="status">
-                      <p>{tool.note}</p>
-                      <p className="drawer-note-status">En proceso · esperando actualizaciones</p>
-                    </div>
-                  ) : null}
-                </li>
-              ),
-            )}
-          </ul>
+          {list(tools)}
+          <p className="drawer-label drawer-label--next">Malla</p>
+          {list(contact)}
         </div>
 
         <div className="drawer-foot">
+          <p>
+            <a href={hrefFor({ name: 'news', id: 'preguntas' })} onClick={onClose}>
+              Preguntas frecuentes
+            </a>
+          </p>
           <p>
             <a href={hrefFor({ name: 'rules' })} onClick={onClose}>
               Reglas y privacidad
             </a>
           </p>
-          <p>Sin anuncios. Sin algoritmo.</p>
-          <p className="drawer-version">Prototipo 0.4 · ZMST · dic 2026</p>
+          <p className="drawer-version">Sin anuncios. Sin algoritmo. Versión 0.5</p>
         </div>
       </aside>
     </div>

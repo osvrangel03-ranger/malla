@@ -4,15 +4,15 @@ import { usePosts } from '../lib/posts';
 import { PostCard } from './PostCard';
 import { ErrorState, LoadingBlock } from './ui';
 
-type PostListProps = { listKey: string; query: FeedQuery; empty: ReactNode };
+type PostListProps = { listKey: string; query: FeedQuery; empty: ReactNode; inGroup?: boolean };
 
-export function PostList({ listKey, query, empty }: PostListProps) {
+export function PostList({ listKey, query, empty, inGroup }: PostListProps) {
   const { posts, loading, done, error, more } = usePosts(listKey, query);
 
   return (
     <>
       {posts.map((post, position) => (
-        <PostCard key={post.id} post={post} eager={position === 0} />
+        <PostCard key={post.id} post={post} eager={position === 0} inGroup={inGroup} />
       ))}
       {error ? (
         <div className="view">

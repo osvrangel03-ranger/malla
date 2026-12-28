@@ -5,7 +5,7 @@ import { PGlite } from '@electric-sql/pglite';
 
 const MIGRATIONS = new URL('../../supabase/migrations/', import.meta.url);
 
-export async function createDb() {
+export async function createDb(only = fs.readdirSync(MIGRATIONS).sort()) {
   const db = new PGlite();
   await db.exec(`
     create role anon nologin; create role authenticated nologin;
@@ -25,7 +25,7 @@ export async function createDb() {
     alter default privileges in schema public grant all on tables to anon, authenticated;
     alter default privileges in schema public grant all on functions to anon, authenticated;
   `);
-  for (const file of fs.readdirSync(MIGRATIONS).sort()) {
+  for (const file of only) {
     await db.exec(fs.readFileSync(new URL(file, MIGRATIONS), 'utf8'));
   }
   return db;

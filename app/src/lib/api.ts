@@ -1,5 +1,6 @@
 import { server } from './supabase';
-import type { Comment, Person, Post, Profile } from './social';
+import type { Photo } from './photo';
+import type { Comment, Group, Person, Point, Post, Profile, Story } from './social';
 
 type Result<T> = { data: T | null; error: { message: string } | null };
 
@@ -10,13 +11,23 @@ async function ask<T>(request: PromiseLike<Result<unknown>>): Promise<T> {
   return data as T;
 }
 
-type FeedRow = Omit<Post, 'author' | 'size' | 'link' | 'createdAt'> & {
+type FeedRow = Omit<
+  Post,
+  'author' | 'size' | 'link' | 'createdAt' | 'point' | 'group' | 'canDelete'
+> & {
   author_id: string;
   handle: string;
   name: string;
   kind: Person['kind'];
-  width: number;
-  height: number;
+  avatar: string | null;
+  verified: boolean;
+  lat: number | null;
+  lng: number | null;
+  group_id: string | null;
+  group_name: string | null;
+  can_delete: boolean;
+  width: number | null;
+  height: number | null;
   link_label: string | null;
   link_href: string | null;
   created_at: string;
@@ -24,12 +35,23 @@ type FeedRow = Omit<Post, 'author' | 'size' | 'link' | 'createdAt'> & {
 
 const toPost = (row: FeedRow): Post => ({
   id: row.id,
-  author: { id: row.author_id, handle: row.handle, name: row.name, kind: row.kind },
+  author: {
+    id: row.author_id,
+    handle: row.handle,
+    name: row.name,
+    kind: row.kind,
+    avatar: row.avatar,
+    verified: row.verified,
+  },
   image: row.image,
-  size: [row.width, row.height],
+  size: [row.width ?? 1, row.height ?? 1],
   alt: row.alt,
   caption: row.caption,
   place: row.place,
+  point: row.lat !== null && row.lng !== null ? { lat: row.lat, lng: row.lng } : null,
+  group: row.group_id ? { id: row.group_id, name: row.group_name ?? '' } : null,
+  mine: row.mine,
+  canDelete: row.can_delete,
   likes: row.likes,
   liked: row.liked,
   comments: row.comments,
@@ -42,6 +64,7 @@ export type FeedQuery = {
   by_author?: string;
   only_post?: string;
   before?: string;
+  in_group?: string;
 };
 
 export const PAGE_SIZE = 12;
@@ -51,16 +74,43 @@ export async function getPosts(query: FeedQuery): Promise<Post[]> {
   return rows.map(toPost);
 }
 
-export type Me = Person & { bio: string; is_moderator: boolean; is_banned: boolean };
+export type Me = Person & {
+  bio: string;
+  is_moderator: boolean;
+  is_banned: boolean;
+  /** Respuestas de Malla sin leer. */
+  unread: number;
+  /** Solo para moderación: mensajes y reportes por atender. */
+  pending: number;
+};
 
 export const getMe = async () => (await ask<Me[]>(server().rpc('me')))[0] ?? null;
 export const getFollows = () => ask<Person[]>(server().rpc('my_follows'));
 export const getProfile = async (handle: string) =>
   (await ask<Profile[]>(server().rpc('profile_page', { of_handle: handle })))[0] ?? null;
-export const getComments = (postId: string) =>
-  ask<Comment[]>(server().rpc('post_comments', { of_post: postId }));
 
-export type ProfileDraft = { handle: string; name: string; bio: string };
+/** Se comenta en una publicación o en un artículo del Marketplace. */
+export type CommentTarget = { post_id: string } | { listing_id: string };
+export const getComments = (target: CommentTarget) =>
+  ask<Comment[]>(
+    server().rpc(
+      'post_comments',
+      'post_id' in target ? { of_post: target.post_id } : { of_listing: target.listing_id },
+    ),
+  );
+
+export type ProfileDraft = {
+  handle: string;
+  name: string;
+  bio: string;
+  avatar?: string | null;
+  // Solo páginas.
+  category?: string | null;
+  place?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  phone?: string | null;
+};
 export const createProfile = (draft: ProfileDraft) => ask(server().from('profiles').insert(draft));
 export const updateProfile = (id: string, draft: ProfileDraft) =>
   ask(server().from('profiles').update(draft).eq('id', id));
@@ -79,35 +129,202 @@ export const setFollow = (accountId: string, on: boolean) =>
       : server().from('follows').delete().eq('followed_id', accountId),
   );
 
-export const sendComment = (postId: string, text: string) =>
-  ask(server().from('comments').insert({ post_id: postId, text }));
+export const sendComment = (target: CommentTarget, authorId: string, text: string) =>
+  ask(server().from('comments').insert({ ...target, author_id: authorId, text }));
 export const deleteComment = (id: string) => ask(server().from('comments').delete().eq('id', id));
+
+// ---------- Fotos ----------
 
 const photos = () => server().storage.from('fotos');
 
-export async function publish(
-  me: Me,
-  photo: { blob: Blob; width: number; height: number },
-  text: { caption: string; place: string | null },
-): Promise<void> {
+export async function uploadPhoto(me: Me, photo: Photo): Promise<string> {
   const extension = photo.blob.type === 'image/webp' ? 'webp' : 'jpg';
   const image = `${me.id}/${crypto.randomUUID()}.${extension}`;
   await ask(
     photos().upload(image, photo.blob, { contentType: photo.blob.type, cacheControl: '31536000' }),
   );
+  return image;
+}
+
+/** Las fotos incluidas en la app empiezan con "/" y no viven en el servidor. */
+export async function removePhotos(images: string[]): Promise<void> {
+  const own = images.filter((image) => image && !image.startsWith('/'));
+  if (own.length) await photos().remove(own);
+}
+
+/** Sube las fotos y luego guarda; si guardar falla, no quedan fotos sueltas. */
+async function withPhotos(me: Me, list: Photo[], save: (images: string[]) => Promise<unknown>) {
+  const images: string[] = [];
   try {
-    const { width, height } = photo;
-    await ask(server().from('posts').insert({ image, width, height, ...text }));
+    for (const photo of list) images.push(await uploadPhoto(me, photo));
+    await save(images);
   } catch (error) {
-    await photos().remove([image]);
+    await removePhotos(images).catch(() => {});
     throw error;
   }
 }
 
-export async function deletePost(id: string, image: string): Promise<void> {
+export type PostDraft = {
+  author_id: string;
+  group_id: string | null;
+  caption: string;
+  place: string | null;
+  point: Point | null;
+};
+
+export const publish = (me: Me, photo: Photo | null, { point, ...draft }: PostDraft) =>
+  withPhotos(me, photo ? [photo] : [], ([image]) =>
+    ask(
+      server()
+        .from('posts')
+        .insert({
+          ...draft,
+          lat: point?.lat ?? null,
+          lng: point?.lng ?? null,
+          ...(photo && image ? { image, width: photo.width, height: photo.height } : {}),
+        }),
+    ),
+  );
+
+export async function deletePost(id: string, images: string[]): Promise<void> {
   await ask(server().from('posts').delete().eq('id', id));
-  if (!image.startsWith('/')) await photos().remove([image]);
+  await removePhotos(images);
 }
+
+// ---------- Páginas y verificados ----------
+
+export const getMyPages = () => ask<Person[]>(server().rpc('my_pages'));
+export const createPage = (page: { handle: string; name: string; bio: string; category: string }) =>
+  ask(server().rpc('create_page', page));
+export async function deletePage(id: string): Promise<void> {
+  await removePhotos(await ask<string[]>(server().rpc('delete_page', { page: id })));
+}
+export const setVerified = (id: string, on: boolean) =>
+  ask(server().rpc('set_verified', { who: id, on_off: on }));
+
+// ---------- Grupos ----------
+
+export const getGroups = (search?: string) =>
+  ask<Group[]>(server().rpc('local_groups', search ? { search } : {}));
+export const getGroup = async (id: string) =>
+  (await ask<Group[]>(server().rpc('local_groups', { only_group: id })))[0] ?? null;
+export type GroupDraft = { name: string; about: string; place: string | null };
+export const createGroup = (draft: GroupDraft) =>
+  ask<string>(server().rpc('create_group', draft));
+export const updateGroup = (id: string, draft: GroupDraft) =>
+  ask(server().from('groups').update(draft).eq('id', id));
+export const deleteGroup = (id: string) => ask(server().from('groups').delete().eq('id', id));
+export const setMember = (id: string, on: boolean) =>
+  ask(
+    on
+      ? server().from('group_members').insert({ group_id: id })
+      : server().from('group_members').delete().eq('group_id', id),
+  );
+
+// ---------- Historias ----------
+
+export async function getStories(handle: string): Promise<Story[]> {
+  const rows = await ask<Story[]>(server().rpc('live_stories', { of_handle: handle }));
+  return rows.map((row) => ({ ...row, alt: row.text || `Historia de @${handle}` }));
+}
+export const publishStory = (me: Me, photo: Photo, authorId: string, text: string) =>
+  withPhotos(me, [photo], ([image]) =>
+    ask(server().from('stories').insert({ author_id: authorId, image, text })),
+  );
+export async function deleteStory(id: string, images: string[]): Promise<void> {
+  await ask(server().from('stories').delete().eq('id', id));
+  await removePhotos(images);
+}
+export const cleanStories = async () =>
+  removePhotos(await ask<string[]>(server().rpc('clean_stories')));
+
+// ---------- Marketplace ----------
+
+export type Listing = {
+  id: string;
+  title: string;
+  price: number;
+  category: string;
+  condition: string | null;
+  description: string;
+  images: string[];
+  place: string;
+  sold: boolean;
+  created_at: string;
+  has_phone: boolean;
+  phone: string | null;
+  saved: boolean;
+  mine: boolean;
+  can_delete: boolean;
+  seller_id: string;
+  handle: string;
+  name: string;
+  kind: Person['kind'];
+  avatar: string | null;
+  verified: boolean;
+  seller_since: string;
+};
+export type MarketQuery = {
+  search?: string;
+  in_category?: string;
+  min_price?: number;
+  max_price?: number;
+  sort?: 'recent' | 'cheap' | 'expensive';
+  by_seller?: string;
+  only_saved?: boolean;
+};
+export const MARKET_PAGE = 20;
+export const getListings = (query: MarketQuery, skip = 0) =>
+  ask<Listing[]>(server().rpc('market', { ...query, skip, max_rows: MARKET_PAGE }));
+export const getListing = async (id: string) =>
+  (await ask<Listing[]>(server().rpc('market', { only_listing: id })))[0] ?? null;
+
+export type ListingDraft = Pick<
+  Listing,
+  'title' | 'price' | 'category' | 'condition' | 'description' | 'place' | 'phone'
+>;
+export const createListing = (me: Me, list: Photo[], sellerId: string, draft: ListingDraft) =>
+  withPhotos(me, list, (images) =>
+    ask(server().from('listings').insert({ ...draft, seller_id: sellerId, images })),
+  );
+export const updateListing = (id: string, change: Partial<ListingDraft> & { sold?: boolean }) =>
+  ask(server().from('listings').update(change).eq('id', id));
+export async function deleteListing(id: string, images: string[]): Promise<void> {
+  await ask(server().from('listings').delete().eq('id', id));
+  await removePhotos(images);
+}
+export const setSaved = (id: string, on: boolean) =>
+  ask(
+    on
+      ? server().from('saves').insert({ listing_id: id })
+      : server().from('saves').delete().eq('listing_id', id),
+  );
+
+// ---------- Buzón y pioneros ----------
+
+export type Message = { id: string; from_team: boolean; text: string; created_at: string };
+export type Thread = Pick<Person, 'handle' | 'name' | 'kind' | 'avatar' | 'verified'> & {
+  user_id: string;
+  last_text: string;
+  last_from_team: boolean;
+  last_at: string;
+  unread: number;
+  city: string | null;
+  state: string | null;
+};
+/** Sin `userId` es mi conversación con Malla; con él, la que atiende moderación. */
+export const getMessages = (userId?: string) =>
+  ask<Message[]>(server().rpc('read_messages', userId ? { of_user: userId } : {}));
+export const sendMessage = (message: string, userId?: string) =>
+  ask(server().rpc('send_message', userId ? { message, to_user: userId } : { message }));
+export const getInbox = () => ask<Thread[]>(server().rpc('inbox'));
+
+export type City = { city: string; state: string; turn: number };
+export const getMyCity = async () => (await ask<City[]>(server().rpc('my_city')))[0] ?? null;
+export const claimCity = (city: string, state: string) =>
+  ask(server().rpc('claim_city', { city, state }));
+
+// ---------- Reportes ----------
 
 export const REPORT_REASONS = [
   'Es spam o un engaño',
@@ -116,7 +333,13 @@ export const REPORT_REASONS = [
   'Es peligroso o ilegal',
 ];
 
-export type ReportTarget = { post_id: string } | { comment_id: string };
+export type ReportTarget =
+  | { post_id: string }
+  | { comment_id: string }
+  | { listing_id: string }
+  | { story_id: string }
+  | { profile_id: string }
+  | { group_id: string };
 
 /** Reportar dos veces lo mismo cuenta una sola vez. */
 export async function sendReport(target: ReportTarget, reason: string): Promise<void> {
@@ -129,11 +352,14 @@ export async function sendReport(target: ReportTarget, reason: string): Promise<
 
 export type Report = {
   target: string;
-  target_type: 'post' | 'comment';
-  post_id: string;
-  image: string;
-  author_id: string;
-  handle: string;
+  target_type: 'post' | 'comment' | 'listing' | 'story' | 'profile' | 'group';
+  post_id: string | null;
+  listing_id: string | null;
+  group_id: string | null;
+  images: string[];
+  /** Vacío si el grupo ya no tiene quien lo cuide. */
+  author_id: string | null;
+  handle: string | null;
   text: string;
   reasons: string[];
   total: number;

@@ -33,7 +33,12 @@ export function toggleStoryLike(id: string): void {
   update({ likes: likes.includes(id) ? likes.filter((item) => item !== id) : [...likes, id] });
 }
 
-export function markSeen(handle: string): void {
+let queue: string[] = [];
+export const setStoryQueue = (handles: string[]) => void (queue = handles);
+export const nextStory = (handle: string): string | null => queue.includes(handle) ? (queue[queue.indexOf(handle) + 1] ?? null) : null;
+
+export function markSeen(key: string): void {
   const { seen } = store.get();
-  if (!seen.includes(handle)) update({ seen: [...seen, handle] });
+  // Las historias duran un día: con las últimas 200 sobra.
+  if (!seen.includes(key)) update({ seen: [...seen, key].slice(-200) });
 }

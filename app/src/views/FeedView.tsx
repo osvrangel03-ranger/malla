@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { getFollows } from '../lib/api';
 import type { Person } from '../lib/social';
-import { MALLA, STORIES } from '../lib/social';
+import { MALLA, storyKey } from '../lib/social';
+import { setStoryQueue } from '../lib/socialState';
 import { useSession } from '../lib/session';
 import { hrefFor } from '../lib/router';
 import { Avatar } from '../components/Avatar';
+import { PlusIcon } from '../components/Icons';
 import { PostList } from '../components/PostList';
 import { EmptyState, LoadingBlock } from '../components/ui';
 
@@ -26,7 +28,7 @@ export function ExploreView() {
 
 /** La casita: lo tuyo y las cuentas que sigues. */
 export function HomeView() {
-  const { status } = useSession();
+  const { status, me: person } = useSession();
   const [follows, setFollows] = useState<Person[]>([]);
 
   useEffect(() => {
@@ -41,18 +43,34 @@ export function HomeView() {
     };
   }, [status]);
 
-  const circles = [MALLA, ...follows.filter((account) => account.id !== MALLA.id)];
+  const me = person && { ...person, story: follows.find((item) => item.id === person.id)?.story };
+  // Malla va siempre; si ya la sigues, con su historia más nueva.
+  const team = follows.find((account) => account.id === MALLA.id) ?? MALLA;
+  const circles = [team, ...follows.filter((account) => account.id !== MALLA.id)];
+  // Al terminar una historia sigue la de la siguiente cuenta.
+  const queue = circles.filter((account) => storyKey(account)).map((account) => account.handle);
 
   return (
     <div className="feed-view">
       <h1 className="sr-only">Tu gente</h1>
       <ul className="circles" aria-label="Historias y cuentas que sigues">
-        {circles.map((account) => {
-          const hasStory = Boolean(STORIES[account.handle]);
+        {me && !me.story ? (
+          <li>
+            <a href={hrefFor({ name: 'newStory' })} aria-label="Subir una historia">
+              <span className="circle-add">
+                <PlusIcon size={26} />
+              </span>
+              <span>Tu historia</span>
+            </a>
+          </li>
+        ) : null}
+        {circles.filter((account) => account.id !== me?.id || account.story).map((account) => {
+          const hasStory = storyKey(account) !== null;
           return (
             <li key={account.id}>
               <a
                 href={hrefFor({ name: hasStory ? 'story' : 'profile', id: account.handle })}
+                onClick={() => hasStory && setStoryQueue(queue)}
                 aria-label={hasStory ? `Ver la historia de ${account.name}` : account.name}
               >
                 <Avatar account={account} size={64} ring />

@@ -26,9 +26,17 @@ const MESSAGES: [pattern: RegExp, text: string][] = [
   [/limite_publicaciones/, 'Llegaste al límite de 20 publicaciones por día.'],
   [/limite_comentarios/, 'Vas muy rápido. Espera un poco para seguir comentando.'],
   [/limite_reportes/, 'Llegaste al límite de reportes por hoy.'],
-  [/row-level security/, 'Tu cuenta no puede hacer esto.'],
+  [/limite_historias/, 'Llegaste al límite de 10 historias por día.'],
+  [/limite_articulos/, 'Llegaste al límite de 10 artículos por día.'],
+  [/limite_paginas/, 'Puedes tener hasta 5 páginas.'],
+  [/limite_grupos/, 'Puedes crear hasta 5 grupos.'],
+  [/telefono/, 'El teléfono debe tener 10 dígitos.'],
+  [/limite_mensajes/, 'Ya mandaste muchos mensajes hoy. Te leemos y te contestamos.'],
+  [/usuario_reservado/, 'Ese usuario está reservado. Elige otro.'],
+  [/es_moderador/, 'No se puede suspender a quien modera.'],
+  [/sin_permiso|row-level security|permission denied/, 'Tu cuenta no puede hacer esto.'],
   [/profiles_handle_key/, 'Ese usuario ya está ocupado.'],
-  [/fetch|network|load failed/i, 'No hay conexión con Malla. Transporte sigue funcionando sin internet.'],
+  [/fetch|network|load failed/i, 'No hay conexión con Malla. Rutas Públicas sigue funcionando sin internet.'],
 ];
 
 export function explain(error: unknown): string {

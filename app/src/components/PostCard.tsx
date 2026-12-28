@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { Post } from '../lib/social';
+import type { Point, Post } from '../lib/social';
 import { feedRatio } from '../lib/social';
-import { toggleLike } from '../lib/posts';
-import { formatNumber } from '../lib/format';
+import { removePost, toggleLike } from '../lib/posts';
+import { formatAgo, formatNumber } from '../lib/format';
 import { hrefFor } from '../lib/router';
 import { share } from '../lib/share';
 import { photoUrl } from '../lib/supabase';
-import { Avatar } from './Avatar';
-import { CommentIcon, HeartIcon, PinIcon, ShareIcon } from './Icons';
+import { mapsUrl } from '../lib/zone';
+import { Avatar, Verified } from './Avatar';
+import { CommentIcon, GroupIcon, HeartIcon, PinIcon, ShareIcon } from './Icons';
+import { MoreMenu } from './MoreMenu';
 
 type PostPhotoProps = {
   post: Post;
@@ -17,6 +19,7 @@ type PostPhotoProps = {
 };
 
 export function PostPhoto({ post, eager = false, full = false }: PostPhotoProps) {
+  if (!post.image) return null;
   const [width, height] = post.size;
   const isMap = post.image.startsWith('/');
   return (
@@ -43,17 +46,56 @@ export function PostByline({ post }: { post: Post }) {
     <a className="post-byline" href={hrefFor({ name: 'profile', id: post.author.handle })}>
       <Avatar account={post.author} size={34} ring />
       <strong>@{post.author.handle}</strong>
+      <Verified account={post.author} />
     </a>
   );
 }
 
-export function PostPlace({ place }: { place: string | null }) {
+/** Quién publicó y los tres puntos. */
+export function PostOwner({ post, onRemoved }: { post: Post; onRemoved?: () => void }) {
+  return (
+    <div className="post-owner">
+      <PostByline post={post} />
+      <time dateTime={post.createdAt}>{formatAgo(post.createdAt)}</time>
+      <MoreMenu
+        what="la publicación"
+        report={post.mine || post.author.kind === 'team' ? null : { post_id: post.id }}
+        actions={[
+          post.place !== null && {
+            label: 'Ver el lugar en Google Maps',
+            run: () => void window.open(mapsUrl(post.place ?? '', post.point), '_blank', 'noopener'),
+          },
+          post.canDelete && {
+            label: 'Borrar publicación',
+            confirm: {
+              title: '¿Borrar esta publicación?',
+              note: 'Se borran también la foto y sus comentarios. No se puede deshacer.',
+            },
+            run: async () => {
+              await removePost(post);
+              if (onRemoved) window.setTimeout(onRemoved, 60);
+            },
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+/** El lugar es opcional; al tocarlo se abre en Google Maps. */
+export function PostPlace({ place, point }: { place: string | null; point?: Point | null }) {
   if (!place) return null;
   return (
-    <p className="post-place">
+    <a
+      className="post-place"
+      href={mapsUrl(place, point)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${place}, abrir en Google Maps`}
+    >
       <PinIcon size={19} />
-      {place}
-    </p>
+      <span>{place}</span>
+    </a>
   );
 }
 
@@ -118,21 +160,29 @@ export function PostActions({ post, onComment }: { post: Post; onComment?: () =>
   );
 }
 
-export function PostCard({ post, eager }: { post: Post; eager?: boolean }) {
+type PostCardProps = { post: Post; eager?: boolean; /** Dentro del grupo no hace falta decir de cuál es. */ inGroup?: boolean };
+
+export function PostCard({ post, eager, inGroup }: PostCardProps) {
   const href = hrefFor({ name: 'post', id: post.id });
   return (
-    <article className="post-card">
-      <a href={href} aria-label={`Abrir publicación: ${post.caption || `foto de @${post.author.handle}`}`}>
+    <article className={`post-card ${post.image ? '' : 'post-card--text'}`}>
+      {post.image ? <a href={href} aria-label={`Abrir publicación: ${post.caption || `foto de @${post.author.handle}`}`}>
         <PostPhoto post={post} eager={eager} />
-      </a>
+      </a> : null}
       <div className="post-body">
-        <PostByline post={post} />
+        {post.group && !inGroup ? (
+          <a className="post-group" href={hrefFor({ name: 'group', id: post.group.id })}>
+            <GroupIcon size={16} />
+            {post.group.name}
+          </a>
+        ) : null}
+        <PostOwner post={post} />
         {post.caption ? (
           <a className="post-caption" href={href}>
             {post.caption}
           </a>
         ) : null}
-        <PostPlace place={post.place} />
+        <PostPlace place={post.place} point={post.point} />
         <PostActions post={post} />
       </div>
     </article>

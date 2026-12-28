@@ -7,10 +7,10 @@ import { goBack, hrefFor, useAppRoute } from './lib/router';
 import type { AppRoute } from './lib/router';
 import type { Me } from './lib/api';
 import { useSession } from './lib/session';
-import { MALLA, STORIES } from './lib/social';
+import { useZone } from './lib/zone';
 import { BottomNav } from './components/BottomNav';
 import { Drawer } from './components/Drawer';
-import { ChevronLeftIcon, MenuIcon, NewsIcon, OfficialIcon, RoutesIcon } from './components/Icons';
+import { ChevronLeftIcon, MenuIcon, NewsIcon, RoutesIcon } from './components/Icons';
 import { ErrorState, LoadingBlock, Missing } from './components/ui';
 import { TransitView } from './views/TransitView';
 import { NewsView } from './views/NewsView';
@@ -18,27 +18,61 @@ import { ExploreView, HomeView } from './views/FeedView';
 import { MarketplaceView } from './views/MarketplaceView';
 import { PostView } from './views/PostView';
 import { MyProfileView, ProfileView } from './views/ProfileView';
-import { EditProfileView, LoginView } from './views/AccountView';
+import { EditProfileView, LoginView, NewPageView } from './views/AccountView';
+import { CreateView } from './views/CreateView';
+import { EditGroupView, GroupForm, GroupsView, GroupView } from './views/GroupsView';
+import { AdminView, ChatView } from './views/InboxView';
+import { ListingView } from './views/ListingView';
+import { NewStoryView } from './views/NewStoryView';
 import { PublishView } from './views/PublishView';
+import { EditListingView, SellView } from './views/SellView';
 import { ReportsView } from './views/ReportsView';
 import { RulesView } from './views/RulesView';
 import { StoryView } from './views/StoryView';
+import { PioneerView, ZoneGate, ZoneView } from './views/ZoneView';
 
 const TITLES: Partial<Record<AppRoute['name'], string>> = {
   post: 'Publicación',
-  marketplace: 'Marketplace',
-  routes: 'Transporte',
-  news: 'Novedades',
-  login: 'Entrar',
+  newStory: 'Nueva historia',
+  create: 'Crear',
   publish: 'Publicar',
-  edit: 'Editar perfil',
+  edit: 'Editar',
+  newPage: 'Nueva página',
+  groups: 'Grupos',
+  group: 'Grupo',
+  newGroup: 'Nuevo grupo',
+  editGroup: 'Editar grupo',
+  marketplace: 'Marketplace',
+  listing: 'Marketplace',
+  sell: 'Vender',
+  editListing: 'Editar artículo',
+  routes: 'Rutas Públicas',
+  news: 'Periódico',
+  login: 'Entrar',
+  inbox: 'Malla',
+  chat: 'Buzón',
+  admin: 'Administrar',
   reports: 'Reportes',
   rules: 'Reglas y privacidad',
+  zone: 'Tu zona',
+  pioneer: 'Pioneros',
 };
+
+/** Pantallas principales: abren el menú. Las demás tienen botón para volver. */
+const MAIN: ReadonlySet<string> = new Set(['explore', 'home', 'me', 'marketplace', 'groups', 'routes']);
+/** Aquí la barra de abajo es para escribir. */
+const WRITING: ReadonlySet<string> = new Set(['post', 'listing', 'inbox', 'chat']);
+/** Tarjetas blancas sobre gris. */
+const CARDS: ReadonlySet<string> = new Set([
+  'create', 'groups', 'routes', 'news', 'admin', 'reports', 'rules', 'zone', 'inbox', 'chat',
+]);
+/** Lo que se puede abrir sin estar en la zona. */
+const ANYWHERE: ReadonlySet<string> = new Set(['login', 'rules', 'pioneer', 'inbox', 'news']);
 
 export function App() {
   const route = useAppRoute();
   const { me } = useSession();
+  const { place } = useZone();
   const [index, setIndex] = useState<RouteIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -74,9 +108,8 @@ export function App() {
 
   const socialView = renderSocial(route);
   const isTransit = route.name === 'routes';
-  const hasBack = ['profile', 'post', 'news', 'login', 'edit', 'reports', 'rules'].includes(
-    route.name,
-  );
+  const hasBack = !MAIN.has(route.name);
+  const notices = (me?.unread ?? 0) + (me?.pending ?? 0);
 
   const title =
     route.name === 'me'
@@ -88,13 +121,12 @@ export function App() {
         : TITLES[route.name];
   const routeCount = index ? index.routes.length : null;
 
-  if (route.name === 'story') {
-    const stories = STORIES[route.id];
-    if (stories) return <StoryView account={MALLA} stories={stories} />;
-  }
+  const isInside = place === 'inside';
+  if (!isInside && !ANYWHERE.has(route.name)) return <ZoneGate />;
+  if (route.name === 'story') return <StoryView key={route.id} handle={route.id} />;
 
   return (
-    <div className={`app ${socialView ? '' : 'app--cards'}`}>
+    <div className={`app ${CARDS.has(route.name) ? 'app--cards' : ''}`}>
       <header className="topbar">
         {hasBack ? (
           <button
@@ -115,6 +147,7 @@ export function App() {
             onClick={() => setMenuOpen(true)}
           >
             <MenuIcon size={22} />
+            {notices ? <span className="notice-dot" aria-label="Tienes avisos" /> : null}
           </button>
         )}
         <div className="topbar-title">
@@ -128,13 +161,7 @@ export function App() {
           )}
           {isTransit ? <small>Datos en revisión</small> : null}
         </div>
-        {hasBack ? (
-          route.name === 'profile' && route.id === MALLA.handle ? (
-            <span className="topbar-button" role="img" aria-label="Cuenta oficial de Malla">
-              <OfficialIcon size={24} />
-            </span>
-          ) : null
-        ) : isTransit ? (
+        {hasBack ? null : isTransit ? (
           <button
             type="button"
             className="topbar-button"
@@ -150,8 +177,8 @@ export function App() {
           <a
             className="topbar-button"
             href={hrefFor({ name: 'news' })}
-            aria-label="Noticias y próximas actualizaciones"
-            title="Noticias"
+            aria-label="Periódico: noticias, guías y preguntas"
+            title="Periódico"
           >
             <NewsIcon size={24} />
           </a>
@@ -161,12 +188,6 @@ export function App() {
       <main className="app-main">
         {socialView ? (
           socialView
-        ) : route.name === 'marketplace' ? (
-          <MarketplaceView />
-        ) : route.name === 'news' ? (
-          <NewsView />
-        ) : route.name === 'rules' ? (
-          <RulesView />
         ) : error ? (
           <div className="view boot-view">
             <ErrorState message={error} onRetry={retry} />
@@ -190,7 +211,7 @@ export function App() {
         ) : null}
       </main>
 
-      {route.name === 'post' ? null : <BottomNav route={route} />}
+      {WRITING.has(route.name) || !isInside ? null : <BottomNav route={route} />}
 
       {menuOpen ? (
         <Drawer onClose={() => setMenuOpen(false)} routeCount={routeCount} />
@@ -206,6 +227,10 @@ function MembersOnly({ children }: { children: (me: Me) => ReactNode }) {
 }
 
 function renderSocial(route: AppRoute) {
+  const members = (view: (me: Me) => ReactNode) => <MembersOnly>{view}</MembersOnly>;
+  const moderators = (view: (me: Me) => ReactNode) =>
+    members((me) => (me.is_moderator ? view(me) : <Missing />));
+
   switch (route.name) {
     case 'explore':
       return <ExploreView />;
@@ -219,16 +244,48 @@ function renderSocial(route: AppRoute) {
       return <PostView key={route.id} id={route.id} />;
     case 'login':
       return <LoginView />;
+    case 'create':
+      return members(() => <CreateView />);
     case 'publish':
-      return <MembersOnly>{(me) => <PublishView me={me} />}</MembersOnly>;
+      return members((me) => <PublishView key={route.id} me={me} target={route.id} />);
+    case 'newStory':
+      return members((me) => <NewStoryView key={route.id} me={me} handle={route.id} />);
     case 'edit':
-      return <MembersOnly>{(me) => <EditProfileView me={me} />}</MembersOnly>;
+      return members((me) => <EditProfileView key={route.id} me={me} handle={route.id} />);
+    case 'newPage':
+      return members(() => <NewPageView />);
+    case 'groups':
+      return <GroupsView />;
+    case 'group':
+      return <GroupView key={route.id} id={route.id} />;
+    case 'newGroup':
+      return members(() => <GroupForm />);
+    case 'editGroup':
+      return members(() => <EditGroupView id={route.id} />);
+    case 'marketplace':
+      return <MarketplaceView key={route.id} section={route.id} />;
+    case 'listing':
+      return <ListingView key={route.id} id={route.id} />;
+    case 'sell':
+      return members((me) => <SellView me={me} />);
+    case 'editListing':
+      return members((me) => <EditListingView me={me} id={route.id} />);
+    case 'news':
+      return <NewsView tab={route.id} />;
+    case 'rules':
+      return <RulesView />;
+    case 'inbox':
+      return members(() => <ChatView />);
+    case 'chat':
+      return moderators(() => <ChatView key={route.id} userId={route.id} />);
+    case 'admin':
+      return moderators((me) => <AdminView me={me} />);
     case 'reports':
-      return (
-        <MembersOnly>{(me) => (me.is_moderator ? <ReportsView /> : <Missing />)}</MembersOnly>
-      );
-    case 'story':
-      return <Missing />;
+      return moderators(() => <ReportsView />);
+    case 'zone':
+      return <ZoneView />;
+    case 'pioneer':
+      return <PioneerView />;
     default:
       return null;
   }

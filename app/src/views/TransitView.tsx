@@ -40,7 +40,7 @@ type TransitViewProps = {
   onCloseRoutes: () => void;
 };
 
-/** Transporte: el mapa, de dónde sales, a dónde vas y la ruta que te sirve. */
+/** Rutas Públicas: el mapa, de dónde sales, a dónde vas y la ruta que te sirve. */
 export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: TransitViewProps) {
   const [routes, setRoutes] = useState<RoutePath[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -219,7 +219,7 @@ export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: Trans
 
   return (
     <div className="transit">
-      <h1 className="sr-only">Transporte</h1>
+      <h1 className="sr-only">Rutas Públicas</h1>
       <div className="transit-map">
         <StreetMap
           paths={paths}

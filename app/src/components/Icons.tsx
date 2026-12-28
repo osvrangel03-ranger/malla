@@ -247,3 +247,100 @@ export function ChevronLeftIcon({ size = 24, className }: IconProps) {
     </svg>
   );
 }
+
+export function MoreIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)} fill="currentColor" stroke="none">
+      <circle cx="5" cy="12" r="1.8" />
+      <circle cx="12" cy="12" r="1.8" />
+      <circle cx="19" cy="12" r="1.8" />
+    </svg>
+  );
+}
+
+export function VerifiedIcon({ size = 17, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)} stroke="none">
+      <circle cx="12" cy="12" r="10" fill="currentColor" />
+      <path d="m7.6 12.3 3 3 5.8-6.2" stroke="#ffffff" strokeWidth={2.4} />
+    </svg>
+  );
+}
+
+export function GroupIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3 19c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.2c2.1.7 3.5 2.4 3.5 4.8" />
+    </svg>
+  );
+}
+
+export function StoreIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M4 10v9.4h16V10M3 9.2 4.8 4.6h14.4L21 9.2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9.5 19.4v-5h5v5" />
+    </svg>
+  );
+}
+
+export function InboxIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+export function ShieldIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M12 3.5 5 6.2v5.2c0 4.3 2.9 7.4 7 9.1 4.1-1.7 7-4.8 7-9.1V6.2l-7-2.7Z" />
+    </svg>
+  );
+}
+
+export function StoryIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <circle cx="12" cy="12" r="8.6" strokeDasharray="4.2 2.6" />
+      <path d="M12 8.6v6.8M8.6 12h6.8" />
+    </svg>
+  );
+}
+
+export function BookmarkIcon({ size = 22, className, filled = false }: IconProps & { filled?: boolean }) {
+  return (
+    <svg {...svgProps(size, className)} fill={filled ? 'currentColor' : 'none'}>
+      <path d="M6.4 4h11.2v16L12 15.8 6.4 20V4Z" />
+    </svg>
+  );
+}
+
+export function FilterIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="17" r="2" />
+    </svg>
+  );
+}
+
+export function WhatsAppIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M4 20.2 5.3 16A8.4 8.4 0 1 1 8.4 19L4 20.2Z" />
+      <path d="M9.2 8.4c-.7 2.6 3.4 7 6.3 6.3l.6-1.8-2-1-1 .9c-1-.4-1.9-1.3-2.3-2.3l.9-1-1-2-1.5.9Z" />
+    </svg>
+  );
+}
+
+export function PageIcon({ size = 22, className }: IconProps) {
+  return (
+    <svg {...svgProps(size, className)}>
+      <path d="M5.5 21V3.6M5.5 4.6h12.6l-2.6 4 2.6 4H5.5" />
+    </svg>
+  );
+}

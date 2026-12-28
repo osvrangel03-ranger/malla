@@ -86,6 +86,12 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       me gusta, comentar, seguir, reportar, moderar y borrar la cuenta. 10 pruebas de seguridad
       de la base y el recorrido completo en Edge pasan contra un servidor de prueba local; falta
       el Supabase real y un teléfono
+- [x] **Malla 0.5, comunidad (28 dic 2026):** Crear dentro del perfil y perfiles con publicaciones
+      completas; páginas, grupos, verificados, historias de 24 horas con animación, Marketplace
+      (buscar, filtrar, guardar, preguntar, WhatsApp), tres puntos con reporte, guías y preguntas,
+      revisión de zona, pioneros y buzón de Malla. 22 pruebas de la base; recorrido completo en el
+      navegador a 390 y 340 px con servidor de prueba. Base real actualizada y comprobada con la
+      cuenta de Osvaldo en una prueba que se deshizo. Falta un teléfono
 
 ## Pendiente
 
@@ -95,7 +101,6 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       acceso por correo apagado y direcciones de regreso puestas. La app ya lee de ahí
 - [x] **Entrar con Google (28 dic 2026):** cliente OAuth web creado y activo en Supabase. Osvaldo
       entró con su cuenta, hizo su perfil y publicó una foto en el servidor real; ya es moderador
-- [ ] Probar el APK 0.4.0 en un teléfono (Google debe regresar solo a la app)
 - [ ] Borrar en Google Cloud la primera clave secreta del cliente OAuth, que ya no se usa
 - [ ] **Abrir el acceso a todos:** hoy solo entran usuarios de prueba (máximo 100, se agregan por
       correo). Para publicarlo, Google pide una página web con aviso de privacidad
@@ -107,20 +112,32 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Verificar trazados con choferes o usuarios de la zona
 - [ ] Probar la PWA en un teléfono real (instalación, offline, tamaño táctil)
 - [ ] Publicar la demo (Cloudflare Pages o GitHub Pages) con “Prototipo · datos en revisión”
-- [ ] Definir el contacto para reportes: hoy WhatsApp se abre sin destinatario
+- [x] Contacto para reportes de rutas: el buzón de Malla, dentro de la app
 - [ ] Aprobar el plan de fase 1 y sus decisiones abiertas
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
-### Ideas para la siguiente versión (28 dic 2026, Osvaldo; NO aplicar hasta que lo pida)
-
-- [ ] Quitar “Publicar” de la barra de abajo y ponerlo dentro del perfil: primero entras a tu
-      perfil y ahí le das a crear
-- [ ] En un perfil (el propio o el de otros), ver las publicaciones completas como en el feed, con
-      autor, texto, me gusta, comentar y opciones; hoy solo salen las fotos. Referencia: Snapmatic
-- [ ] Osvaldo tiene más ideas y quizá mande un video de Snapmatic: esperar a que las cuente
+- [ ] Probar el APK 0.5.0 en un teléfono: ubicación, historias, Marketplace y buzón
+- [ ] Subir la 0.5.0 a GitHub cuando Osvaldo la apruebe
+- [ ] Avisos en el teléfono cuando llegue un pionero o un mensaje (necesita Firebase); hoy se ve
+      un punto rojo y un número dentro de la app
+- [ ] Abrir la segunda ciudad cuando haya un pionero: hoy la app solo conoce esta zona
+- [ ] Opcional: video de Snapmatic que Osvaldo quizá consiga, para afinar el perfil
 
 ## Decisiones
+
+- **Páginas, grupos y verificados (28 dic 2026, Osvaldo).** Hay perfiles de persona, páginas y grupos
+      locales. @malla es una página que manejan los moderadores. Los verificados los da Osvaldo.
+- **Sin directorio, reportes del barrio ni eventos (28 dic 2026, Osvaldo).** Lo hace la comunidad con
+      páginas y grupos; administrarlo pediría a alguien de tiempo completo.
+- **Mensajes solo hacia Malla (28 dic 2026, Osvaldo),** nunca entre personas. Contesta “Malla”, sin
+      mostrar quién. Puede escribir cualquiera con cuenta, no solo los pioneros.
+- **Sin mapa 3D propio de negocios (28 dic 2026, Osvaldo).** El lugar abre Google Maps.
+- **Malla funciona por zona (28 dic 2026, Osvaldo).** Fuera de Tampico, Madero y Altamira ofrece ser
+      pionero. La revisión se hace en el teléfono, sin guardar coordenadas.
+- **Vender no pide verificación extra (28 dic 2026).** Hay reportes, topes y suspensión. Reemplaza
+      “para vender hace falta verificación adicional”.
+- “Transporte” ahora se llama **Rutas Públicas**.
 
 - **Servidor: Supabase, plan gratuito (27 dic 2026, Osvaldo).** Se entra con Google; reemplaza
       “la cuenta se verifica por teléfono” y “fase 1 sin backend”. Las cuentas de ejemplo salieron

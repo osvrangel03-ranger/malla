@@ -7,10 +7,18 @@ type ActionSheetProps = {
   options: string[];
   onPick: (option: string) => Promise<void>;
   onClose: () => void;
+  closeLabel?: string;
 };
 
 /** Panel de abajo para confirmar algo que no se puede deshacer o elegir un motivo. */
-export function ActionSheet({ title, note, options, onPick, onClose }: ActionSheetProps) {
+export function ActionSheet({
+  title,
+  note,
+  options,
+  onPick,
+  onClose,
+  closeLabel = 'Cancelar',
+}: ActionSheetProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -29,6 +37,7 @@ export function ActionSheet({ title, note, options, onPick, onClose }: ActionShe
     setError('');
     try {
       await onPick(option);
+      setBusy(false);
     } catch (cause) {
       setError(explain(cause));
       setBusy(false);
@@ -58,7 +67,7 @@ export function ActionSheet({ title, note, options, onPick, onClose }: ActionShe
           </button>
         ))}
         <button ref={cancelRef} type="button" className="button button-outline" onClick={onClose}>
-          Cancelar
+          {closeLabel}
         </button>
       </div>
     </div>

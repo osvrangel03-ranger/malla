@@ -1,18 +1,35 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { createProfile, deleteAccount, updateProfile } from '../lib/api';
+import { useEffect, useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
+import {
+  createPage,
+  createProfile,
+  deleteAccount,
+  deletePage,
+  getProfile,
+  removePhotos,
+  updateProfile,
+  uploadPhoto,
+} from '../lib/api';
 import type { Me } from '../lib/api';
-import { BIO_MAX, HANDLE_PATTERN, NAME_MAX, RESERVED_HANDLE } from '../lib/social';
+import type { Photo } from '../lib/photo';
+import type { Point, Profile } from '../lib/social';
+import { BIO_MAX, HANDLE_PATTERN, isPage, NAME_MAX, RESERVED_HANDLE } from '../lib/social';
 import { resetPosts } from '../lib/posts';
 import { refreshMe, signIn, signOut, useSession } from '../lib/session';
 import { explain } from '../lib/supabase';
+import { cleanPhone, formatPhone } from '../lib/format';
 import { useOverlay } from '../lib/useOverlay';
 import { goBack, hrefFor } from '../lib/router';
+import { useZone } from '../lib/zone';
 import { ActionSheet } from '../components/ActionSheet';
-import { LoadingBlock } from '../components/ui';
+import { Avatar } from '../components/Avatar';
+import { PhotoInput, usePreview } from '../components/PhotoInput';
+import { PlaceField } from '../components/PlaceField';
+import { ErrorState, LoadingBlock, Missing } from '../components/ui';
 
 export function LoginView() {
   const { status, me, suggestedName, error } = useSession();
+  const { place } = useZone();
   const [accepted, setAccepted] = useState(false);
 
   if (status === 'loading') {
@@ -27,7 +44,7 @@ export function LoginView() {
       <div className="view form-view">
         <h1>Elige tu usuario</h1>
         <p className="muted">Es lo que verán los demás. Tu correo nunca se muestra.</p>
-        <ProfileForm initial={{ handle: '', name: suggestedName.slice(0, NAME_MAX), bio: '' }} />
+        <NewProfileForm name={suggestedName.slice(0, NAME_MAX)} />
         <button type="button" className="button button-plain" onClick={() => void signOut()}>
           Usar otra cuenta
         </button>
@@ -39,8 +56,11 @@ export function LoginView() {
       <div className="view form-view">
         <h1>Ya estás dentro</h1>
         <p className="muted">Entraste como @{me.handle}.</p>
-        <a className="button button-primary" href={hrefFor({ name: 'explore' })}>
-          Ir a Explorar
+        <a
+          className="button button-primary"
+          href={hrefFor({ name: place === 'inside' ? 'explore' : 'pioneer' })}
+        >
+          Continuar
         </a>
       </div>
     );
@@ -48,7 +68,7 @@ export function LoginView() {
   return (
     <div className="view form-view">
       <h1>Entra a Malla</h1>
-      <p className="muted">Para publicar, comentar y seguir a tu gente. Ver y usar Transporte no pide cuenta.</p>
+      <p className="muted">Para publicar, comentar y seguir a tu gente. Ver y usar Rutas Públicas no pide cuenta.</p>
       <label className="form-check">
         <input
           type="checkbox"
@@ -77,12 +97,45 @@ export function LoginView() {
   );
 }
 
-export function EditProfileView({ me }: { me: Me }) {
-  const sheet = useOverlay();
+/** Mi perfil o, con `handle`, una de mis páginas. */
+export function EditProfileView({ me, handle = me.handle }: { me: Me; handle?: string }) {
+  const [account, setAccount] = useState<Profile | null | undefined>(undefined);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    // Solo al abrir: si cambia el usuario al guardar, no se vuelve a pedir.
+    getProfile(handle)
+      .then(setAccount)
+      .catch((cause: unknown) => setError(explain(cause)));
+  }, []);
+
+  if (error) {
+    return (
+      <div className="view">
+        <ErrorState message={error} />
+      </div>
+    );
+  }
+  if (account === undefined) {
+    return (
+      <div className="view">
+        <LoadingBlock lines={4} />
+      </div>
+    );
+  }
+  if (!account?.mine) return <Missing />;
   return (
     <div className="view form-view">
-      <h1>Editar perfil</h1>
-      <ProfileForm initial={me} id={me.id} />
+      <EditForm me={me} account={account} />
+      {account.id === me.id ? <AccountActions me={me} /> : null}
+      {account.kind === 'page' ? <DeletePage account={account} /> : null}
+    </div>
+  );
+}
+
+function AccountActions({ me }: { me: Me }) {
+  const sheet = useOverlay();
+  return (
+    <>
       <button
         type="button"
         className="button button-outline"
@@ -99,7 +152,7 @@ export function EditProfileView({ me }: { me: Me }) {
       {sheet.open ? (
         <ActionSheet
           title="¿Borrar tu cuenta?"
-          note="Se borran tu perfil, tus fotos, comentarios y me gusta. No se puede deshacer."
+          note="Se borran tu perfil, tus páginas, fotos, artículos, comentarios, mensajes y me gusta. No se puede deshacer."
           options={['Borrar mi cuenta para siempre']}
           onPick={async () => {
             await deleteAccount(me);
@@ -109,85 +162,290 @@ export function EditProfileView({ me }: { me: Me }) {
           onClose={sheet.hide}
         />
       ) : null}
-    </div>
+    </>
   );
 }
 
-type ProfileFormProps = { initial: { handle: string; name: string; bio: string }; id?: string };
+function DeletePage({ account }: { account: Profile }) {
+  const sheet = useOverlay();
+  return (
+    <>
+      <button type="button" className="button button-plain is-danger" onClick={sheet.show}>
+        Borrar página
+      </button>
+      {sheet.open ? (
+        <ActionSheet
+          title={`¿Borrar ${account.name}?`}
+          note="Se borra con todo lo que publicó. No se puede deshacer."
+          options={['Borrar la página para siempre']}
+          onPick={async () => {
+            await deletePage(account.id);
+            resetPosts();
+            await refreshMe();
+            sheet.hide();
+            window.setTimeout(() => window.location.replace(hrefFor({ name: 'me' })), 60);
+          }}
+          onClose={sheet.hide}
+        />
+      ) : null}
+    </>
+  );
+}
 
-/** Con `id` edita el perfil; sin él, lo crea. */
-function ProfileForm({ initial, id }: ProfileFormProps) {
-  const [handle, setHandle] = useState(initial.handle);
-  const [name, setName] = useState(initial.name);
-  const [bio, setBio] = useState(initial.bio);
+// ---------- Formularios ----------
+
+/** Envía, muestra el error si falla y evita mandar dos veces. */
+function useSubmit(send: () => Promise<void>) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-
-  const handleSubmit = async (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (RESERVED_HANDLE.test(handle)) {
-      setError('Ese usuario está reservado. Elige otro.');
-      return;
-    }
+    if (busy) return;
     setBusy(true);
     setError('');
     try {
-      const draft = { handle, name: name.trim(), bio: bio.trim() };
-      await (id ? updateProfile(id, draft) : createProfile(draft));
-      resetPosts();
-      await refreshMe();
-      if (id) goBack({ name: 'me' });
-      else window.location.replace(hrefFor({ name: 'explore' }));
+      await send();
     } catch (cause) {
       setError(explain(cause));
       setBusy(false);
     }
   };
-
-  return (
-    <form className="form" onSubmit={(event) => void handleSubmit(event)}>
-      <label>
-        Usuario
-        <input
-          value={handle}
-          onChange={(event) => setHandle(event.target.value.toLowerCase().replace(/\s/g, '_'))}
-          required
-          pattern={HANDLE_PATTERN}
-          title="De 3 a 20 letras sin acento, números, punto o guion bajo"
-          maxLength={20}
-          autoCapitalize="none"
-          autoComplete="off"
-          spellCheck={false}
-        />
-        <small>De 3 a 20: letras sin acento, números, punto o guion bajo.</small>
-      </label>
-      <label>
-        Nombre
-        <input
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          required
-          maxLength={NAME_MAX}
-          autoComplete="off"
-        />
-      </label>
-      <label>
-        Sobre ti (opcional)
-        <textarea
-          value={bio}
-          onChange={(event) => setBio(event.target.value)}
-          maxLength={BIO_MAX}
-          rows={3}
-        />
-      </label>
+  const foot = (label: string): ReactNode => (
+    <>
       {error ? (
         <p className="form-error" role="alert">
           {error}
         </p>
       ) : null}
       <button type="submit" className="button button-primary" disabled={busy}>
-        {busy ? 'Guardando…' : id ? 'Guardar' : 'Crear mi perfil'}
+        {busy ? 'Guardando…' : label}
       </button>
+    </>
+  );
+  return { onSubmit: (event: FormEvent) => void onSubmit(event), foot, setError };
+}
+
+const checkHandle = (handle: string) => {
+  if (RESERVED_HANDLE.test(handle)) throw new Error('usuario_reservado');
+};
+
+function HandleField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return (
+    <label>
+      Usuario
+      <input
+        value={value}
+        onChange={(event) => onChange(event.target.value.toLowerCase().replace(/\s/g, '_'))}
+        required
+        pattern={HANDLE_PATTERN}
+        title="De 3 a 20 letras sin acento, números, punto o guion bajo"
+        maxLength={20}
+        autoCapitalize="none"
+        autoComplete="off"
+        spellCheck={false}
+      />
+      <small>De 3 a 20: letras sin acento, números, punto o guion bajo.</small>
+    </label>
+  );
+}
+
+type TextProps = { label: string; value: string; onChange: (value: string) => void };
+const NameField = ({ label, value, onChange }: TextProps) => (
+  <label>
+    {label}
+    <input
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      required
+      maxLength={NAME_MAX}
+      autoComplete="off"
+    />
+  </label>
+);
+const BioField = ({ label, value, onChange }: TextProps) => (
+  <label>
+    {label}
+    <textarea
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      maxLength={BIO_MAX}
+      rows={3}
+    />
+  </label>
+);
+
+const CATEGORIES = [
+  'Negocio',
+  'Comida',
+  'Servicios',
+  'Colonia o vecinos',
+  'Avisos y noticias',
+  'Asociación',
+  'Escuela',
+  'Deporte',
+  'Arte y música',
+  'Otro',
+];
+function CategoryField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return (
+    <label>
+      Tipo de página
+      <select value={value} onChange={(event) => onChange(event.target.value)}>
+        {CATEGORIES.map((item) => (
+          <option key={item}>{item}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function NewProfileForm({ name: suggested }: { name: string }) {
+  const { place } = useZone();
+  const [handle, setHandle] = useState('');
+  const [name, setName] = useState(suggested);
+  const [bio, setBio] = useState('');
+  const { onSubmit, foot } = useSubmit(async () => {
+    checkHandle(handle);
+    await createProfile({ handle, name: name.trim(), bio: bio.trim() });
+    resetPosts();
+    await refreshMe();
+    window.location.replace(hrefFor({ name: place === 'inside' ? 'explore' : 'pioneer' }));
+  });
+  return (
+    <form className="form" onSubmit={onSubmit}>
+      <HandleField value={handle} onChange={setHandle} />
+      <NameField label="Nombre" value={name} onChange={setName} />
+      <BioField label="Sobre ti (opcional)" value={bio} onChange={setBio} />
+      {foot('Crear mi perfil')}
+    </form>
+  );
+}
+
+export function NewPageView() {
+  const [handle, setHandle] = useState('');
+  const [name, setName] = useState('');
+  const [bio, setBio] = useState('');
+  const [category, setCategory] = useState(CATEGORIES[0]!);
+  const { onSubmit, foot } = useSubmit(async () => {
+    checkHandle(handle);
+    await createPage({ handle, name: name.trim(), bio: bio.trim(), category });
+    await refreshMe();
+    // Sigue con la foto, la dirección y el teléfono.
+    window.location.replace(hrefFor({ name: 'edit', id: handle }));
+  });
+  return (
+    <form className="view form form-view" onSubmit={onSubmit}>
+      <p className="muted">
+        Una página es para un negocio, una colonia o un proyecto. La manejas desde tu cuenta y nadie
+        ve quién está detrás.
+      </p>
+      <NameField label="Nombre de la página" value={name} onChange={setName} />
+      <HandleField value={handle} onChange={setHandle} />
+      <CategoryField value={category} onChange={setCategory} />
+      <BioField label="De qué se trata (opcional)" value={bio} onChange={setBio} />
+      {foot('Crear página')}
+    </form>
+  );
+}
+
+function EditForm({ me, account }: { me: Me; account: Profile }) {
+  const page = isPage(account);
+  const [handle, setHandle] = useState(account.handle);
+  const [name, setName] = useState(account.name);
+  const [bio, setBio] = useState(account.bio);
+  const [category, setCategory] = useState(account.category ?? CATEGORIES[0]!);
+  const [place, setPlace] = useState(account.place ?? '');
+  const [point, setPoint] = useState<Point | null>(
+    account.lat !== null && account.lng !== null ? { lat: account.lat, lng: account.lng } : null,
+  );
+  const [phone, setPhone] = useState(account.phone ? formatPhone(account.phone) : '');
+  const [photo, setPhoto] = useState<Photo | null>(null);
+  const preview = usePreview(photo);
+
+  const { onSubmit, foot, setError } = useSubmit(async () => {
+    if (account.kind !== 'team') checkHandle(handle);
+    const digits = cleanPhone(phone);
+    if (phone.trim() && digits.length !== 10) throw new Error('telefono');
+    const avatar = photo ? await uploadPhoto(me, photo) : undefined;
+    try {
+      await updateProfile(account.id, {
+        handle,
+        name: name.trim(),
+        bio: bio.trim(),
+        ...(avatar ? { avatar } : {}),
+        ...(page
+          ? {
+              category,
+              place: place.trim() || null,
+              lat: (place.trim() && point?.lat) || null,
+              lng: (place.trim() && point?.lng) || null,
+              phone: digits || null,
+            }
+          : {}),
+      });
+    } catch (cause) {
+      if (avatar) await removePhotos([avatar]);
+      throw cause;
+    }
+    if (avatar && account.avatar) await removePhotos([account.avatar]);
+    resetPosts();
+    await refreshMe();
+    if (page) window.location.replace(hrefFor({ name: 'profile', id: handle }));
+    else goBack({ name: 'me' });
+  });
+
+  return (
+    <form className="form" onSubmit={onSubmit}>
+      <PhotoInput
+        className="avatar-input"
+        label="Cambiar foto de perfil"
+        square={480}
+        onPhoto={setPhoto}
+        onError={setError}
+      >
+        {preview ? (
+          <span className={`avatar ${account.kind === 'page' ? 'is-page' : ''}`} style={{ width: 84, height: 84 }}>
+            <img src={preview} alt="Tu foto nueva" width={84} height={84} />
+          </span>
+        ) : (
+          <Avatar account={account} size={84} />
+        )}
+        <span>Cambiar foto</span>
+      </PhotoInput>
+      {account.kind === 'team' ? null : <HandleField value={handle} onChange={setHandle} />}
+      <NameField label="Nombre" value={name} onChange={setName} />
+      {account.verified && account.kind !== 'team' ? (
+        <p className="small-muted">
+          Si cambias el nombre o el usuario, se quita el verificado hasta que Malla lo revise otra vez.
+        </p>
+      ) : null}
+      <BioField label={page ? 'De qué se trata' : 'Sobre ti (opcional)'} value={bio} onChange={setBio} />
+      {page ? (
+        <>
+          {account.kind === 'page' ? <CategoryField value={category} onChange={setCategory} /> : null}
+          <PlaceField
+            label="Dirección (opcional)"
+            hint="Al tocarla se abre en Google Maps."
+            value={place}
+            onChange={setPlace}
+            point={point}
+            onPoint={setPoint}
+          />
+          <label>
+            WhatsApp (opcional)
+            <input
+              type="tel"
+              inputMode="tel"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              placeholder="10 dígitos"
+              autoComplete="off"
+            />
+            <small>Cualquiera podrá verlo en la página.</small>
+          </label>
+        </>
+      ) : null}
+      {foot('Guardar')}
     </form>
   );
 }

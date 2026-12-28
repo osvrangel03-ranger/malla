@@ -86,6 +86,6 @@ export async function toggleLike(post: Post): Promise<void> {
 export const setCommentCount = (id: string, comments: number) => setPost(id, () => ({ comments }));
 
 export async function removePost(post: Post): Promise<void> {
-  await api.deletePost(post.id, post.image);
+  await api.deletePost(post.id, post.image ? [post.image] : []);
   resetPosts();
 }

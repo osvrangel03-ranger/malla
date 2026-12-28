@@ -69,7 +69,17 @@ async function handle(request, body) {
   if (match) {
     const args = Object.entries(json());
     const list = args.map(([key], i) => `${safe(key)} => $${i + 1}`).join(', ');
-    return [200, await as(db, user, `select * from public.${safe(match[1])}(${list})`, args.map(([, v]) => v))];
+    const rows = await as(db, user, `select * from public.${safe(match[1])}(${list})`, args.map(([, v]) => v));
+    // Como PostgREST: un valor suelto si la función devuelve uno, lista si devuelve varios.
+    const { rows: [fn] } = await db.query(
+      `select proretset as many, prorettype = 'void'::regtype as void,
+         proargmodes is null and typtype <> 'c' as plain
+       from pg_proc join pg_type t on t.oid = prorettype
+       where proname = $1 and pronamespace = 'public'::regnamespace`, [match[1]]);
+    if (fn.void) return [204, null];
+    if (!fn.plain) return [200, rows];
+    const items = rows.map((row) => row[match[1]]);
+    return [200, fn.many ? items : items[0] ?? null];
   }
   match = path.match(/^\/rest\/v1\/(\w+)$/);
   if (match) {

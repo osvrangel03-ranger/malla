@@ -1,20 +1,63 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 
+// Cada pantalla y su dirección. `id` es lo que va después: #/perfil/ana
+const PATHS = {
+  explore: '',
+  home: 'inicio',
+  me: 'perfil',
+  profile: 'perfil',
+  post: 'publicacion',
+  story: 'historia',
+  newStory: 'nueva-historia',
+  create: 'crear',
+  publish: 'publicar',
+  edit: 'editar',
+  newPage: 'crear-pagina',
+  groups: 'grupos',
+  group: 'grupo',
+  newGroup: 'crear-grupo',
+  editGroup: 'editar-grupo',
+  marketplace: 'marketplace',
+  listing: 'articulo',
+  sell: 'vender',
+  editListing: 'editar-articulo',
+  routes: 'rutas',
+  news: 'novedades',
+  login: 'entrar',
+  inbox: 'buzon',
+  chat: 'conversacion',
+  admin: 'administrar',
+  reports: 'reportes',
+  rules: 'reglas',
+  zone: 'zona',
+  pioneer: 'pionero',
+} as const;
+
+type RouteName = keyof typeof PATHS;
+/** Sin su dato, estas pantallas no tienen qué mostrar. */
+type WithId =
+  | 'profile'
+  | 'post'
+  | 'story'
+  | 'group'
+  | 'editGroup'
+  | 'listing'
+  | 'editListing'
+  | 'chat';
+type OptionalId = 'routes' | 'publish' | 'newStory' | 'edit' | 'news' | 'marketplace';
 export type AppRoute =
-  | { name: 'explore' }
-  | { name: 'home' }
-  | { name: 'me' }
-  | { name: 'profile'; id: string }
-  | { name: 'post'; id: string }
-  | { name: 'story'; id: string }
-  | { name: 'marketplace' }
-  | { name: 'routes'; id?: string }
-  | { name: 'news' }
-  | { name: 'login' }
-  | { name: 'publish' }
-  | { name: 'edit' }
-  | { name: 'reports' }
-  | { name: 'rules' };
+  | { [Name in WithId]: { name: Name; id: string } }[WithId]
+  | { [Name in OptionalId]: { name: Name; id?: string } }[OptionalId]
+  | { name: Exclude<RouteName, WithId | OptionalId> };
+
+const NEEDS_ID: ReadonlySet<string> = new Set<WithId>([
+  'profile', 'post', 'story', 'group', 'editGroup', 'listing', 'editListing', 'chat',
+]);
+// Direcciones de versiones anteriores.
+const OLD: Record<string, RouteName> = {
+  bajada: 'routes', viaje: 'routes', mapa: 'routes', guardadas: 'routes',
+};
+const names = Object.keys(PATHS) as RouteName[];
 
 function decode(value: string): string {
   try {
@@ -26,76 +69,19 @@ function decode(value: string): string {
 
 export function parseHash(hash: string): AppRoute {
   const clean = hash.replace(/^#\/?/, '').replace(/\/+$/, '');
-  const [section, rawId] = clean.split('/');
+  const [section = '', rawId] = clean.split('/');
   const id = rawId ? decode(rawId) : '';
-
-  switch (section) {
-    case 'inicio':
-    case 'grupos':
-      return { name: 'home' };
-    case 'perfil':
-      return id ? { name: 'profile', id } : { name: 'me' };
-    case 'publicacion':
-      return id ? { name: 'post', id } : { name: 'explore' };
-    case 'historia':
-      return id ? { name: 'story', id } : { name: 'explore' };
-    case 'marketplace':
-      return { name: 'marketplace' };
-    case 'rutas':
-    // Direcciones de versiones anteriores: ahora todo vive en la misma pantalla.
-    case 'bajada':
-    case 'viaje':
-    case 'mapa':
-    case 'guardadas':
-      return id ? { name: 'routes', id } : { name: 'routes' };
-    case 'novedades':
-      return { name: 'news' };
-    case 'entrar':
-      return { name: 'login' };
-    case 'publicar':
-      return { name: 'publish' };
-    case 'editar':
-      return { name: 'edit' };
-    case 'reportes':
-      return { name: 'reports' };
-    case 'reglas':
-      return { name: 'rules' };
-    default:
-      return { name: 'explore' };
-  }
+  const name =
+    OLD[section] ??
+    names.find((item) => PATHS[item] === section && NEEDS_ID.has(item) === Boolean(id)) ??
+    names.find((item) => PATHS[item] === section && !NEEDS_ID.has(item)) ??
+    'explore';
+  return (id ? { name, id } : { name }) as AppRoute;
 }
 
 export function hrefFor(route: AppRoute): string {
-  switch (route.name) {
-    case 'explore':
-      return '#/';
-    case 'home':
-      return '#/inicio';
-    case 'me':
-      return '#/perfil';
-    case 'profile':
-      return `#/perfil/${encodeURIComponent(route.id)}`;
-    case 'post':
-      return `#/publicacion/${encodeURIComponent(route.id)}`;
-    case 'story':
-      return `#/historia/${encodeURIComponent(route.id)}`;
-    case 'marketplace':
-      return '#/marketplace';
-    case 'routes':
-      return route.id ? `#/rutas/${encodeURIComponent(route.id)}` : '#/rutas';
-    case 'news':
-      return '#/novedades';
-    case 'login':
-      return '#/entrar';
-    case 'publish':
-      return '#/publicar';
-    case 'edit':
-      return '#/editar';
-    case 'reports':
-      return '#/reportes';
-    case 'rules':
-      return '#/reglas';
-  }
+  const id = 'id' in route && route.id ? `/${encodeURIComponent(route.id)}` : '';
+  return `#/${PATHS[route.name]}${id}`;
 }
 
 // Cada entrada del historial guarda su profundidad: así "volver" nunca saca de la app y al

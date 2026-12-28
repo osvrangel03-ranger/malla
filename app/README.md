@@ -1,11 +1,14 @@
 # Malla — app
 
-PWA de Tampico, Ciudad Madero y Altamira: red social local y mapa de rutas de transporte. Lo
-social usa Supabase; Transporte funciona sin cuenta y sin servidor.
+PWA de Tampico, Ciudad Madero y Altamira: red social local y mapa de rutas públicas. Lo
+social usa Supabase; Rutas Públicas funciona sin cuenta y sin servidor.
 
-La app abre en **Explorar** (el ojo). Abajo hay cuatro iconos: **Tu gente** (la casita:
-lo tuyo y las cuentas que sigues), **Explorar**, **Publicar** y **Perfil**. Transporte y Marketplace están en el
-menú de herramientas; las noticias y próximas actualizaciones, en el periódico de arriba.
+La app abre en **Explorar** (el ojo). Abajo hay tres iconos: **Tu gente** (la casita:
+lo tuyo, tus grupos y las cuentas que sigues), **Explorar** y **Perfil**, donde está **Crear**. Rutas
+Públicas, Marketplace y Grupos están en el menú; noticias, guías y preguntas, en el periódico.
+
+Al instalarla revisa la zona (`src/lib/zone.ts`): fuera de las tres ciudades ofrece ser pionero. En
+el teléfono solo queda guardado si estás dentro o fuera.
 
 La fuente de verdad de los datos **no** está aquí: vive en
 [`../data/zona-metropolitana-sur-tamaulipas`](../data/zona-metropolitana-sur-tamaulipas).
@@ -77,9 +80,8 @@ Tampico hay muchos y en otras colonias casi ninguno. Cualquiera puede agregarlos
 
 ## Servidor
 
-1. En un proyecto nuevo de Supabase, corre una vez
-   [`../supabase/migrations/20261227000000_malla.sql`](../supabase/migrations/20261227000000_malla.sql)
-   en el SQL Editor.
+1. En un proyecto nuevo de Supabase, corre una vez y en orden los archivos de
+   [`../supabase/migrations`](../supabase/migrations) en el SQL Editor.
 2. Activa Google en Authentication → Providers. En URL Configuration agrega la dirección de la
    app, `http://localhost:5173/` y `mx.malla.prueba://entrar` (el APK).
 3. Crea `app/.env.local` (fuera de git) con la URL y la llave **pública** (`sb_publishable_…`):
@@ -104,16 +106,18 @@ reducen a 1440 px y pierden sus datos ocultos antes de subir (`src/lib/photo.ts`
 ## Rutas de la interfaz
 
 Se usa hash routing para que funcione en hosting estático sin rewrites: `#/` (Explorar),
-`#/inicio`, `#/perfil`, `#/perfil/<usuario>`, `#/entrar`, `#/publicar`, `#/editar`, `#/reportes`, `#/reglas`, `#/publicacion/<id>`, `#/historia/<id>`,
+`#/inicio`, `#/perfil`, `#/perfil/<usuario>`, `#/entrar`, `#/crear`, `#/publicar`, `#/editar`, `#/grupos`, `#/buzon`, `#/administrar`, `#/reportes`, `#/reglas`, `#/zona`, `#/pionero`, `#/publicacion/<id>`, `#/historia/<id>`,
 `#/marketplace`, `#/novedades`, `#/rutas` y `#/rutas/<id>` (abre el mapa con esa ruta). Las
-direcciones viejas (`#/viaje`, `#/mapa`, `#/guardadas`, `#/bajada/<id>`) llevan a Transporte.
+direcciones viejas (`#/viaje`, `#/mapa`, `#/guardadas`, `#/bajada/<id>`) llevan a Rutas Públicas. La lista completa está en
+`src/lib/router.ts`.
 
 ## Publicaciones
 
 Tres formatos: 16:9, 1:1 y 3:4; las historias, 9:16. En las listas cada foto se recorta al más
-cercano (`feedRatio`, en `src/lib/social.ts`) y al abrirla se ve completa. El lugar es opcional.
+cercano (`feedRatio`, en `src/lib/social.ts`) y al abrirla se ve completa. El lugar es
+opcional y abre Google Maps. En los grupos se puede publicar solo texto.
 
-## Transporte
+## Rutas Públicas
 
 Una sola pantalla (`TransitView`): mapa, de dónde sales y a dónde vas. Al entrar pide la
 ubicación para abrir el mapa ahí. El icono de arriba a la derecha abre las 140 rutas con
@@ -148,13 +152,14 @@ Play. En el APK, "Compartir" copia una dirección interna que no abre en otros t
 - Sin cookies de rastreo ni analítica. Lo que se guarda de cada cuenta está en `#/reglas`.
 - Las rutas fijadas viven en `localStorage` (`malla:saved:v1`).
 - OpenFreeMap recibe la dirección IP y la zona del mapa que se está viendo.
-- La ubicación se pide al abrir Transporte o al tocar su botón. No se guarda ni se envía.
+- La ubicación se pide para saber si estás en la zona y al abrir Rutas Públicas. No se guarda ni se
+  envía; solo se publica un punto si la persona lo marca en un lugar.
 - Lo que se escribe en el buscador se resuelve en el teléfono.
 
 ## Aviso
 
 Malla no es una app oficial de transporte ni de ningún ayuntamiento. Los datos de las
-rutas se extrajeron de Rutadirecta y están en revisión. Transporte muestra
+rutas se extrajeron de Rutadirecta y están en revisión. Rutas Públicas muestra
 **“Datos en revisión”**.
 
 ## Créditos

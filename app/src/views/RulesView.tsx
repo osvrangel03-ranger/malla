@@ -10,14 +10,25 @@ export function RulesView() {
           <li>Malla es para mayores de 18 años.</li>
           <li>Publica fotos tuyas o que tengas permiso de usar.</li>
           <li>No publiques domicilios, teléfonos, placas ni fotos privadas de otras personas.</li>
-          <li>Nada de acoso, amenazas, desnudos, engaños ni ventas ilegales.</li>
+          <li>Nada de acoso, amenazas, desnudos ni engaños.</li>
           <li>No te hagas pasar por otra persona, negocio o autoridad.</li>
         </ul>
         <p>
-          Lo que rompa estas reglas se borra y la cuenta puede suspenderse. Para avisarnos, usa la
-          bandera que aparece en cada publicación y comentario. Malla no es un servicio de
-          emergencias: si alguien está en peligro, llama al 911.
+          Lo que rompa estas reglas se borra y la cuenta puede suspenderse. Para avisarnos, toca los
+          tres puntos y elige Reportar. Malla no es un servicio de emergencias: si alguien está en
+          peligro, llama al 911.
         </p>
+      </section>
+      <section className="soon-section">
+        <h2>Marketplace</h2>
+        <ul>
+          <li>Vende solo lo que es tuyo y descríbelo como es.</li>
+          <li>
+            Prohibido: armas, drogas, medicinas, documentos, animales, artículos robados o piratas,
+            cuentas, préstamos y servicios sexuales.
+          </li>
+          <li>Malla no cobra, no guarda dinero y no responde por las ventas.</li>
+        </ul>
       </section>
       <section className="soon-section">
         <h2>Privacidad</h2>
@@ -27,14 +38,23 @@ export function RulesView() {
             para reconocer tu cuenta; no se muestran a nadie. Google no nos da tu contraseña.
           </li>
           <li>
-            Tu usuario, nombre, texto de perfil, fotos, comentarios y cuántas cuentas sigues son
-            públicos: cualquiera puede verlos, aun sin cuenta.
+            Tu perfil, tus páginas, publicaciones, comentarios, artículos y lo que escribas en grupos
+            es público: cualquiera puede verlo, aun sin cuenta. Tus historias, durante 24 horas.
           </li>
-          <li>Nadie ve a qué le diste me gusta ni a quién sigues; solo los totales.</li>
+          <li>Nadie ve a qué le diste me gusta, qué guardaste ni a quién sigues; solo los totales.</li>
+          <li>Las páginas no muestran quién las maneja.</li>
+          <li>El WhatsApp de un artículo solo lo ve quien tiene cuenta; el de una página, cualquiera.</li>
+          <li>
+            Tu ubicación se revisa en tu teléfono, sin guardarla ni enviarla. Solo se publica un punto
+            si eliges un lugar de la lista o tocas Marcar el punto donde estoy.
+          </li>
           <li>Quitamos la ubicación oculta de tus fotos antes de subirlas.</li>
-          <li>Tu ubicación en Transporte no se guarda ni se envía a Malla.</li>
+          <li>Los mensajes del buzón los lee el equipo de Malla. Si eres pionero, también tu ciudad.</li>
+          <li>Al tocar un lugar o un WhatsApp sales de Malla y aplican las reglas de esa app.</li>
           <li>No vendemos tus datos ni usamos rastreadores de publicidad.</li>
-          <li>Los datos se guardan con Supabase, un proveedor externo, que puede tenerlos fuera de México.</li>
+          <li>
+            Los datos se guardan con Supabase, un proveedor externo, que puede tenerlos fuera de México.
+          </li>
         </ul>
         <p>
           Puedes corregir tus datos o borrar tu cuenta con todo lo que publicaste desde{' '}

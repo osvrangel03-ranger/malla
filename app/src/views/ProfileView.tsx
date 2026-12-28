@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { getProfile, setFollow } from '../lib/api';
+import { banAccount, getProfile, setFollow, setVerified } from '../lib/api';
 import type { Profile } from '../lib/social';
-import { STORIES } from '../lib/social';
-import { usePosts } from '../lib/posts';
+import { isPage, storyKey } from '../lib/social';
+import { resetPosts } from '../lib/posts';
 import { requireMe, useSession } from '../lib/session';
 import { explain } from '../lib/supabase';
-import { formatNumber } from '../lib/format';
-import { hrefFor } from '../lib/router';
-import { Avatar } from '../components/Avatar';
-import { PostPhoto } from '../components/PostCard';
-import { ChevronRightIcon } from '../components/Icons';
+import { formatNumber, formatPhone } from '../lib/format';
+import { goBack, hrefFor } from '../lib/router';
+import { share } from '../lib/share';
+import { mapsUrl } from '../lib/zone';
+import { Avatar, Verified } from '../components/Avatar';
+import { MoreMenu } from '../components/MoreMenu';
+import { PostList } from '../components/PostList';
+import { ChevronRightIcon, PinIcon, PlusIcon, StoreIcon, WhatsAppIcon } from '../components/Icons';
 import { EmptyState, ErrorState, LoadingBlock, Missing } from '../components/ui';
 
 /** Mi pestaña de perfil: si no hay sesión, invita a entrar. */
@@ -37,6 +40,7 @@ export function MyProfileView() {
 
 export function ProfileView({ handle }: { handle: string }) {
   const { me } = useSession();
+  const meId = me?.id;
   const [account, setAccount] = useState<Profile | null | undefined>(undefined);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -50,9 +54,9 @@ export function ProfileView({ handle }: { handle: string }) {
     return () => {
       alive = false;
     };
-  }, [handle, me, attempt]);
+  }, [handle, meId, attempt]);
 
-  if (account) return <Page account={account} isMe={account.id === me?.id} onChange={setAccount} />;
+  if (account) return <Page account={account} onChange={setAccount} />;
   if (error) {
     return (
       <div className="view">
@@ -69,12 +73,14 @@ export function ProfileView({ handle }: { handle: string }) {
   );
 }
 
-type PageProps = { account: Profile; isMe: boolean; onChange: (account: Profile) => void };
+type PageProps = { account: Profile; onChange: (account: Profile) => void };
 
-function Page({ account, isMe, onChange }: PageProps) {
-  const { me } = useSession();
+function Page({ account, onChange }: PageProps) {
+  const { me, pages } = useSession();
   const [bioOpen, setBioOpen] = useState(false);
-  const list = usePosts(`profile:${account.id}`, { by_author: account.id });
+  const page = isPage(account);
+  const isMe = account.id === me?.id;
+  const hasStory = storyKey(account) !== null;
 
   const toggleFollow = async () => {
     if (!requireMe()) return;
@@ -88,12 +94,20 @@ function Page({ account, isMe, onChange }: PageProps) {
   };
 
   const avatar = <Avatar account={account} size={84} ring />;
+  const stat = (label: string, value: number) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>{formatNumber(value)}</dd>
+    </div>
+  );
 
   return (
     <div className="profile-view">
-      <h1 className="sr-only">Perfil de {account.name}</h1>
+      <h1 className="sr-only">
+        {page ? 'Página' : 'Perfil'} de {account.name}
+      </h1>
       <div className="profile-head">
-        {STORIES[account.handle] ? (
+        {hasStory ? (
           <a
             href={hrefFor({ name: 'story', id: account.handle })}
             aria-label={`Ver la historia de ${account.name}`}
@@ -104,14 +118,9 @@ function Page({ account, isMe, onChange }: PageProps) {
           avatar
         )}
         <dl className="profile-stats">
-          <div>
-            <dt>Seguidores</dt>
-            <dd>{formatNumber(account.followers)}</dd>
-          </div>
-          <div>
-            <dt>Siguiendo</dt>
-            <dd>{formatNumber(account.following)}</dd>
-          </div>
+          {stat(account.posts === 1 ? 'Publicación' : 'Publicaciones', account.posts)}
+          {stat(account.followers === 1 ? 'Seguidor' : 'Seguidores', account.followers)}
+          {page ? null : stat('Siguiendo', account.following)}
         </dl>
       </div>
 
@@ -122,74 +131,162 @@ function Page({ account, isMe, onChange }: PageProps) {
         onClick={() => setBioOpen(!bioOpen)}
       >
         <span>
-          <strong>{account.name}</strong>
+          <strong>
+            {account.name} <Verified account={account} size={18} />
+          </strong>
+          {page ? (
+            <span className="profile-kind">{[account.kind === 'team' ? null : 'Página', account.category].filter(Boolean).join(' · ')}</span>
+          ) : null}
           <span className="profile-bio-text">{account.bio}</span>
         </span>
         <ChevronRightIcon size={24} />
       </button>
 
-      {isMe ? (
-        <>
-          <a className="button button-outline profile-follow" href={hrefFor({ name: 'edit' })}>
-            Editar perfil
-          </a>
-          {me?.is_moderator ? (
-            <a className="button button-outline profile-follow" href={hrefFor({ name: 'reports' })}>
-              Revisar reportes
+      {account.place || account.phone ? (
+        <div className="profile-contact">
+          {account.place ? (
+            <a
+              href={mapsUrl(
+                account.place,
+                account.lat !== null && account.lng !== null
+                  ? { lat: account.lat, lng: account.lng }
+                  : null,
+              )}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <PinIcon size={20} />
+              <span>{account.place}</span>
             </a>
           ) : null}
-        </>
-      ) : (
-        <button
-          type="button"
-          className={`button profile-follow ${account.followed ? 'button-outline' : 'button-primary'}`}
-          aria-pressed={account.followed}
-          onClick={() => void toggleFollow()}
+          {account.phone ? (
+            <a href={`https://wa.me/52${account.phone}`} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={20} />
+              <span>{formatPhone(account.phone)}</span>
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="profile-actions">
+        {account.mine ? (
+          <>
+            <a
+              className="button button-primary"
+              href={hrefFor(page ? { name: 'publish', id: account.handle } : { name: 'create' })}
+            >
+              <PlusIcon size={20} />
+              {page ? 'Publicar' : 'Crear'}
+            </a>
+            <a
+              className="button button-outline"
+              href={hrefFor(page ? { name: 'edit', id: account.handle } : { name: 'edit' })}
+            >
+              {page ? 'Editar página' : 'Editar perfil'}
+            </a>
+          </>
+        ) : (
+          <button
+            type="button"
+            className={`button ${account.followed ? 'button-outline' : 'button-primary'}`}
+            aria-pressed={account.followed}
+            onClick={() => void toggleFollow()}
+          >
+            {account.followed ? 'Siguiendo' : 'Seguir'}
+          </button>
+        )}
+        <MoreMenu
+          what={page ? 'la página' : 'el perfil'}
+          report={account.mine || account.kind === 'team' ? null : { profile_id: account.id }}
+          actions={[
+            {
+              label: 'Compartir',
+              run: () =>
+                void share(
+                  `${account.name} (@${account.handle}) en Malla`,
+                  hrefFor({ name: 'profile', id: account.handle }),
+                ),
+            },
+            account.mine &&
+              page && {
+                label: 'Subir una historia',
+                run: () => {
+                  window.location.hash = hrefFor({ name: 'newStory', id: account.handle });
+                },
+              },
+            me?.is_moderator &&
+              account.kind !== 'team' && {
+                label: account.verified ? 'Quitar verificado' : 'Dar verificado',
+                run: async () => {
+                  const verified = !account.verified;
+                  await setVerified(account.id, verified);
+                  onChange({ ...account, verified });
+                  resetPosts();
+                },
+              },
+            me?.is_moderator &&
+              !account.mine &&
+              account.kind !== 'team' && {
+                label: 'Suspender la cuenta',
+                confirm: {
+                  title: `¿Suspender a @${account.handle}?`,
+                  note: 'Se oculta todo lo que publicó y ya no puede publicar.',
+                },
+                run: async () => {
+                  await banAccount(account.id);
+                  resetPosts();
+                  window.setTimeout(() => goBack({ name: 'explore' }), 60);
+                },
+              },
+          ]}
+        />
+      </div>
+
+      {isMe && pages.length ? (
+        <section className="profile-pages" aria-labelledby="pages-title">
+          <h2 id="pages-title">Tus páginas</h2>
+          <ul>
+            {pages.map((item) => (
+              <li key={item.id}>
+                <a href={hrefFor({ name: 'profile', id: item.handle })}>
+                  <Avatar account={item} size={38} />
+                  <span>{item.name}</span>
+                  <Verified account={item} />
+                  <ChevronRightIcon size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {account.kind === 'team' ? null : (
+        <a
+          className="profile-market"
+          href={hrefFor({ name: 'marketplace', id: `de-${account.handle}` })}
         >
-          {account.followed ? 'Siguiendo' : 'Seguir'}
-        </button>
+          <StoreIcon size={20} />
+          {isMe ? 'Lo que vendes' : 'Lo que vende'}
+          <ChevronRightIcon size={18} />
+        </a>
       )}
 
       <div className="profile-posts">
-        {list.posts.map((post, position) => (
-          <a
-            key={post.id}
-            href={hrefFor({ name: 'post', id: post.id })}
-            aria-label={`Abrir publicación: ${post.caption || `foto ${position + 1}`}`}
-          >
-            <PostPhoto post={post} eager={position === 0} />
-          </a>
-        ))}
+        <PostList
+          listKey={`profile:${account.id}`}
+          query={{ by_author: account.id }}
+          empty={
+            account.mine ? (
+              <EmptyState
+                title={page ? 'Las publicaciones van aquí' : 'Tus publicaciones van aquí'}
+                text={`Toca ${page ? 'Publicar' : 'Crear'} para subir la primera.`}
+              />
+            ) : (
+              <p className="muted">Todavía no publica nada.</p>
+            )
+          }
+        />
       </div>
-      {list.error || list.loading || !list.done ? (
-        <div className="view">
-          {list.error ? (
-            <ErrorState message={list.error} onRetry={list.more} />
-          ) : list.loading ? (
-            <LoadingBlock lines={2} />
-          ) : (
-            <button type="button" className="button button-outline button-wide" onClick={list.more}>
-              Ver más
-            </button>
-          )}
-        </div>
-      ) : list.posts.length === 0 ? (
-        <div className="view">
-          {isMe ? (
-            <EmptyState
-              title="Tus fotos van aquí"
-              text="Publica la primera."
-              action={
-                <a className="button button-primary" href={hrefFor({ name: 'publish' })}>
-                  Publicar
-                </a>
-              }
-            />
-          ) : (
-            <p className="muted">Todavía no publica nada.</p>
-          )}
-        </div>
-      ) : null}
     </div>
   );
 }

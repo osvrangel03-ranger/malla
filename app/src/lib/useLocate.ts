@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { LatLng } from '../types';
 
-/** Ubicación puntual, al abrir Transporte o al tocar el botón. No se guarda ni se envía. */
+/** Ubicación puntual, al abrir Rutas Públicas o al tocar el botón. No se guarda ni se envía. */
 export function useLocate() {
   const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState<string | null>(null);

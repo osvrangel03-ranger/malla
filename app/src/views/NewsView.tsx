@@ -1,11 +1,29 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { hrefFor } from '../lib/router';
 import { share } from '../lib/share';
 import { formatDate } from '../lib/format';
-import { ArrowRightIcon, CheckIcon, FlagIcon, ShareIcon } from '../components/Icons';
+import { ArrowRightIcon, CheckIcon, ChevronRightIcon, InboxIcon, ShareIcon } from '../components/Icons';
 import { SectionHeader } from '../components/ui';
 
-const NEWS = [
+type Item = { title: string; text: string; date?: string };
+
+const NEWS: Item[] = [
+  {
+    date: '28 dic 2026',
+    title: 'Páginas, grupos y Marketplace',
+    text: 'Abre la página de tu negocio o tu colonia, arma un grupo con tus vecinos y vende lo que ya no usas. Todo se crea desde tu perfil.',
+  },
+  {
+    date: '28 dic 2026',
+    title: 'Historias de todos',
+    text: 'Sube una foto que dura 24 horas. Toca para avanzar, deja presionado para pausar y jala hacia abajo para salir.',
+  },
+  {
+    date: '28 dic 2026',
+    title: 'Pioneros',
+    text: 'Malla ya sabe si estás en la zona. Si vives en otra ciudad, puedes ser quien la abra ahí.',
+  },
   {
     date: '27 dic 2026',
     title: 'Cuentas y publicaciones de verdad',
@@ -13,58 +31,211 @@ const NEWS = [
   },
   {
     date: '26 dic 2026',
-    title: 'Transporte más simple',
+    title: 'Las rutas, más simples',
     text: 'Una sola pantalla: el mapa, de dónde sales y a dónde vas. Las 140 rutas están en el menú de la derecha; deja presionada una para fijarla.',
-  },
-  {
-    date: '26 dic 2026',
-    title: 'Fotos en tres formatos',
-    text: 'Horizontal, vertical y cuadrada. Al abrir la publicación la foto se ve completa.',
-  },
-  {
-    date: '26 dic 2026',
-    title: 'Malla se siente más red social',
-    text: 'Perfiles, historias, me gusta y comentarios de muestra. Las rutas y el Marketplace pasaron al menú de herramientas.',
-  },
-  {
-    date: '26 dic 2026',
-    title: 'Mapa con calles y ¿Cómo llego?',
-    text: 'Ya se ven calles, edificios y negocios. Marca de dónde sales y a dónde vas para saber qué ruta te sirve.',
-  },
-  {
-    date: '14 dic 2026',
-    title: 'Prototipo 0.1',
-    text: '140 rutas de la zona, con búsqueda y guardadas. Funcionan sin conexión.',
   },
 ];
 
-const UPCOMING = [
+const UPCOMING: Item[] = [
   {
     title: 'Sentido, frecuencia y horario',
     text: 'Confirmar en la calle hacia dónde va, cada cuánto y a qué hora pasa cada ruta.',
   },
   {
-    title: 'Historias y grupos',
-    text: 'Que cualquiera pueda subir historias y armar un grupo con sus vecinos.',
+    title: 'La segunda ciudad',
+    text: 'Abrir Malla donde haya pioneros, con sus propias rutas, grupos y Marketplace.',
+  },
+  {
+    title: 'Avisos en el teléfono',
+    text: 'Que te llegue una notificación cuando alguien te comente o Malla te conteste.',
   },
 ];
 
-const IDEAS = [
+const GUIDES: { title: string; steps: ReactNode[] }[] = [
   {
-    title: 'Mensajes',
-    text: 'Conversaciones uno a uno para acordar una compra o pedir ayuda.',
+    title: 'Publicar una foto',
+    steps: [
+      'Entra a tu perfil y toca Crear.',
+      'Elige Publicación y luego tu foto.',
+      'Escribe algo si quieres. El lugar es opcional: quien lo toque lo abre en Google Maps.',
+    ],
   },
   {
-    title: 'Marketplace local',
-    text: 'Vender y comprar dentro de la zona, con vendedores verificados.',
+    title: 'Subir una historia',
+    steps: [
+      'En la casita, toca Tu historia. También está en Crear, dentro de tu perfil.',
+      'Elige la foto y ponle un texto corto.',
+      'Se borra sola en 24 horas.',
+    ],
   },
   {
-    title: 'Más ciudades',
-    text: 'Llevar Malla a otros lugares, con datos y temas propios de cada uno.',
+    title: 'Encontrar tu ruta',
+    steps: [
+      'Abre el menú de arriba a la izquierda y entra a Rutas Públicas.',
+      'Di de dónde sales y a dónde vas.',
+      'Escoge una ruta para ver por qué calles pasa. Aquí te subes y te bajas donde quieras.',
+    ],
+  },
+  {
+    title: 'Vender en Marketplace',
+    steps: [
+      'Entra a Marketplace desde el menú y toca Vender.',
+      'Agrega hasta 4 fotos, precio y colonia. Nunca pongas tu dirección.',
+      'Si das tu WhatsApp te escriben directo; si no, te preguntan en el artículo.',
+      'Cuando lo entregues, márcalo como vendido.',
+    ],
+  },
+  {
+    title: 'Abrir una página',
+    steps: [
+      'En tu perfil toca Crear y elige Página.',
+      'Ponle foto, dirección y WhatsApp para que te encuentren.',
+      'La manejas desde tu cuenta, y nadie ve quién está detrás.',
+    ],
+  },
+  {
+    title: 'Armar un grupo',
+    steps: [
+      'Abre Grupos en el menú y toca Crear grupo.',
+      'Comparte el nombre con tus vecinos para que lo busquen y se unan.',
+      'Tú puedes borrar lo que no vaya con el grupo.',
+    ],
   },
 ];
 
-export function NewsView() {
+const QUESTIONS: { question: string; answer: ReactNode }[] = [
+  {
+    question: '¿Por qué nace Malla?',
+    answer:
+      'Porque las redes grandes te enseñan lo que decide un algoritmo y casi nada de lo que pasa en tu calle. Malla quiere volver a lo sencillo: conocer gente cercana y resolver cosas de tu ciudad.',
+  },
+  {
+    question: '¿Cuánto cuesta?',
+    answer: 'Nada. No hay anuncios ni publicaciones pagadas, y no vendemos tus datos.',
+  },
+  {
+    question: '¿En qué orden veo las publicaciones?',
+    answer: 'De la más nueva a la más vieja. Nadie paga por salir primero.',
+  },
+  {
+    question: '¿Qué diferencia hay entre el ojo y la casita?',
+    answer: 'En el ojo ves lo que se publica en toda la zona. En la casita, solo a quien sigues y tus grupos.',
+  },
+  {
+    question: '¿Para qué quieren mi ubicación?',
+    answer:
+      'Para saber si estás en la zona y para abrir el mapa donde estás. Se revisa en tu teléfono; no la guardamos ni la enviamos.',
+  },
+  {
+    question: '¿Qué significa la palomita junto a un nombre?',
+    answer:
+      'Que Malla confirmó que esa página o persona es quien dice ser. No se compra: se pide por el buzón.',
+  },
+  {
+    question: '¿Puedo mandar mensajes a otras personas?',
+    answer:
+      'No, y es a propósito: Malla no quiere ser otro WhatsApp. El buzón es solo para hablar con el equipo de Malla.',
+  },
+  {
+    question: '¿Malla responde por lo que se vende?',
+    answer:
+      'No. Malla no cobra ni participa en las ventas. Reúnete en un lugar público, revisa el artículo y no mandes dinero por adelantado.',
+  },
+  {
+    question: '¿Las rutas son oficiales?',
+    answer:
+      'No. Son recorridos en revisión: pueden cambiar, y todavía no hay horarios ni tarifas confirmadas. Si ves un error, escríbenos.',
+  },
+  {
+    question: '¿Cómo reporto algo?',
+    answer: 'Toca los tres puntos de la publicación, comentario, artículo o perfil y elige Reportar. Lo revisa una persona.',
+  },
+  {
+    question: '¿Cómo borro mi cuenta?',
+    answer: 'En tu perfil, toca Editar perfil y baja hasta Borrar mi cuenta. Se va todo lo que publicaste.',
+  },
+];
+
+const TABS = [
+  { id: undefined, label: 'Noticias' },
+  { id: 'guias', label: 'Guías' },
+  { id: 'preguntas', label: 'Preguntas' },
+];
+
+export function NewsView({ tab }: { tab?: string }) {
+  const active = TABS.some((item) => item.id === tab) ? tab : undefined;
+  return (
+    <div className="news-view">
+      <h1 className="sr-only">Periódico de Malla</h1>
+      <nav className="tabs" aria-label="Secciones">
+        {TABS.map(({ id, label }) => (
+          <a
+            key={label}
+            className={id === active ? 'is-active' : ''}
+            aria-current={id === active ? 'page' : undefined}
+            // Cambiar de sección no llena el botón "atrás".
+            onClick={(event) => {
+              event.preventDefault();
+              window.location.replace(hrefFor({ name: 'news', id }));
+            }}
+            href={hrefFor({ name: 'news', id })}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="view">
+        {active === 'guias' ? <Guides /> : active === 'preguntas' ? <Questions /> : <News />}
+        <a className="help-link" href={hrefFor({ name: 'inbox' })}>
+          <InboxIcon size={24} />
+          <span>
+            <strong>Escribir a Malla</strong>
+            <small>Dudas, ideas o una ruta que cambió</small>
+          </span>
+          <ChevronRightIcon size={18} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function Guides() {
+  return (
+    <div className="fold-list">
+      {GUIDES.map(({ title, steps }, position) => (
+        <details key={title} open={position === 0}>
+          <summary>
+            {title}
+            <ChevronRightIcon size={18} />
+          </summary>
+          <ol>
+            {steps.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Questions() {
+  return (
+    <div className="fold-list">
+      {QUESTIONS.map(({ question, answer }, position) => (
+        <details key={question} open={position === 0}>
+          <summary>
+            {question}
+            <ChevronRightIcon size={18} />
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function News() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -73,49 +244,21 @@ export function NewsView() {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const reportText =
-    'Hola, quiero reportar un cambio en las rutas de Malla (Tampico, Madero o Altamira): ';
-  const reportUrl = `https://wa.me/?text=${encodeURIComponent(reportText)}`;
-
   const handleShare = async () => {
     const result = await share('Malla: lo que pasa cerca de ti en Tampico, Ciudad Madero y Altamira.');
     setCopied(result === 'copied');
   };
 
   return (
-    <div className="view news-view">
-      <header className="page-head">
-        <h1>Novedades</h1>
-      </header>
-
-      <section>
-        <SectionHeader title="Noticias" />
-        <div className="news-list">
-          {NEWS.map((item) => (
-            <article className="news-item" key={item.title}>
-              <span className="news-date">{item.date}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <NewsBlock title="Próximas actualizaciones" items={UPCOMING} />
-      <NewsBlock title="Ideas" items={IDEAS} note="Todavía no tienen fecha." />
+    <>
+      <NewsBlock title="Lo nuevo" items={NEWS} />
+      <NewsBlock title="Lo que sigue" items={UPCOMING} />
 
       <section className="section">
-        <SectionHeader title="Ayuda" />
-        <div className="action-row">
-          <button type="button" className="button button-primary" onClick={handleShare}>
-            <ShareIcon size={18} />
-            Compartir
-          </button>
-          <a className="button button-outline" href={reportUrl} target="_blank" rel="noreferrer">
-            <FlagIcon size={18} />
-            Reportar
-          </a>
-        </div>
+        <button type="button" className="button button-primary button-wide" onClick={handleShare}>
+          <ShareIcon size={18} />
+          Invitar a alguien
+        </button>
         {copied ? (
           <p className="share-toast" role="status">
             <CheckIcon size={16} />
@@ -124,72 +267,55 @@ export function NewsView() {
         ) : null}
       </section>
 
-      <section className="section">
+      <section className="section about">
         <SectionHeader title="Acerca de" />
         <p>
-          Malla no es una app oficial del transporte público ni de ningún ayuntamiento. Los
-          datos se extrajeron de{' '}
+          Malla no es una app oficial del transporte público ni de ningún ayuntamiento. Los datos de
+          las rutas se extrajeron de{' '}
           <a href="https://rutadirecta.com/city/tampico.tamaulipas" target="_blank" rel="noreferrer">
             Rutadirecta
           </a>{' '}
-          el {formatDate('2026-12-14')}. La fuente solo publica el recorrido; el
-          sentido, la frecuencia y los horarios están en revisión.
+          el {formatDate('2026-12-14')}. La fuente solo publica el recorrido; el sentido, la frecuencia
+          y los horarios están en revisión.
         </p>
         <p>
           El mapa y el buscador de lugares usan datos de{' '}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
             OpenStreetMap
-          </a>{' '}
+          </a>
           ; el mapa lo entrega{' '}
           <a href="https://openfreemap.org" target="_blank" rel="noreferrer">
             OpenFreeMap
           </a>
-          . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no
-          le mandamos tu nombre ni tus rutas fijadas.
-        </p>
-        <p>
-          Ver publicaciones y usar Transporte no pide cuenta, y no hay cookies de rastreo.
-          Transporte pide tu ubicación para abrir el mapa donde estás; no se guarda ni se envía. Lo
-          que buscas y tus rutas fijadas se quedan en este teléfono. Las rutas funcionan sin
-          conexión después de la primera visita; las calles, solo en las zonas que ya hayas visto.
+          . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no le
+          mandamos tu nombre ni tus rutas fijadas.
         </p>
         <div className="about-links">
           <a href={hrefFor({ name: 'rules' })}>
             Reglas y privacidad <ArrowRightIcon size={15} />
-          </a>
-          <a href="https://rutadirecta.com/city/tampico.tamaulipas" target="_blank" rel="noreferrer">
-            Ver fuente de datos <ArrowRightIcon size={15} />
           </a>
           <a href="https://github.com/osvrangel03-ranger/malla" target="_blank" rel="noreferrer">
             Ver el proyecto en GitHub <ArrowRightIcon size={15} />
           </a>
         </div>
       </section>
-    </div>
+    </>
   );
 }
 
-function NewsBlock({
-  title,
-  items,
-  note,
-}: {
-  title: string;
-  items: { title: string; text: string }[];
-  note?: string;
-}) {
+function NewsBlock({ title, items }: { title: string; items: Item[] }) {
   return (
     <section className="section">
       <SectionHeader title={title} />
       <div className="news-list">
         {items.map((item) => (
           <article className="news-item" key={item.title}>
+            {item.date ? <span className="news-date">{item.date}</span> : null}
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </article>
         ))}
       </div>
-      {note ? <p className="small-muted">{note}</p> : null}
     </section>
   );
 }
