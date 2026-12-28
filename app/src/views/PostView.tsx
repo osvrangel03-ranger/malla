@@ -40,7 +40,7 @@ function OpenPost({ post }: { post: Post }) {
             {post.group.name}
           </a>
         ) : null}
-        <PostOwner post={post} onRemoved={() => goBack({ name: 'explore' })} />
+        <PostOwner post={post} onRemoved={() => goBack({ name: 'home' })} />
         {post.caption ? <p className="post-caption">{post.caption}</p> : null}
         <PostPlace place={post.place} point={post.point} />
         <PostActions post={post} onComment={() => inputRef.current?.focus()} />

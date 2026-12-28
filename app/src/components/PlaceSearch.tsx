@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadPlaces, searchPlaces } from '../lib/places';
+import { useEffect, useRef, useState } from 'react';
+import { usePlaces } from '../lib/places';
 import type { Place } from '../lib/places';
 import { ChevronLeftIcon, LocateIcon, MapIcon, PinIcon } from './Icons';
 
@@ -13,32 +13,20 @@ type PlaceSearchProps = {
 
 /** Pantalla para escribir de dónde sales o a dónde vas. */
 export function PlaceSearch({ title, onPick, onLocate, onUseMap, onClose }: PlaceSearchProps) {
-  const [entries, setEntries] = useState<Awaited<ReturnType<typeof loadPlaces>> | null>(null);
-  const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const { places: results, searching, offline, hint } = usePlaces(query);
 
   useEffect(() => {
     inputRef.current?.focus();
-    let alive = true;
-    loadPlaces()
-      .then((loaded) => {
-        if (alive) setEntries(loaded);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      alive = false;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [onClose]);
-
-  const results = useMemo(() => (entries ? searchPlaces(entries, query) : []), [entries, query]);
 
   return (
     <div className="place-search" role="dialog" aria-modal="true" aria-label={title}>
@@ -57,7 +45,7 @@ export function PlaceSearch({ title, onPick, onLocate, onUseMap, onClose }: Plac
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder={title}
+          placeholder={`${title} Calle, colonia, negocio`}
           aria-label={title}
           autoComplete="off"
           enterKeyHint="search"
@@ -80,11 +68,18 @@ export function PlaceSearch({ title, onPick, onLocate, onUseMap, onClose }: Plac
           />
         ))}
       </ul>
-      {failed ? (
-        <p className="place-empty">No cargó el buscador. Puedes elegir el punto en el mapa.</p>
-      ) : query.trim() && entries && results.length === 0 ? (
+      {searching ? (
+        <p className="place-empty" role="status">
+          Buscando…
+        </p>
+      ) : offline && results.length ? (
+        <p className="place-empty">El buscador en línea no contestó: esto es lo que hay guardado en la app.</p>
+      ) : query.trim() && results.length === 0 ? (
         <div className="place-empty">
-          <p>No encontré ese lugar.</p>
+          <p>
+            {hint ??
+              'No encontré ese lugar. Prueba con la colonia, una avenida o un negocio cercano.'}
+          </p>
           <button type="button" className="button button-outline" onClick={onUseMap}>
             Elegir en el mapa
           </button>

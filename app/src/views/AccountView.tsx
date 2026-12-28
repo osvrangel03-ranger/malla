@@ -58,7 +58,7 @@ export function LoginView() {
         <p className="muted">Entraste como @{me.handle}.</p>
         <a
           className="button button-primary"
-          href={hrefFor({ name: place === 'inside' ? 'explore' : 'pioneer' })}
+          href={hrefFor({ name: place === 'inside' ? 'home' : 'pioneer' })}
         >
           Continuar
         </a>
@@ -309,7 +309,7 @@ function NewProfileForm({ name: suggested }: { name: string }) {
     await createProfile({ handle, name: name.trim(), bio: bio.trim() });
     resetPosts();
     await refreshMe();
-    window.location.replace(hrefFor({ name: place === 'inside' ? 'explore' : 'pioneer' }));
+    window.location.replace(hrefFor({ name: place === 'inside' ? 'home' : 'pioneer' }));
   });
   return (
     <form className="form" onSubmit={onSubmit}>

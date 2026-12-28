@@ -2,14 +2,15 @@
 // las reglas de ../supabase sin internet ni cuentas.
 import fs from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
+import { fuzzystrmatch } from '@electric-sql/pglite/contrib/fuzzystrmatch';
 
 const MIGRATIONS = new URL('../../supabase/migrations/', import.meta.url);
 
 export async function createDb(only = fs.readdirSync(MIGRATIONS).sort()) {
-  const db = new PGlite();
+  const db = new PGlite({ extensions: { fuzzystrmatch } });
   await db.exec(`
     create role anon nologin; create role authenticated nologin;
-    create schema auth; create schema storage;
+    create schema auth; create schema storage; create schema extensions;
     grant usage on schema auth, storage, public to anon, authenticated;
     create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}');
     create function auth.uid() returns uuid language sql stable as

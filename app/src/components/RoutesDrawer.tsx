@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RouteIndexEntry } from '../types';
 import { routeColor } from '../lib/colors';
-import { normalizeText } from '../lib/format';
+import { findRoutes } from '../lib/routeSearch';
 import { useSaved } from '../lib/saved';
 import { CloseIcon, PushpinIcon, SearchIcon } from './Icons';
 
@@ -46,11 +46,7 @@ export function RoutesDrawer({ routes, activeId, onPick, onClose }: RoutesDrawer
   }, [notice]);
 
   const shown = useMemo(() => {
-    const words = normalizeText(query).split(/\s+/).filter(Boolean);
-    const found = routes.filter((route) => {
-      const text = ` ${normalizeText(`${route.shortName} ${route.longName}`)}`;
-      return words.every((word) => text.includes(` ${word}`));
-    });
+    const found = query.trim() ? findRoutes(routes, query) : routes;
     const isPinned = (route: RouteIndexEntry) => pinned.includes(route.id);
     return [...found.filter(isPinned), ...found.filter((route) => !isPinned(route))];
   }, [routes, query, pinned]);

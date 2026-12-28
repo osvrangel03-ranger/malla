@@ -63,8 +63,8 @@ export function Missing() {
     <div className="view boot-view">
       <h1>Esto ya no está.</h1>
       <p className="muted">Puede que el enlace esté viejo.</p>
-      <a className="button button-primary" href={hrefFor({ name: 'explore' })}>
-        Ir a Explorar
+      <a className="button button-primary" href={hrefFor({ name: 'home' })}>
+        Ir al inicio
       </a>
     </div>
   );

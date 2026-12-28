@@ -76,7 +76,7 @@ export function ProfileView({ handle }: { handle: string }) {
 type PageProps = { account: Profile; onChange: (account: Profile) => void };
 
 function Page({ account, onChange }: PageProps) {
-  const { me, pages } = useSession();
+  const { me } = useSession();
   const [bioOpen, setBioOpen] = useState(false);
   const page = isPage(account);
   const isMe = account.id === me?.id;
@@ -235,38 +235,20 @@ function Page({ account, onChange }: PageProps) {
                 run: async () => {
                   await banAccount(account.id);
                   resetPosts();
-                  window.setTimeout(() => goBack({ name: 'explore' }), 60);
+                  window.setTimeout(() => goBack({ name: 'home' }), 60);
                 },
               },
           ]}
         />
       </div>
 
-      {isMe && pages.length ? (
-        <section className="profile-pages" aria-labelledby="pages-title">
-          <h2 id="pages-title">Tus páginas</h2>
-          <ul>
-            {pages.map((item) => (
-              <li key={item.id}>
-                <a href={hrefFor({ name: 'profile', id: item.handle })}>
-                  <Avatar account={item} size={38} />
-                  <span>{item.name}</span>
-                  <Verified account={item} />
-                  <ChevronRightIcon size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {account.kind === 'team' ? null : (
+      {account.kind === 'team' || isMe ? null : (
         <a
           className="profile-market"
           href={hrefFor({ name: 'marketplace', id: `de-${account.handle}` })}
         >
           <StoreIcon size={20} />
-          {isMe ? 'Lo que vendes' : 'Lo que vende'}
+          Lo que vende
           <ChevronRightIcon size={18} />
         </a>
       )}

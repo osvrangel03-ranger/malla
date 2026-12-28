@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import type { FeedQuery } from '../lib/api';
+import type { ListQuery } from '../lib/api';
 import { usePosts } from '../lib/posts';
 import { PostCard } from './PostCard';
 import { ErrorState, LoadingBlock } from './ui';
 
-type PostListProps = { listKey: string; query: FeedQuery; empty: ReactNode; inGroup?: boolean };
+type PostListProps = { listKey: string; query: ListQuery; empty: ReactNode; inGroup?: boolean };
 
 export function PostList({ listKey, query, empty, inGroup }: PostListProps) {
   const { posts, loading, done, error, more } = usePosts(listKey, query);

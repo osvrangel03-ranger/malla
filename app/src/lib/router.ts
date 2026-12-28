@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 
 // Cada pantalla y su dirección. `id` es lo que va después: #/perfil/ana
 const PATHS = {
-  explore: '',
-  home: 'inicio',
+  home: '',
+  explore: 'explorar',
+  search: 'buscar',
   me: 'perfil',
   profile: 'perfil',
   post: 'publicacion',
@@ -13,6 +14,7 @@ const PATHS = {
   publish: 'publicar',
   edit: 'editar',
   newPage: 'crear-pagina',
+  pages: 'paginas',
   groups: 'grupos',
   group: 'grupo',
   newGroup: 'crear-grupo',
@@ -44,7 +46,7 @@ type WithId =
   | 'listing'
   | 'editListing'
   | 'chat';
-type OptionalId = 'routes' | 'publish' | 'newStory' | 'edit' | 'news' | 'marketplace';
+type OptionalId = 'routes' | 'publish' | 'newStory' | 'edit' | 'news' | 'marketplace' | 'search';
 export type AppRoute =
   | { [Name in WithId]: { name: Name; id: string } }[WithId]
   | { [Name in OptionalId]: { name: Name; id?: string } }[OptionalId]
@@ -55,7 +57,7 @@ const NEEDS_ID: ReadonlySet<string> = new Set<WithId>([
 ]);
 // Direcciones de versiones anteriores.
 const OLD: Record<string, RouteName> = {
-  bajada: 'routes', viaje: 'routes', mapa: 'routes', guardadas: 'routes',
+  bajada: 'routes', viaje: 'routes', mapa: 'routes', guardadas: 'routes', inicio: 'home',
 };
 const names = Object.keys(PATHS) as RouteName[];
 
@@ -75,8 +77,17 @@ export function parseHash(hash: string): AppRoute {
     OLD[section] ??
     names.find((item) => PATHS[item] === section && NEEDS_ID.has(item) === Boolean(id)) ??
     names.find((item) => PATHS[item] === section && !NEEDS_ID.has(item)) ??
-    'explore';
+    'home';
   return (id ? { name, id } : { name }) as AppRoute;
+}
+
+/** Rutas Públicas con el destino ya puesto. */
+export const tripTo = (name: string, [lat, lng]: [number, number]): string =>
+  hrefFor({ name: 'routes', id: `a:${lat.toFixed(5)},${lng.toFixed(5)}:${name}` });
+export function readTrip(id: string | null) {
+  const found = /^a:(-?[\d.]+),(-?[\d.]+):(.*)$/.exec(id ?? '');
+  const point: [number, number] = [Number(found?.[1]), Number(found?.[2])];
+  return found && point.every(Number.isFinite) ? { name: found[3] || null, point } : null;
 }
 
 export function hrefFor(route: AppRoute): string {

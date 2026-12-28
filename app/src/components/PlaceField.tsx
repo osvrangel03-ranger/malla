@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { loadPlaces, searchPlaces } from '../lib/places';
+import { useRef, useState } from 'react';
+import { usePlaces } from '../lib/places';
 import type { Point } from '../lib/social';
 import { PLACE_MAX } from '../lib/social';
 import { useLocate } from '../lib/useLocate';
@@ -16,17 +16,14 @@ type PlaceFieldProps = {
   onPoint?: (point: Point | null) => void;
 };
 
-/** Lugar escrito, con sugerencias de la zona que ya vienen en el teléfono. */
+/** Lugar escrito, con sugerencias de la zona. */
 export function PlaceField({ label, hint, value, onChange, required, point, onPoint }: PlaceFieldProps) {
-  const [entries, setEntries] = useState<Awaited<ReturnType<typeof loadPlaces>>>([]);
   const [open, setOpen] = useState(false);
   // El punto de una sugerencia deja de valer si se cambia el texto.
   const fromList = useRef(false);
   const { locate, locating, message } = useLocate();
-  const results = useMemo(
-    () => (open ? searchPlaces(entries, value).slice(0, 4) : []),
-    [entries, open, value],
-  );
+  const { places } = usePlaces(open ? value : '');
+  const results = places.slice(0, 5);
 
   return (
     <div className="place-field">
@@ -40,7 +37,6 @@ export function PlaceField({ label, hint, value, onChange, required, point, onPo
             if (fromList.current || !event.target.value.trim()) onPoint?.(null);
             fromList.current = false;
           }}
-          onFocus={() => void loadPlaces().then(setEntries).catch(() => {})}
           onBlur={() => window.setTimeout(() => setOpen(false), 150)}
           maxLength={PLACE_MAX}
           required={required}

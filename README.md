@@ -36,7 +36,7 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Malla 0.5, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
+**Malla Beta 0.6, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
 
 - **Red social:** entras con Google y publicas fotos e historias de 24 horas, comentas, sigues a tu
   gente, abres páginas y grupos, y compras o vendes en el Marketplace. Orden cronológico, sin

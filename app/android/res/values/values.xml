@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Malla prueba</string>
+    <string name="app_name">Malla Beta</string>
     <color name="icon_background">#F2F0EA</color>
     <style name="Malla" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
         <item name="android:windowBackground">@android:color/white</item>

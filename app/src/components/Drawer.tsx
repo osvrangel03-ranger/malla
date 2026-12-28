@@ -8,6 +8,8 @@ import {
   CloseIcon,
   GroupIcon,
   InboxIcon,
+  NewsIcon,
+  PageIcon,
   PinIcon,
   RoutesIcon,
   ShieldIcon,
@@ -56,6 +58,12 @@ export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCoun
       Icon: StoreIcon,
     },
     {
+      route: { name: 'pages' },
+      name: 'Tus páginas',
+      description: 'Tu negocio, colonia o proyecto',
+      Icon: PageIcon,
+    },
+    {
       route: { name: 'groups' },
       name: 'Grupos',
       description: 'Tu colonia, tu equipo, tu gente',
@@ -63,6 +71,12 @@ export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCoun
     },
   ];
   const contact: Tool[] = [
+    {
+      route: { name: 'news' },
+      name: 'Notas de la app',
+      description: 'Novedades de Malla, guías y preguntas',
+      Icon: NewsIcon,
+    },
     {
       route: { name: 'inbox' },
       name: 'Escribir a Malla',
@@ -140,7 +154,7 @@ export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCoun
         </div>
 
         <div className="drawer-body">
-          <p className="drawer-label">Herramientas</p>
+          <p className="drawer-label">Atajos</p>
           {list(tools)}
           <p className="drawer-label drawer-label--next">Malla</p>
           {list(contact)}
@@ -157,7 +171,7 @@ export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCoun
               Reglas y privacidad
             </a>
           </p>
-          <p className="drawer-version">Sin anuncios. Sin algoritmo. Versión 0.5</p>
+          <p className="drawer-version">Sin anuncios. Beta 0.6</p>
         </div>
       </aside>
     </div>

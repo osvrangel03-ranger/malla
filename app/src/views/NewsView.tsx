@@ -11,6 +11,16 @@ type Item = { title: string; text: string; date?: string };
 const NEWS: Item[] = [
   {
     date: '28 dic 2026',
+    title: 'Un buscador que te entiende',
+    text: 'Toca la lupa para encontrar personas, publicaciones, artículos, rutas y lugares, aunque lo escribas con errores. En Rutas Públicas también puedes buscar por calle, negocio o colonia.',
+  },
+  {
+    date: '28 dic 2026',
+    title: 'La casita al centro',
+    text: 'Al abrir Malla ves a tu gente. En el ojo está lo más movido de tu zona que todavía no sigues.',
+  },
+  {
+    date: '28 dic 2026',
     title: 'Páginas, grupos y Marketplace',
     text: 'Abre la página de tu negocio o tu colonia, arma un grupo con tus vecinos y vende lo que ya no usas. Todo se crea desde tu perfil.',
   },
@@ -90,7 +100,7 @@ const GUIDES: { title: string; steps: ReactNode[] }[] = [
     steps: [
       'En tu perfil toca Crear y elige Página.',
       'Ponle foto, dirección y WhatsApp para que te encuentren.',
-      'La manejas desde tu cuenta, y nadie ve quién está detrás.',
+      'La manejas desde Tus páginas, en el menú. Nadie ve quién está detrás.',
     ],
   },
   {
@@ -107,7 +117,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
     question: '¿Por qué nace Malla?',
     answer:
-      'Porque las redes grandes te enseñan lo que decide un algoritmo y casi nada de lo que pasa en tu calle. Malla quiere volver a lo sencillo: conocer gente cercana y resolver cosas de tu ciudad.',
+      'Porque las redes grandes te enseñan lo que les conviene y casi nada de lo que pasa en tu calle. Malla quiere volver a lo sencillo: conocer gente cercana y resolver cosas de tu ciudad.',
   },
   {
     question: '¿Cuánto cuesta?',
@@ -115,11 +125,12 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
   },
   {
     question: '¿En qué orden veo las publicaciones?',
-    answer: 'De la más nueva a la más vieja. Nadie paga por salir primero.',
+    answer:
+      'En la casita, de la más nueva a la más vieja. En el ojo sale primero lo que más gusta y se comenta en la zona, y con los días va bajando. Es igual para todos y nadie paga por salir primero.',
   },
   {
     question: '¿Qué diferencia hay entre el ojo y la casita?',
-    answer: 'En el ojo ves lo que se publica en toda la zona. En la casita, solo a quien sigues y tus grupos.',
+    answer: 'En la casita ves a quien sigues, tus grupos y lo tuyo. En el ojo, lo de tu zona que todavía no sigues.',
   },
   {
     question: '¿Para qué quieren mi ubicación?',
@@ -157,7 +168,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
 ];
 
 const TABS = [
-  { id: undefined, label: 'Noticias' },
+  { id: undefined, label: 'Novedades' },
   { id: 'guias', label: 'Guías' },
   { id: 'preguntas', label: 'Preguntas' },
 ];
@@ -166,7 +177,7 @@ export function NewsView({ tab }: { tab?: string }) {
   const active = TABS.some((item) => item.id === tab) ? tab : undefined;
   return (
     <div className="news-view">
-      <h1 className="sr-only">Periódico de Malla</h1>
+      <h1 className="sr-only">Notas de la app</h1>
       <nav className="tabs" aria-label="Secciones">
         {TABS.map(({ id, label }) => (
           <a
@@ -288,7 +299,16 @@ function News() {
             OpenFreeMap
           </a>
           . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no le
-          mandamos tu nombre ni tus rutas fijadas.
+          mandamos tu nombre ni tus rutas fijadas. Para encontrar más lugares, lo que escribes se
+          consulta en{' '}
+          <a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
+            Photon
+          </a>{' '}
+          y los códigos postales en{' '}
+          <a href="https://zippopotam.us" target="_blank" rel="noreferrer">
+            Zippopotam.us
+          </a>{' '}
+          (datos de GeoNames).
         </p>
         <div className="about-links">
           <a href={hrefFor({ name: 'rules' })}>

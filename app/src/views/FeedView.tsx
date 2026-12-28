@@ -10,23 +10,31 @@ import { PlusIcon } from '../components/Icons';
 import { PostList } from '../components/PostList';
 import { EmptyState, LoadingBlock } from '../components/ui';
 
-/** El ojo: lo que se publica cerca, aunque no sigas a esa cuenta. */
+/** El ojo: lo de tu zona que todavía no sigues, primero lo más movido. */
 export function ExploreView() {
+  const { status } = useSession();
   return (
     <div className="feed-view">
       <h1 className="sr-only">Explorar</h1>
       <PostList
         listKey="explore"
-        query={{}}
+        query="explore"
         empty={
-          <EmptyState title="Todavía no hay publicaciones" text="La primera puede ser la tuya." />
+          <EmptyState
+            title={status === 'in' ? 'Ya viste todo lo de tu zona' : 'Todavía no hay publicaciones'}
+            text={
+              status === 'in'
+                ? 'Aquí sale lo de cuentas que no sigues. Lo de tu gente está en la casita.'
+                : 'La primera puede ser la tuya.'
+            }
+          />
         }
       />
     </div>
   );
 }
 
-/** La casita: lo tuyo y las cuentas que sigues. */
+/** La casita, lo primero al abrir: lo tuyo y las cuentas que sigues. */
 export function HomeView() {
   const { status, me: person } = useSession();
   const [follows, setFollows] = useState<Person[]>([]);
@@ -52,7 +60,7 @@ export function HomeView() {
 
   return (
     <div className="feed-view">
-      <h1 className="sr-only">Tu gente</h1>
+      <h1 className="sr-only">Inicio</h1>
       <ul className="circles" aria-label="Historias y cuentas que sigues">
         {me && !me.story ? (
           <li>
@@ -105,9 +113,14 @@ export function HomeView() {
               title="Aquí va tu gente"
               text="Entra para ver lo que publican las cuentas que sigues."
               action={
-                <a className="button button-primary" href={hrefFor({ name: 'login' })}>
-                  Entrar
-                </a>
+                <>
+                  <a className="button button-primary" href={hrefFor({ name: 'login' })}>
+                    Entrar
+                  </a>
+                  <a className="button button-outline" href={hrefFor({ name: 'explore' })}>
+                    Explorar sin cuenta
+                  </a>
+                </>
               }
             />
           )}

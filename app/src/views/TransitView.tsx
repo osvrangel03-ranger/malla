@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LatLng, RouteIndex, RouteIndexEntry } from '../types';
+import { readTrip } from '../lib/router';
 import { loadPaths } from '../lib/data';
 import { formatMeters } from '../lib/format';
 import { routeColor } from '../lib/colors';
@@ -46,8 +47,8 @@ export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: Trans
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [from, setFrom] = useState<Spot | null>(null);
-  const [to, setTo] = useState<Spot | null>(null);
-  const [pickedId, setPickedId] = useState<string | null>(routeId);
+  const [to, setTo] = useState<Spot | null>(() => readTrip(routeId));
+  const [pickedId, setPickedId] = useState<string | null>(to ? null : routeId);
   const [tripId, setTripId] = useState<string | null>(null);
   const [searching, setSearching] = useState<End>('to');
   const [onMap, setOnMap] = useState<End | null>(null);
@@ -83,7 +84,7 @@ export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: Trans
   // Al entrar se busca tu ubicación, para abrir el mapa donde estás. Si llegaste por una
   // ruta en particular, se muestra esa ruta y no se pide nada.
   useEffect(() => {
-    if (routeId) return;
+    if (pickedId) return;
     locate((point) => {
       // Si mientras tanto ya elegiste algo, tu elección manda.
       if (!untouched.current) return;

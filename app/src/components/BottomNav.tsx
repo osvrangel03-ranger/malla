@@ -5,8 +5,8 @@ import { EyeIcon, HomeIcon, ProfileIcon } from './Icons';
 type TabName = 'home' | 'explore' | 'me';
 
 const items: { name: TabName; label: string; Icon: typeof HomeIcon }[] = [
-  { name: 'home', label: 'Tu gente', Icon: HomeIcon },
   { name: 'explore', label: 'Explorar', Icon: EyeIcon },
+  { name: 'home', label: 'Inicio', Icon: HomeIcon },
   { name: 'me', label: 'Perfil', Icon: ProfileIcon },
 ];
 

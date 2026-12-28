@@ -10,12 +10,13 @@ import { useSession } from './lib/session';
 import { useZone } from './lib/zone';
 import { BottomNav } from './components/BottomNav';
 import { Drawer } from './components/Drawer';
-import { ChevronLeftIcon, MenuIcon, NewsIcon, RoutesIcon } from './components/Icons';
+import { ChevronLeftIcon, MenuIcon, RoutesIcon, SearchIcon } from './components/Icons';
 import { ErrorState, LoadingBlock, Missing } from './components/ui';
 import { TransitView } from './views/TransitView';
 import { NewsView } from './views/NewsView';
 import { ExploreView, HomeView } from './views/FeedView';
 import { MarketplaceView } from './views/MarketplaceView';
+import { PagesView } from './views/PagesView';
 import { PostView } from './views/PostView';
 import { MyProfileView, ProfileView } from './views/ProfileView';
 import { EditProfileView, LoginView, NewPageView } from './views/AccountView';
@@ -28,6 +29,7 @@ import { PublishView } from './views/PublishView';
 import { EditListingView, SellView } from './views/SellView';
 import { ReportsView } from './views/ReportsView';
 import { RulesView } from './views/RulesView';
+import { SearchView } from './views/SearchView';
 import { StoryView } from './views/StoryView';
 import { PioneerView, ZoneGate, ZoneView } from './views/ZoneView';
 
@@ -37,6 +39,9 @@ const TITLES: Partial<Record<AppRoute['name'], string>> = {
   create: 'Crear',
   publish: 'Publicar',
   edit: 'Editar',
+  explore: 'Explorar',
+  search: 'Buscar',
+  pages: 'Tus páginas',
   newPage: 'Nueva página',
   groups: 'Grupos',
   group: 'Grupo',
@@ -47,7 +52,7 @@ const TITLES: Partial<Record<AppRoute['name'], string>> = {
   sell: 'Vender',
   editListing: 'Editar artículo',
   routes: 'Rutas Públicas',
-  news: 'Periódico',
+  news: 'Notas de la app',
   login: 'Entrar',
   inbox: 'Malla',
   chat: 'Buzón',
@@ -59,12 +64,12 @@ const TITLES: Partial<Record<AppRoute['name'], string>> = {
 };
 
 /** Pantallas principales: abren el menú. Las demás tienen botón para volver. */
-const MAIN: ReadonlySet<string> = new Set(['explore', 'home', 'me', 'marketplace', 'groups', 'routes']);
+const MAIN: ReadonlySet<string> = new Set(['explore', 'home', 'me', 'marketplace', 'pages', 'groups', 'routes']);
 /** Aquí la barra de abajo es para escribir. */
 const WRITING: ReadonlySet<string> = new Set(['post', 'listing', 'inbox', 'chat']);
 /** Tarjetas blancas sobre gris. */
 const CARDS: ReadonlySet<string> = new Set([
-  'create', 'groups', 'routes', 'news', 'admin', 'reports', 'rules', 'zone', 'inbox', 'chat',
+  'create', 'search', 'pages', 'groups', 'routes', 'news', 'admin', 'reports', 'rules', 'zone', 'inbox', 'chat',
 ]);
 /** Lo que se puede abrir sin estar en la zona. */
 const ANYWHERE: ReadonlySet<string> = new Set(['login', 'rules', 'pioneer', 'inbox', 'news']);
@@ -133,7 +138,7 @@ export function App() {
             type="button"
             className="topbar-button"
             aria-label="Volver"
-            onClick={() => goBack({ name: 'explore' })}
+            onClick={() => goBack({ name: 'home' })}
           >
             <ChevronLeftIcon size={24} />
           </button>
@@ -141,7 +146,7 @@ export function App() {
           <button
             type="button"
             className="topbar-button"
-            aria-label="Abrir menú de herramientas"
+            aria-label="Abrir menú"
             aria-expanded={menuOpen}
             aria-controls="app-menu"
             onClick={() => setMenuOpen(true)}
@@ -154,7 +159,7 @@ export function App() {
           {title ? (
             <span>{title}</span>
           ) : (
-            <a className="brand" href={hrefFor({ name: 'explore' })}>
+            <a className="brand" href={hrefFor({ name: 'home' })}>
               <span className="brand-name">malla</span>
               <span className="brand-dot" aria-hidden="true" />
             </a>
@@ -176,11 +181,11 @@ export function App() {
         ) : (
           <a
             className="topbar-button"
-            href={hrefFor({ name: 'news' })}
-            aria-label="Periódico: noticias, guías y preguntas"
-            title="Periódico"
+            href={hrefFor({ name: 'search' })}
+            aria-label="Buscar personas, publicaciones y lugares"
+            title="Buscar"
           >
-            <NewsIcon size={24} />
+            <SearchIcon size={25} />
           </a>
         )}
       </header>
@@ -254,6 +259,10 @@ function renderSocial(route: AppRoute) {
       return members((me) => <EditProfileView key={route.id} me={me} handle={route.id} />);
     case 'newPage':
       return members(() => <NewPageView />);
+    case 'search':
+      return <SearchView initial={route.id} />;
+    case 'pages':
+      return members(() => <PagesView />);
     case 'groups':
       return <GroupsView />;
     case 'group':

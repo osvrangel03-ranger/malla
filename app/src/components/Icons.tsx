@@ -105,12 +105,13 @@ export function MapIcon({ size = 22, className }: IconProps) {
   );
 }
 
-/** La primera “M” de Malla: un trazo que llega a su punto. Abre el menú de rutas. */
+/** Un camino que va de un punto a otro: Rutas Públicas y su lista de rutas. */
 export function RoutesIcon({ size = 22, className }: IconProps) {
   return (
-    <svg {...svgProps(size, className)} strokeWidth={2.2}>
-      <path d="M4.8 19V6.6l7.2 7 7.2-7v8.6" />
-      <circle cx="19.2" cy="19" r="1.9" fill="var(--accent)" stroke="none" />
+    <svg {...svgProps(size, className)}>
+      <circle cx="5.6" cy="18.6" r="2.3" />
+      <circle cx="18.4" cy="5.4" r="2.3" />
+      <path d="M7.9 18.6h7.8a3.3 3.3 0 0 0 0-6.6H8.3a3.3 3.3 0 0 1 0-6.6h7.8" />
     </svg>
   );
 }
@@ -337,10 +338,13 @@ export function WhatsAppIcon({ size = 22, className }: IconProps) {
   );
 }
 
+/** Una página: su foto, su nombre y lo que publica. */
 export function PageIcon({ size = 22, className }: IconProps) {
   return (
     <svg {...svgProps(size, className)}>
-      <path d="M5.5 21V3.6M5.5 4.6h12.6l-2.6 4 2.6 4H5.5" />
+      <rect x="4" y="3.5" width="16" height="17" rx="2.4" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="M13.6 8h3M13.6 10.6h2M7.4 14.4h9.2M7.4 17.2h5.6" />
     </svg>
   );
 }

@@ -92,6 +92,11 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       revisión de zona, pioneros y buzón de Malla. 22 pruebas de la base; recorrido completo en el
       navegador a 390 y 340 px con servidor de prueba. Base real actualizada y comprobada con la
       cuenta de Osvaldo en una prueba que se deshizo. Falta un teléfono
+- [x] **Malla Beta 0.6, buscador (28 dic 2026):** la app abre en la casita, ahora al centro; el ojo
+      va a la izquierda y ordena por lo más movido de quien no sigues; lupa que busca cuentas,
+      publicaciones, lugares, artículos, grupos y rutas con errores, sinónimos y palabras a medias;
+      Tus páginas y Notas de la app en el menú; icono anterior de rutas. 27 pruebas de la base,
+      recorrido en navegador a 390 y 340 px y base real actualizada. Falta un teléfono
 
 ## Pendiente
 
@@ -117,8 +122,16 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
-- [ ] Probar el APK 0.5.0 en un teléfono: ubicación, historias, Marketplace y buzón
-- [ ] Subir la 0.5.0 a GitHub cuando Osvaldo la apruebe
+- [ ] Probar Malla Beta 0.6.0 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
+- [ ] Subir la 0.6.0 a GitHub cuando Osvaldo la apruebe
+- [ ] Agregar en Google Cloud los correos de la familia como usuarios de prueba
+- [ ] **Colonias y códigos postales:** OpenStreetMap solo trae 134 colonias; de 32 códigos probados
+      se ubicaron 7 (en los demás la app dice qué colonias son). Propuesta: sumar el directorio de
+      negocios del INEGI (DENUE), que trae calle, colonia, código postal y punto
+- [ ] Photon, el buscador en línea, dejó de contestar a esta red después de una ráfaga de pruebas.
+      Revisar si vuelve; sin él la app usa su lista guardada
+- [ ] Con miles de publicaciones, guardar el texto ya preparado para buscar: hoy revisa las 1000
+      más recientes
 - [ ] Avisos en el teléfono cuando llegue un pionero o un mensaje (necesita Firebase); hoy se ve
       un punto rojo y un número dentro de la app
 - [ ] Abrir la segunda ciudad cuando haya un pionero: hoy la app solo conoce esta zona
@@ -126,6 +139,12 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 
 ## Decisiones
 
+- **Sin Google Maps como buscador (28 dic 2026).** Sus condiciones prohíben mostrar sus lugares sobre
+      un mapa que no sea de Google, y el nuestro es OpenStreetMap; además pide tarjeta. Se usa la lista
+      incluida y Photon (OpenStreetMap). Google Maps sigue abriéndose al tocar un lugar.
+- **La casita es lo primero y el ojo es lo viral (28 dic 2026, Osvaldo).** Explorar ya no va por fecha:
+      cuenta me gusta y comentarios de otras personas y baja con los días. Por eso se quitó
+      “Sin algoritmo” del menú y se explica en Preguntas.
 - **Páginas, grupos y verificados (28 dic 2026, Osvaldo).** Hay perfiles de persona, páginas y grupos
       locales. @malla es una página que manejan los moderadores. Los verificados los da Osvaldo.
 - **Sin directorio, reportes del barrio ni eventos (28 dic 2026, Osvaldo).** Lo hace la comunidad con

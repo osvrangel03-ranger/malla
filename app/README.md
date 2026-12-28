@@ -3,9 +3,10 @@
 PWA de Tampico, Ciudad Madero y Altamira: red social local y mapa de rutas públicas. Lo
 social usa Supabase; Rutas Públicas funciona sin cuenta y sin servidor.
 
-La app abre en **Explorar** (el ojo). Abajo hay tres iconos: **Tu gente** (la casita:
-lo tuyo, tus grupos y las cuentas que sigues), **Explorar** y **Perfil**, donde está **Crear**. Rutas
-Públicas, Marketplace y Grupos están en el menú; noticias, guías y preguntas, en el periódico.
+Abajo hay tres iconos: **Explorar** (el ojo: lo más movido de quien no sigues), **Inicio** (la
+casita, donde abre la app: lo tuyo, tus grupos y las cuentas que sigues) y **Perfil**, donde está
+**Crear**. La lupa busca en todo (`src/lib/search.ts`, con las mismas reglas que `private.score` en la
+base). Rutas Públicas, Marketplace, Tus páginas y Grupos están en el menú; noticias, guías y preguntas, en Notas de la app.
 
 Al instalarla revisa la zona (`src/lib/zone.ts`): fuera de las tres ciudades ofrece ser pionero. En
 el teléfono solo queda guardado si estás dentro o fuera.

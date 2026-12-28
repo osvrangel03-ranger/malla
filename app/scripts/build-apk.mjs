@@ -38,7 +38,7 @@ run(aapt2, ['compile', '--dir', path.join(WORK, 'res'), '-o', path.join(WORK, 'r
 run(aapt2, [
   'link', '-I', androidJar, '--manifest', path.join(ANDROID, 'AndroidManifest.xml'),
   '--min-sdk-version', '26', '--target-sdk-version', '36',
-  '--version-code', String(Math.floor(Date.now() / 60_000)), '--version-name', `${version}-prueba`,
+  '--version-code', String(Math.floor(Date.now() / 60_000)), '--version-name', `${version}-beta`,
   '-o', path.join(WORK, 'base.apk'), path.join(WORK, 'res.zip'),
 ]);
 run(path.join(JAVA_HOME, 'bin', `javac${exe}`), [
@@ -64,7 +64,7 @@ const entries = execFileSync(jar, ['--list', '--file', path.join(WORK, 'base.apk
 if (!entries.includes('assets/www/index.html')) throw new Error('La app web no quedó dentro del APK.');
 run(path.join(tools, `zipalign${exe}`), ['-f', '-P', '16', '4', path.join(WORK, 'base.apk'), path.join(WORK, 'aligned.apk')]);
 
-const result = path.join(OUT, `Malla-${version}-prueba.apk`);
+const result = path.join(OUT, `Malla-Beta-${version}.apk`);
 run(java, [
   '-jar', path.join(tools, 'lib/apksigner.jar'), 'sign',
   '--ks', path.join(os.homedir(), '.android/debug.keystore'), '--ks-pass', 'pass:android',

@@ -1,5 +1,6 @@
 import { server } from './supabase';
 import type { Photo } from './photo';
+import { expand } from './search';
 import type { Comment, Group, Person, Point, Post, Profile, Story } from './social';
 
 type Result<T> = { data: T | null; error: { message: string } | null };
@@ -66,11 +67,32 @@ export type FeedQuery = {
   before?: string;
   in_group?: string;
 };
+/** `explore` no es una lista por fecha: se pide a partir de cuántas ya se vieron. */
+export type ListQuery = FeedQuery | 'explore';
 
 export const PAGE_SIZE = 12;
 
 export async function getPosts(query: FeedQuery): Promise<Post[]> {
   const rows = await ask<FeedRow[]>(server().rpc('feed', { ...query, max_rows: PAGE_SIZE }));
+  return rows.map(toPost);
+}
+
+export async function getExplore(skip: number): Promise<Post[]> {
+  const rows = await ask<FeedRow[]>(server().rpc('explore', { skip, max_rows: PAGE_SIZE }));
+  return rows.map(toPost);
+}
+
+// ---------- Buscar: el texto ya viene de expand() ----------
+
+export type FoundPerson = Person & {
+  category: string | null;
+  place: string | null;
+  followers: number;
+};
+export const searchPeople = (search: string) =>
+  ask<FoundPerson[]>(server().rpc('search_people', { search, max_rows: 20 }));
+export async function searchPosts(search: string): Promise<Post[]> {
+  const rows = await ask<FeedRow[]>(server().rpc('search_posts', { search, max_rows: 20 }));
   return rows.map(toPost);
 }
 
@@ -205,7 +227,7 @@ export const setVerified = (id: string, on: boolean) =>
 // ---------- Grupos ----------
 
 export const getGroups = (search?: string) =>
-  ask<Group[]>(server().rpc('local_groups', search ? { search } : {}));
+  ask<Group[]>(server().rpc('local_groups', search ? { search: expand(search) } : {}));
 export const getGroup = async (id: string) =>
   (await ask<Group[]>(server().rpc('local_groups', { only_group: id })))[0] ?? null;
 export type GroupDraft = { name: string; about: string; place: string | null };
@@ -275,7 +297,14 @@ export type MarketQuery = {
 };
 export const MARKET_PAGE = 20;
 export const getListings = (query: MarketQuery, skip = 0) =>
-  ask<Listing[]>(server().rpc('market', { ...query, skip, max_rows: MARKET_PAGE }));
+  ask<Listing[]>(
+    server().rpc('market', {
+      ...query,
+      ...(query.search ? { search: expand(query.search) } : {}),
+      skip,
+      max_rows: MARKET_PAGE,
+    }),
+  );
 export const getListing = async (id: string) =>
   (await ask<Listing[]>(server().rpc('market', { only_listing: id })))[0] ?? null;
 

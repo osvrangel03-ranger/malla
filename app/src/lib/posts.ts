@@ -31,14 +31,17 @@ const setPost = (id: string, change: (post: Post) => Partial<Post>) => {
   if (post) store.set({ posts: { ...posts, [id]: { ...post, ...change(post) } } });
 };
 
-export async function loadMore(key: string, query: api.FeedQuery): Promise<void> {
+export async function loadMore(key: string, query: api.ListQuery): Promise<void> {
   const list = store.get().lists[key] ?? EMPTY;
   if (list.loading || list.done) return;
   const started = generation;
   setList(key, { loading: true, error: null });
   try {
     const last = store.get().posts[list.ids.at(-1) ?? ''];
-    const found = await api.getPosts({ ...query, ...(last ? { before: last.createdAt } : {}) });
+    const found =
+      query === 'explore'
+        ? await api.getExplore(list.ids.length)
+        : await api.getPosts({ ...query, ...(last ? { before: last.createdAt } : {}) });
     if (started !== generation) return;
     const posts = { ...store.get().posts };
     for (const post of found) posts[post.id] = post;
@@ -53,7 +56,7 @@ export async function loadMore(key: string, query: api.FeedQuery): Promise<void>
   }
 }
 
-export function usePosts(key: string, query: api.FeedQuery) {
+export function usePosts(key: string, query: api.ListQuery) {
   const { posts, lists } = store.use();
   const list = lists[key];
   const missing = !list;
