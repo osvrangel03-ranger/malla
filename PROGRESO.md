@@ -2,7 +2,7 @@
 
 - **Estado:** activo
 - **Inicio:** 2026-10-16
-- **Última actualización:** 2026-12-27
+- **Última actualización:** 2026-12-28
 
 ## Objetivo
 
@@ -91,9 +91,13 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 
 - [ ] Conseguir el recorrido de la ruta 102 (la fuente lo trae vacío) y revisar la 33, que
       tiene un tramo recto de 8 km
-- [ ] **Conectar Supabase:** crear el proyecto, correr `supabase/migrations/`, activar Google y
-      poner `app/.env.local` (pasos en `app/README.md`). Después: probar con cuentas reales,
-      APK 0.4.0 y subir a GitHub (Osvaldo ya lo autorizó si funciona)
+- [x] **Supabase real (28 dic 2026):** proyecto gratuito `malla` creado, base y reglas corridas,
+      acceso por correo apagado y direcciones de regreso puestas. La app ya lee de ahí
+- [ ] **Entrar con Google:** Osvaldo activa la verificación en dos pasos (Google Cloud la exige);
+      se crea el cliente OAuth web con regreso a
+      `https://jqthrtgisnwvvtlrjipf.supabase.co/auth/v1/callback` y se pega en Supabase
+- [ ] Probar con cuentas reales y en teléfono (APK 0.4.0); si funciona, subir a GitHub
+      (autorizado). Hacer moderador a Osvaldo
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
 - [ ] Decidir la tarifa solo cuando exista un dato confiable; por ahora la app explica
