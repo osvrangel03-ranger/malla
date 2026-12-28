@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Malla">
+  <rect width="512" height="512" fill="#F2F0EA" />
+  <g transform="translate(-2 -6)">
+    <path
+      d="M112 366V226a72 72 0 0 1 144 0v140M256 226a72 72 0 0 1 144 0v36"
+      fill="none"
+      stroke="#17181A"
+      stroke-width="76"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="400" cy="366" r="42" fill="#CF4425" />
+  </g>
+</svg>
