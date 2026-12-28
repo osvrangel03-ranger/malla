@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
@@ -13,9 +14,44 @@ fs.mkdirSync(tempDir, { recursive: true });
 process.env.TEMP = tempDir;
 process.env.TMP = tempDir;
 
-export default defineConfig({
+/**
+ * Lista cerrada de con quién puede hablar la app: aunque alguien lograra meter un script o una
+ * dirección ajena, el navegador no lo corre ni le manda la sesión. Solo en la versión compilada.
+ */
+function contentPolicy(server: string): Plugin {
+  const policy = {
+    'default-src': "'self'",
+    'script-src': "'self'",
+    'style-src': "'self' 'unsafe-inline'",
+    'img-src': `'self' data: blob: ${server} https://tiles.openfreemap.org`,
+    'connect-src': `'self' ${server} https://tiles.openfreemap.org`,
+    'worker-src': "'self' blob:",
+    'object-src': "'none'",
+    'frame-src': "'none'",
+    'base-uri': "'none'",
+    'form-action': "'self'",
+  };
+  return {
+    name: 'malla-csp',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'meta',
+        attrs: {
+          'http-equiv': 'Content-Security-Policy',
+          content: Object.entries(policy).map(([key, value]) => `${key} ${value.trim()}`).join('; '),
+        },
+        injectTo: 'head-prepend',
+      },
+      { tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' }, injectTo: 'head-prepend' },
+    ],
+  };
+}
+
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    contentPolicy(loadEnv(mode, appDir).VITE_SUPABASE_URL ?? ''),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'favicon-32.png', 'apple-touch-icon.png'],
@@ -81,4 +117,4 @@ export default defineConfig({
   ],
   server: { host: true, port: 5173 },
   preview: { host: true, port: 4173 },
-});
+}));

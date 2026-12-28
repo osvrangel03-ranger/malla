@@ -3,7 +3,7 @@ import type { PointerEvent } from 'react';
 import { deleteStory, getProfile, getStories } from '../lib/api';
 import type { Person, Story } from '../lib/social';
 import { MALLA, STORIES } from '../lib/social';
-import { markSeen, nextStory, toggleStoryLike, useStories } from '../lib/socialState';
+import { markSeen, nextStory, refreshRings, toggleStoryLike, useStories } from '../lib/socialState';
 import { explain, photoUrl } from '../lib/supabase';
 import { goBack, hrefFor } from '../lib/router';
 import { Avatar, Verified } from '../components/Avatar';
@@ -202,6 +202,7 @@ function Player({ account, stories }: Loaded) {
                     confirm: { title: '¿Borrar esta historia?', note: 'No se puede deshacer.' },
                     run: async () => {
                       await deleteStory(story.id, [story.image]);
+                      void refreshRings();
                       window.setTimeout(close, 60);
                     },
                   },

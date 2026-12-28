@@ -7,7 +7,7 @@ import { hrefFor } from '../lib/router';
 import { share } from '../lib/share';
 import { photoUrl } from '../lib/supabase';
 import { mapsUrl } from '../lib/zone';
-import { Avatar, Verified } from './Avatar';
+import { AvatarLink, Verified } from './Avatar';
 import { CommentIcon, GroupIcon, HeartIcon, PinIcon, ShareIcon } from './Icons';
 import { MoreMenu } from './MoreMenu';
 
@@ -43,11 +43,13 @@ export function PostPhoto({ post, eager = false, full = false }: PostPhotoProps)
 
 export function PostByline({ post }: { post: Post }) {
   return (
-    <a className="post-byline" href={hrefFor({ name: 'profile', id: post.author.handle })}>
-      <Avatar account={post.author} size={34} ring />
-      <strong>@{post.author.handle}</strong>
-      <Verified account={post.author} />
-    </a>
+    <div className="post-byline">
+      <AvatarLink account={post.author} size={34} />
+      <a href={hrefFor({ name: 'profile', id: post.author.handle })}>
+        <strong>@{post.author.handle}</strong>
+        <Verified account={post.author} />
+      </a>
+    </div>
   );
 }
 

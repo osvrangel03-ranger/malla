@@ -299,16 +299,8 @@ function News() {
             OpenFreeMap
           </a>
           . Al abrirlo, ese servicio recibe tu dirección IP y la zona del mapa que estás viendo; no le
-          mandamos tu nombre ni tus rutas fijadas. Para encontrar más lugares, lo que escribes se
-          consulta en{' '}
-          <a href="https://photon.komoot.io" target="_blank" rel="noreferrer">
-            Photon
-          </a>{' '}
-          y los códigos postales en{' '}
-          <a href="https://zippopotam.us" target="_blank" rel="noreferrer">
-            Zippopotam.us
-          </a>{' '}
-          (datos de GeoNames).
+          mandamos tu nombre ni tus rutas fijadas. El buscador de lugares viene dentro
+          de la app: lo que escribes ahí no sale de tu teléfono.
         </p>
         <div className="about-links">
           <a href={hrefFor({ name: 'rules' })}>

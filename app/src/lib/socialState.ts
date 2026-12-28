@@ -1,4 +1,6 @@
+import { getStoriesNow } from './api';
 import { createStore } from './store';
+import { supabase } from './supabase';
 
 // Solo de este teléfono: qué historias de Malla ya se vieron y cuáles gustaron.
 const STORAGE_KEY = 'malla:historias:v1';
@@ -42,3 +44,19 @@ export function markSeen(key: string): void {
   // Las historias duran un día: con las últimas 200 sobra.
   if (!seen.includes(key)) update({ seen: [...seen, key].slice(-200) });
 }
+
+/** Historias vivas de toda la zona, por cuenta: con esto se pinta el aro donde salga un avatar. */
+const rings = createStore<{ live: Record<string, string> }>({ live: {} });
+export const useRings = rings.use;
+export async function refreshRings(): Promise<void> {
+  if (!supabase || document.visibilityState !== 'visible') return;
+  try {
+    const now = await getStoriesNow();
+    rings.set({ live: Object.fromEntries(now.map((item) => [item.author_id, item.story])) });
+  } catch {
+    // Sin señal se quedan los aros que ya había.
+  }
+}
+void refreshRings();
+document.addEventListener('visibilitychange', () => void refreshRings());
+window.setInterval(() => void refreshRings(), 300_000);

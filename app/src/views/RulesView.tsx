@@ -48,14 +48,13 @@ export function RulesView() {
             Tu ubicación se revisa en tu teléfono, sin guardarla ni enviarla. Solo se publica un punto
             si eliges un lugar de la lista o tocas Marcar el punto donde estoy.
           </li>
-          <li>
-            Al buscar un lugar, lo que escribes se manda a Photon (el buscador de OpenStreetMap) y, si
-            es un código postal, a Zippopotam.us. Reciben el texto y tu dirección IP, no tu nombre ni
-            tu ubicación.
-          </li>
           <li>Quitamos la ubicación oculta de tus fotos antes de subirlas.</li>
           <li>Los mensajes del buzón los lee el equipo de Malla. Si eres pionero, también tu ciudad.</li>
           <li>Al tocar un lugar o un WhatsApp sales de Malla y aplican las reglas de esa app.</li>
+          <li>
+            Si una cuenta suspendida se borra, guardamos una huella cifrada de su correo, no el correo,
+            para que no vuelva a entrar.
+          </li>
           <li>No vendemos tus datos ni usamos rastreadores de publicidad.</li>
           <li>
             Los datos se guardan con Supabase, un proveedor externo, que puede tenerlos fuera de México.

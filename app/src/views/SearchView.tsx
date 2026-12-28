@@ -67,7 +67,7 @@ export function SearchView({ initial = '' }: { initial?: string }) {
   const [attempt, setAttempt] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const text = query.trim();
-  const { places, searching, hint } = usePlaces(text);
+  const { places, searching } = usePlaces(text);
 
   useEffect(() => {
     if (!initial) inputRef.current?.focus();
@@ -124,7 +124,7 @@ export function SearchView({ initial = '' }: { initial?: string }) {
       <Row
         key={person.id}
         href={hrefFor({ name: 'profile', id: person.handle })}
-        icon={<Avatar account={person} size={44} />}
+        icon={<Avatar account={person} size={44} ring />}
         title={<>{person.name} <Verified account={person} /></>}
         detail={[`@${person.handle}`, person.category, person.place].filter(Boolean).join(' · ')}
       />
@@ -295,7 +295,7 @@ export function SearchView({ initial = '' }: { initial?: string }) {
             ) : isEmpty && !error ? (
               <div className="state-box" role="status">
                 <h2>No encontré “{text}”</h2>
-                <p>{hint ?? 'Prueba con menos palabras o con otra forma de decirlo.'}</p>
+                <p>Prueba con menos palabras o con otra forma de decirlo.</p>
               </div>
             ) : null}
           </>

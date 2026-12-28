@@ -97,6 +97,12 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       publicaciones, lugares, artículos, grupos y rutas con errores, sinónimos y palabras a medias;
       Tus páginas y Notas de la app en el menú; icono anterior de rutas. 27 pruebas de la base,
       recorrido en navegador a 390 y 340 px y base real actualizada. Falta un teléfono
+- [x] **Malla Beta 0.6.1, seguridad (28 dic 2026):** 35 pruebas de la base, 8 de ellas ataques
+      (`app/tests/seguridad.test.mjs`): volverse moderador, darse verificado, leer el buzón o los
+      reportes y tocar cuentas ajenas. En la base real modera solo la cuenta de Osvaldo, ninguna función
+      escribe esa lista y Supabase marca 0 errores. Nuevo: nombres reservados para que nadie se haga
+      pasar por Malla, suspendidos que no vuelven borrando su cuenta, lista cerrada de servidores con
+      los que habla la app y aro de historia en publicaciones, comentarios, perfiles y buscador
 
 ## Pendiente
 
@@ -122,14 +128,11 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
-- [ ] Probar Malla Beta 0.6.0 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
-- [ ] Subir la 0.6.0 a GitHub cuando Osvaldo la apruebe
+- [ ] Probar Malla Beta 0.6.1 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
+- [ ] Subir la 0.6.1 a GitHub cuando Osvaldo la apruebe
 - [ ] Agregar en Google Cloud los correos de la familia como usuarios de prueba
-- [ ] **Colonias y códigos postales:** OpenStreetMap solo trae 134 colonias; de 32 códigos probados
-      se ubicaron 7 (en los demás la app dice qué colonias son). Propuesta: sumar el directorio de
-      negocios del INEGI (DENUE), que trae calle, colonia, código postal y punto
-- [ ] Photon, el buscador en línea, dejó de contestar a esta red después de una ráfaga de pruebas.
-      Revisar si vuelve; sin él la app usa su lista guardada
+- [ ] **Colonias:** el buscador trae 134, las de OpenStreetMap, y no busca por código postal.
+      Propuesta: sumar el directorio de negocios del INEGI (DENUE), con calle, colonia, código y punto
 - [ ] Con miles de publicaciones, guardar el texto ya preparado para buscar: hoy revisa las 1000
       más recientes
 - [ ] Avisos en el teléfono cuando llegue un pionero o un mensaje (necesita Firebase); hoy se ve
@@ -140,8 +143,10 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 ## Decisiones
 
 - **Sin Google Maps como buscador (28 dic 2026).** Sus condiciones prohíben mostrar sus lugares sobre
-      un mapa que no sea de Google, y el nuestro es OpenStreetMap; además pide tarjeta. Se usa la lista
-      incluida y Photon (OpenStreetMap). Google Maps sigue abriéndose al tocar un lugar.
+      un mapa que no sea de Google, y el nuestro es OpenStreetMap; además pide tarjeta. Tampoco
+      Photon ni otro servicio en línea, por decisión de Osvaldo: solo la lista incluida (OpenStreetMap). Google Maps sigue abriéndose al tocar un lugar.
+- **Solo Osvaldo da verificados (28 dic 2026).** Los da quien modera, y hoy modera solo su cuenta.
+      Otro moderador se agrega a mano en Supabase, nunca desde la app; también podría dar verificados.
 - **La casita es lo primero y el ojo es lo viral (28 dic 2026, Osvaldo).** Explorar ya no va por fecha:
       cuenta me gusta y comentarios de otras personas y baja con los días. Por eso se quitó
       “Sin algoritmo” del menú y se explica en Preguntas.

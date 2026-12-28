@@ -809,6 +809,21 @@ a {
   min-height: 44px;
 }
 
+.post-byline a:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.avatar-link {
+  display: grid;
+  flex: 0 0 auto;
+  min-height: 44px;
+  place-items: center;
+}
+
 .post-byline strong {
   overflow: hidden;
   font-size: 16.5px;

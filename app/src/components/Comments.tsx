@@ -7,7 +7,7 @@ import { COMMENT_MAX } from '../lib/social';
 import { requireMe, useSession } from '../lib/session';
 import { explain } from '../lib/supabase';
 import { hrefFor } from '../lib/router';
-import { Avatar, Verified } from './Avatar';
+import { Avatar, AvatarLink, Verified } from './Avatar';
 import { SendIcon } from './Icons';
 import { MoreMenu } from './MoreMenu';
 import { LoadingBlock } from './ui';
@@ -85,7 +85,7 @@ export function Comments({
           <ul>
             {comments.map((comment) => (
               <li className="comment" key={comment.id}>
-                <Avatar account={comment} size={34} />
+                <AvatarLink account={{ ...comment, id: comment.author_id, name: comment.handle }} size={34} />
                 <div>
                   <p className="comment-author">
                     <a href={hrefFor({ name: 'profile', id: comment.handle })}>@{comment.handle}</a>

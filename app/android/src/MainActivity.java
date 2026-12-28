@@ -76,6 +76,8 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (HOST.equals(request.getUrl().getHost())) return false;
+                // Afuera solo páginas web: nada de enlaces que abran partes internas del teléfono.
+                if (!"https".equals(request.getUrl().getScheme())) return true;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
                 } catch (ActivityNotFoundException ignored) {
@@ -105,6 +107,10 @@ public class MainActivity extends Activity {
             @Override
             public void onGeolocationPermissionsShowPrompt(
                     String origin, GeolocationPermissions.Callback callback) {
+                if (!HOST.equals(Uri.parse(origin).getHost())) {
+                    callback.invoke(origin, false, false);
+                    return;
+                }
                 if (hasLocation()) {
                     callback.invoke(origin, true, false);
                     return;

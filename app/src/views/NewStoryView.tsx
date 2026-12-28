@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { publishStory } from '../lib/api';
+import { refreshRings } from '../lib/socialState';
 import type { Me } from '../lib/api';
 import type { Photo } from '../lib/photo';
 import { STORY_MAX } from '../lib/social';
@@ -27,6 +28,7 @@ export function NewStoryView({ me, handle }: { me: Me; handle?: string }) {
     setError('');
     try {
       await publishStory(me, photo, author, text.trim());
+      void refreshRings();
       const { handle: owner } = pages.find((item) => item.id === author) ?? me;
       window.location.replace(hrefFor({ name: 'story', id: owner }));
     } catch (cause) {

@@ -249,6 +249,9 @@ export async function getStories(handle: string): Promise<Story[]> {
   const rows = await ask<Story[]>(server().rpc('live_stories', { of_handle: handle }));
   return rows.map((row) => ({ ...row, alt: row.text || `Historia de @${handle}` }));
 }
+/** Quién tiene una historia viva y cuál es la más nueva. */
+export const getStoriesNow = () =>
+  ask<{ author_id: string; story: string }[]>(server().rpc('stories_now'));
 export const publishStory = (me: Me, photo: Photo, authorId: string, text: string) =>
   withPhotos(me, [photo], ([image]) =>
     ask(server().from('stories').insert({ author_id: authorId, image, text })),

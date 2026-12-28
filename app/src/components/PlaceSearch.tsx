@@ -15,7 +15,7 @@ type PlaceSearchProps = {
 export function PlaceSearch({ title, onPick, onLocate, onUseMap, onClose }: PlaceSearchProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const { places: results, searching, offline, hint } = usePlaces(query);
+  const { places: results, searching, failed } = usePlaces(query);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -72,13 +72,12 @@ export function PlaceSearch({ title, onPick, onLocate, onUseMap, onClose }: Plac
         <p className="place-empty" role="status">
           Buscando…
         </p>
-      ) : offline && results.length ? (
-        <p className="place-empty">El buscador en línea no contestó: esto es lo que hay guardado en la app.</p>
+      ) : failed ? (
+        <p className="place-empty">No cargó el buscador. Puedes elegir el punto en el mapa.</p>
       ) : query.trim() && results.length === 0 ? (
         <div className="place-empty">
           <p>
-            {hint ??
-              'No encontré ese lugar. Prueba con la colonia, una avenida o un negocio cercano.'}
+            No encontré ese lugar. Prueba con la colonia, una avenida o un negocio cercano.
           </p>
           <button type="button" className="button button-outline" onClick={onUseMap}>
             Elegir en el mapa
