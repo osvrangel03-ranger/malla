@@ -113,8 +113,11 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [x] **Entrar con Google (28 dic 2026):** cliente OAuth web creado y activo en Supabase. Osvaldo
       entró con su cuenta, hizo su perfil y publicó una foto en el servidor real; ya es moderador
 - [ ] Borrar en Google Cloud la primera clave secreta del cliente OAuth, que ya no se usa
-- [ ] **Abrir el acceso a todos:** hoy solo entran usuarios de prueba (máximo 100, se agregan por
-      correo). Para publicarlo, Google pide una página web con aviso de privacidad
+- [ ] **Abrir el acceso a todos:** la página ya está hecha en `web/` (inicio, privacidad y reglas).
+      Falta, en orden: publicarla en GitHub Pages junto con la APK como `Malla-Beta.apk`; poner sus
+      enlaces en Google Cloud, Información de la marca, y agregar el dominio; y tocar Publicar app.
+      Sin logotipo no se pide verificación. Según Google, con solo nombre, correo y foto la lista de
+      prueba ni siquiera debería bloquear; su consola dice lo contrario. Falta probar con otra cuenta
 - [ ] Pedir permiso a Rutadirecta para usar sus datos antes del lanzamiento público
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
