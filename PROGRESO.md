@@ -112,6 +112,14 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
+### Ideas para la siguiente versión (28 dic 2026, Osvaldo; NO aplicar hasta que lo pida)
+
+- [ ] Quitar “Publicar” de la barra de abajo y ponerlo dentro del perfil: primero entras a tu
+      perfil y ahí le das a crear
+- [ ] En un perfil (el propio o el de otros), ver las publicaciones completas como en el feed, con
+      autor, texto, me gusta, comentar y opciones; hoy solo salen las fotos. Referencia: Snapmatic
+- [ ] Osvaldo tiene más ideas y quizá mande un video de Snapmatic: esperar a que las cuente
+
 ## Decisiones
 
 - **Servidor: Supabase, plan gratuito (27 dic 2026, Osvaldo).** Se entra con Google; reemplaza
