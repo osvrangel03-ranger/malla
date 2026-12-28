@@ -116,9 +116,9 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [x] **Página publicada (28 dic 2026):** https://osvrangel03-ranger.github.io/malla/ con la APK
       0.6.1, privacidad y reglas. Sale de la rama `gh-pages`: contenido de `web/` más la APK como
       `Malla-Beta.apk`. Para otra versión se cambian ambas y el número en `web/index.html`
-- [ ] **Abrir el acceso a todos:** los enlaces y el dominio ya están en Google Cloud y el botón se
-      activó. Falta que Osvaldo toque Publicar app en Público, sin subir logotipo, y entrar con otra
-      cuenta para comprobarlo
+- [x] **Acceso abierto (28 dic 2026):** Osvaldo publicó la app en Google, ya dice En producción y no
+      pide verificación por los permisos. Sin verificar la marca, Google muestra la dirección de Supabase
+- [ ] Entrar con una cuenta que no sea la de Osvaldo desde la APK de la página
 - [ ] Pedir permiso a Rutadirecta para usar sus datos antes del lanzamiento público
 - [ ] Confirmar sentido, horario y frecuencia de las 14 rutas prioritarias (Rutadirecta no
       los publica). Las referencias de bajada ya no hacen falta: el mapa da la calle
@@ -134,7 +134,6 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 
 - [ ] Probar Malla Beta 0.6.1 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
 - [ ] Subir la 0.6.1 a GitHub cuando Osvaldo la apruebe
-- [ ] Agregar en Google Cloud los correos de la familia como usuarios de prueba
 - [ ] **Colonias:** el buscador trae 134, las de OpenStreetMap, y no busca por código postal.
       Propuesta: sumar el directorio de negocios del INEGI (DENUE), con calle, colonia, código y punto
 - [ ] Con miles de publicaciones, guardar el texto ya preparado para buscar: hoy revisa las 1000
