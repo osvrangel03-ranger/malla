@@ -117,9 +117,10 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       Echeverría. Falta saber cuáles son las 24 rutas que la prensa da por perdidas
 - [ ] Poner el nuevo Hospital del ISSSTE en el buscador: OpenStreetMap todavía no lo trae
 - [x] 0.7.0 publicada en GitHub Pages el 29 dic (APK, portada, privacidad y `version.json`), con
-      permiso de Osvaldo después de probarla en su teléfono. El código sigue sin subirse a `main`
+      permiso de Osvaldo después de probarla en su teléfono. Código en `main` desde el mismo día
 - [ ] **Encender el filtro de fotos.** La clave de OpenAI ya está en Supabase y aprobó una foto real.
-      Falta que la gente actualice a la 0.7.0 y correr `select private.start_photo_filter();`. Desde
+      Osvaldo decidió dejarlo apagado hasta que entre más gente y él lo pida. Antes, que todos tengan
+      la 0.7.0; se enciende con `select private.start_photo_filter();`. Desde
       ahí, las versiones anteriores a la 0.6.3 no pueden subir fotos. Si OpenAI falla, lo nuevo
       espera en Reportes
 - [x] **Avisos (0.7.0).** Migración `20270102000000_avisos.sql` ya aplicada. La
@@ -155,8 +156,7 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
-- [ ] Probar Malla Beta 0.6.2 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
-- [ ] Subir la 0.6.2 a GitHub y a la página cuando Osvaldo la apruebe
+- [ ] Probar la 0.7.0 en teléfonos de otras marcas: avisos: ubicación, historias, Marketplace, buzón y lupa
 - [ ] **Colonias:** el buscador trae 134, las de OpenStreetMap, y no busca por código postal.
       Propuesta: sumar el directorio de negocios del INEGI (DENUE), con calle, colonia, código y punto
 - [ ] Con miles de publicaciones, guardar el texto ya preparado para buscar: hoy revisa las 1000

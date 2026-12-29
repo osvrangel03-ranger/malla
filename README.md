@@ -36,7 +36,7 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Malla Beta 0.6.2, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
+**Malla Beta 0.7.0, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
 
 - **Red social:** entras con Google y publicas fotos e historias de 24 horas, comentas, sigues a tu
   gente, abres páginas y grupos, y compras o vendes en el Marketplace. Orden cronológico, sin
@@ -70,7 +70,7 @@ Instrucciones completas en [`app/README.md`](app/README.md). Los datos se editan
 |---|---|---|
 | 0 | Visión, alcance y decisiones abiertas | Hecho |
 | 1 | **Red social y Rutas Públicas**: cuentas, páginas, grupos, historias, Marketplace, moderación y 140 rutas | En prueba |
-| 2 | Acceso para todos, avisos en el teléfono y la segunda ciudad | Futuro, con comunidad |
+| 2 | La segunda ciudad | Futuro, con comunidad |
 | 3 | Temas, apps nativas, federación multi-ciudad | Exploratorio |
 
 Detalle completo en [`docs/VISION-Y-ALCANCE.md`](docs/VISION-Y-ALCANCE.md).
