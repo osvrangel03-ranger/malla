@@ -1015,9 +1015,9 @@
   },
   "verification": {
     "status": "unverified",
-    "date": null,
-    "by": null,
-    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+    "date": "2026-12-29",
+    "by": "Notas de prensa",
+    "notes": "En mayo de 2026 se extendió al Hospital del ISSSTE y en junio volvió a su recorrido de siempre (Milenio, 12 de junio de 2026). El trazo no cambia."
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-29"
 }

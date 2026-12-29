@@ -1,7 +1,7 @@
 {
   "name": "malla-rutas",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-data.mjs && vite",

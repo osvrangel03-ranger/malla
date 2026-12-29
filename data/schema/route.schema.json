@@ -197,6 +197,17 @@
       "type": "string",
       "description": "Notas libres para humanos o IA. No sustituyen los campos estructurados."
     },
+    "notice": {
+      "description": "Cambio publicado en prensa que la gente debe saber. Se muestra en la app con su fuente.",
+      "type": "object",
+      "required": ["text", "date", "url"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "url": { "type": "string", "pattern": "^https://" }
+      },
+      "additionalProperties": false
+    },
     "updatedAt": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"

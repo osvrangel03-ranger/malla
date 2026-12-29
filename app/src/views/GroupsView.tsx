@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Count } from '../components/Count';
 import { createGroup, deleteGroup, getGroup, getGroups, setMember, updateGroup } from '../lib/api';
 import type { Group } from '../lib/social';
 import { resetPosts } from '../lib/posts';
@@ -268,6 +269,7 @@ export function GroupForm({ group }: { group?: Group }) {
       <label>
         De qué va (opcional)
         <textarea value={about} onChange={(event) => setAbout(event.target.value)} maxLength={300} rows={3} />
+        <Count value={about} max={300} />
       </label>
       <PlaceField label="Colonia o ciudad (opcional)" value={place} onChange={setPlace} />
       <p className="small-muted">

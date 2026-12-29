@@ -8,6 +8,7 @@ import { requireMe, useSession } from '../lib/session';
 import { explain } from '../lib/supabase';
 import { hrefFor } from '../lib/router';
 import { Avatar, AvatarLink, Verified } from './Avatar';
+import { Count } from './Count';
 import { SendIcon } from './Icons';
 import { MoreMenu } from './MoreMenu';
 import { LoadingBlock } from './ui';
@@ -137,6 +138,7 @@ export function Comments({
             autoComplete="off"
             enterKeyHint="send"
           />
+          {draft.length > COMMENT_MAX - 60 ? <Count value={draft} max={COMMENT_MAX} /> : null}
           <button type="submit" aria-label="Enviar" disabled={!draft.trim() || sending}>
             <SendIcon size={22} />
           </button>

@@ -9,6 +9,9 @@ export type DataQuality = {
   fare: string;
 };
 
+/** Cambio de recorrido publicado en prensa. */
+export type RouteNotice = { text: string; date: string; url: string };
+
 export type RouteIndexEntry = {
   id: string;
   sourceId: string;
@@ -24,6 +27,7 @@ export type RouteIndexEntry = {
   verification: VerificationStatus;
   dataQuality: DataQuality;
   featured: boolean;
+  notice?: RouteNotice;
   preview?: LatLng[];
 };
 

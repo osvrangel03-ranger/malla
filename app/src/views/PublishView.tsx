@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Count } from '../components/Count';
 import { getGroup, publish } from '../lib/api';
 import type { Me } from '../lib/api';
 import type { Photo } from '../lib/photo';
@@ -113,6 +114,7 @@ export function PublishView({ me, target = '' }: { me: Me; target?: string }) {
             maxLength={CAPTION_MAX}
             rows={3}
           />
+          <Count value={caption} max={CAPTION_MAX} />
         </label>
         <PlaceField
           label="Lugar (opcional)"

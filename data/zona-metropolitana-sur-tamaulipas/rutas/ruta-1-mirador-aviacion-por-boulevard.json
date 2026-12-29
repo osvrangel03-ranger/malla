@@ -542,10 +542,15 @@
     "note": "Datos de referencia. Verificar con el operador antes de publicar."
   },
   "verification": {
-    "status": "unverified",
-    "date": null,
-    "by": null,
-    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+    "status": "outdated",
+    "date": "2026-12-29",
+    "by": "Notas de prensa",
+    "notes": "Milenio (24 de abril de 2026) da puntos, no calles, para Aviación-Américas. Puede ser la 1 o la 43. Trazo sin corregir."
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-29",
+  "notice": {
+    "text": "La Aviación–Américas por Boulevard cambió en abril de 2026: pasa por el nuevo Hospital del ISSSTE y ya no por la Curva Texas ni la entrada a Tancol. Puede ser esta ruta; el mapa muestra el recorrido anterior.",
+    "date": "2026-04-24",
+    "url": "https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico"
+  }
 }

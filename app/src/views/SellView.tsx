@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Count } from '../components/Count';
 import { createListing, getListing, updateListing } from '../lib/api';
 import type { Listing, ListingDraft, Me } from '../lib/api';
 import { cleanPhone, formatPhone } from '../lib/format';
@@ -170,6 +171,7 @@ export function SellView({ me, item }: { me: Me; item?: Listing }) {
           maxLength={1000}
           rows={4}
         />
+        <Count value={description} max={1000} />
       </label>
       <PlaceField
         label="Colonia o ciudad"

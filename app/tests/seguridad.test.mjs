@@ -150,3 +150,30 @@ test('todas las tablas y funciones están cerradas como se espera', async () => 
       and column_name in ('verified', 'kind', 'owner_id', 'created_by', 'link_href', 'created_at', 'reporter_id', 'user_id', 'follower_id')`);
   assert.deepEqual(writes, [], 'columnas delicadas que alguien puede escribir');
 });
+
+test('el @ se elige una vez y no se repite', async () => {
+  await rejects(run(MALO, `update profiles set handle = 'nuevo' where id = $1`, [MALO]), /usuario_fijo/);
+  await rejects(run(ANA, `update profiles set handle = 'otra' where id = $1`, [pagina]), /usuario_fijo/);
+  // La versión anterior de la app manda el mismo @ al guardar: debe seguir funcionando.
+  await run(ANA, `update profiles set handle = 'ana', bio = 'hola' where id = $1`, [ANA]);
+  await rejects(run(ANA, `select create_page('malo', 'Copia', '', 'x')`), /profiles_handle_key/);
+});
+
+test('textos: límites, limpieza y freno al spam', async () => {
+  const say = async (text, on = post) => (await run(MALO, 'insert into comments (post_id, author_id, text) values ($1, $2, $3) returning text', [on, MALO, text]))[0].text;
+  assert.equal(await say('jajajajaja qué chido 🔥🔥🔥'), 'jajajajaja qué chido 🔥🔥🔥');
+  assert.equal(await say(`hola${'a'.repeat(200)}\n\n\n\n\nadiós`), `hol${'a'.repeat(12)}\n\nadiós`);
+  await rejects(say('x '.repeat(200)), /comments_text_check/);
+  await rejects(say('   \n  '), /comments_text_check/);
+  await rejects(say('jajajajaja qué chido 🔥🔥🔥'), /texto_repetido/);
+  await rejects(say('http://a.mx http://b.mx www.c.mx'), /muchos_enlaces/);
+  const [a, b, c] = ['11', '12', '13'].map((n) => `00000000-0000-4000-8000-0000000000${n}`);
+  await say('jaja', a); await say('jaja', b); await say('jaja', c);
+  const long = 'Compra seguidores baratos conmigo';
+  await say(long, a); await say(long, b);
+  await rejects(say(long, c), /texto_repetido/);
+  await say('uno'); await say('dos'); await say('tres');
+  await rejects(say('cuatro'), /limite_comentarios/);
+  await rejects(run(MALO, 'update profiles set name = $1 where id = $2', ['nombre '.repeat(9), MALO]), /profiles_name_check/);
+  await rejects(run(ANA, `insert into posts (image, width, height, caption) values ($1, 1, 1, $2)`, [`${ANA}/z.webp`, 'ab '.repeat(200)]), /posts_caption_check/);
+});

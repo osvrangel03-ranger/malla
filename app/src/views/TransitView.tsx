@@ -34,6 +34,19 @@ const CITY_VIEW: LatLng[] = [
 ];
 const PROMPT: Record<End, string> = { from: '¿De dónde sales?', to: '¿A dónde vas?' };
 
+/** Lo que publicó la prensa sobre un cambio de esta ruta, con su enlace. */
+function Notice({ route }: { route: RouteIndexEntry }) {
+  if (!route.notice) return null;
+  return (
+    <p className="route-notice">
+      {route.notice.text}{' '}
+      <a href={route.notice.url} target="_blank" rel="noopener noreferrer">
+        Ver la nota
+      </a>
+    </p>
+  );
+}
+
 type TransitViewProps = {
   index: RouteIndex;
   routeId: string | null;
@@ -276,6 +289,7 @@ export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: Trans
               <CloseIcon size={22} />
             </button>
             {routes && !hasPath ? <p>La fuente no trae el recorrido de esta ruta.</p> : null}
+            <Notice route={picked} />
           </div>
         ) : null}
 
@@ -344,6 +358,7 @@ export function TransitView({ index, routeId, routesOpen, onCloseRoutes }: Trans
                   );
                 })}
               </ul>
+              {drawn ? <Notice route={drawn} /> : null}
               <p className="transit-note">
                 Pregúntale al chofer si va hacia tu destino: el sentido aún no está confirmado.
               </p>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { Count } from '../components/Count';
 import { publishStory } from '../lib/api';
 import { refreshRings } from '../lib/socialState';
 import type { Me } from '../lib/api';
@@ -67,6 +68,7 @@ export function NewStoryView({ me, handle }: { me: Me; handle?: string }) {
           maxLength={STORY_MAX}
           autoComplete="off"
         />
+        <Count value={text} max={STORY_MAX} />
         <small>Se ve durante 24 horas y luego se borra sola.</small>
       </label>
       {error ? (

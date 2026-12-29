@@ -58,11 +58,11 @@ test('la página de Malla la maneja moderación y nadie más', async () => {
   assert.equal((await one(null, `select bio from profile_page('malla')`)).bio, 'Hola');
   await denied(insertPost(ANA, TEAM));
   await denied(run(ANA, `insert into comments (post_id, author_id, text) values ('00000000-0000-4000-8000-000000000011', $1, 'soy malla')`, [TEAM]));
-  await denied(run(MOD, `update profiles set handle = 'otra' where id = $1`, [TEAM]));
+  await assert.rejects(run(MOD, `update profiles set handle = 'otra' where id = $1`, [TEAM]), /usuario_fijo/);
   await assert.rejects(run(MOD, 'select ban_account($1)', [TEAM]), /es_moderador/);
 });
 
-test('verificado: solo lo da moderación y se pierde al cambiar de nombre', async () => {
+test('verificado: solo lo da moderación y se conserva al cambiar de nombre', async () => {
   const badge = async () => (await one(null, `select verified from profile_page('tienda_ana')`)).verified;
   await denied(run(ANA, 'select set_verified($1, true)', [tienda]));
   await denied(run(ANA, 'update profiles set verified = true'));
@@ -71,7 +71,14 @@ test('verificado: solo lo da moderación y se pierde al cambiar de nombre', asyn
   await run(ANA, `update profiles set bio = 'x', name = 'Una página' where id = $1`, [tienda]);
   assert.equal(await badge(), true);
   await run(ANA, `update profiles set name = 'Protección Civil' where id = $1`, [tienda]);
-  assert.equal(await badge(), false);
+  assert.equal(await badge(), true);
+  const notes = await run(MOD, `select reasons from open_reports() where handle = 'tienda_ana'`);
+  assert.match(notes[0].reasons.join(), /de "Una página" a "Protección Civil"/);
+  // Otro cambio reemplaza el aviso; quien no es moderación no lo ve ni lo borra.
+  await run(ANA, `update profiles set name = 'Una página' where id = $1`, [tienda]);
+  assert.equal((await run(MOD, `select total from open_reports() where handle = 'tienda_ana'`))[0].total, 1);
+  assert.deepEqual(await run(ANA, 'select * from open_reports()'), []);
+  await run(MOD, 'delete from reports where profile_id = $1', [tienda]);
 });
 
 test('grupos: publica quien es miembro y modera quien lo creó', async () => {
@@ -209,4 +216,5 @@ test('sobre datos reales: la migración conserva cuentas, fotos y comentarios', 
   await as(old, ANA, `insert into posts (image, width, height, caption) values ($1, 9, 9, 'la app 0.4 sigue')`, [`${ANA}/b.webp`]);
   await as(old, ANA, 'select delete_my_account()');
   assert.equal((await as(old, null, 'select * from feed()')).length, 4);
+  await old.close();
 });

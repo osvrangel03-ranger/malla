@@ -303,9 +303,14 @@
   },
   "verification": {
     "status": "unverified",
-    "date": null,
-    "by": null,
-    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+    "date": "2026-12-29",
+    "by": "Notas de prensa",
+    "notes": "Hoy Tamaulipas (4 de diciembre de 2026) y Noticias de Tampico (16 de septiembre de 2026). No dan número de ruta."
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-29",
+  "notice": {
+    "text": "En diciembre de 2026 Ciudad Madero pidió reactivar la ruta República de Cuba, que dejó de dar servicio. Puede ser esta: pregunta antes de esperarla.",
+    "date": "2026-12-04",
+    "url": "https://www.hoytamaulipas.net/notas/635026/Gestionan-nueva-ruta-de-transporte-hacia-Hospital-Civil-de-Ciudad-Madero.html"
+  }
 }

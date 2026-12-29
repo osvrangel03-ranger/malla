@@ -10,6 +10,7 @@ import {
   updateProfile,
   uploadPhoto,
 } from '../lib/api';
+import { Count } from '../components/Count';
 import type { Me } from '../lib/api';
 import type { Photo } from '../lib/photo';
 import type { Point, Profile } from '../lib/social';
@@ -244,7 +245,10 @@ function HandleField({ value, onChange }: { value: string; onChange: (value: str
         autoComplete="off"
         spellCheck={false}
       />
-      <small>De 3 a 20: letras sin acento, números, punto o guion bajo.</small>
+      <small>
+        De 3 a 20: letras sin acento, números, punto o guion bajo. Elígelo bien: es único y no se
+        puede cambiar después.
+      </small>
     </label>
   );
 }
@@ -260,6 +264,7 @@ const NameField = ({ label, value, onChange }: TextProps) => (
       maxLength={NAME_MAX}
       autoComplete="off"
     />
+    <Count value={value} max={NAME_MAX} />
   </label>
 );
 const BioField = ({ label, value, onChange }: TextProps) => (
@@ -271,6 +276,7 @@ const BioField = ({ label, value, onChange }: TextProps) => (
       maxLength={BIO_MAX}
       rows={3}
     />
+    <Count value={value} max={BIO_MAX} />
   </label>
 );
 
@@ -350,7 +356,6 @@ export function NewPageView() {
 
 function EditForm({ me, account }: { me: Me; account: Profile }) {
   const page = isPage(account);
-  const [handle, setHandle] = useState(account.handle);
   const [name, setName] = useState(account.name);
   const [bio, setBio] = useState(account.bio);
   const [category, setCategory] = useState(account.category ?? CATEGORIES[0]!);
@@ -363,13 +368,11 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
   const preview = usePreview(photo);
 
   const { onSubmit, foot, setError } = useSubmit(async () => {
-    if (account.kind !== 'team') checkHandle(handle);
     const digits = cleanPhone(phone);
     if (phone.trim() && digits.length !== 10) throw new Error('telefono');
     const avatar = photo ? await uploadPhoto(me, photo) : undefined;
     try {
       await updateProfile(account.id, {
-        handle,
         name: name.trim(),
         bio: bio.trim(),
         ...(avatar ? { avatar } : {}),
@@ -390,7 +393,7 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
     if (avatar && account.avatar) await removePhotos([account.avatar]);
     resetPosts();
     await refreshMe();
-    if (page) window.location.replace(hrefFor({ name: 'profile', id: handle }));
+    if (page) window.location.replace(hrefFor({ name: 'profile', id: account.handle }));
     else goBack({ name: 'me' });
   });
 
@@ -412,11 +415,14 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
         )}
         <span>Cambiar foto</span>
       </PhotoInput>
-      {account.kind === 'team' ? null : <HandleField value={handle} onChange={setHandle} />}
+      <p className="fixed-handle">
+        <strong>@{account.handle}</strong>
+        <span>El usuario no se puede cambiar.</span>
+      </p>
       <NameField label="Nombre" value={name} onChange={setName} />
       {account.verified && account.kind !== 'team' ? (
         <p className="small-muted">
-          Si cambias el nombre o el usuario, se quita el verificado hasta que Malla lo revise otra vez.
+          Puedes cambiar el nombre sin perder el verificado. Malla recibe un aviso para revisarlo.
         </p>
       ) : null}
       <BioField label={page ? 'De qué se trata' : 'Sobre ti (opcional)'} value={bio} onChange={setBio} />

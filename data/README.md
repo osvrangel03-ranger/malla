@@ -238,6 +238,14 @@ node scripts/build-catalog.mjs
 node scripts/validate.mjs
 ```
 
+## Cambios de recorrido publicados en prensa
+
+- `notice` (`text`, `date`, `url`) lleva lo que se sabe del cambio y la nota que lo dice. La app lo
+  muestra en la ruta. Va igual en el archivo de la ruta y en `index.json`.
+- El trazo solo se corrige si la nota nombra las calles. Entonces `dataQuality.geometry` pasa a
+  `curated` y `verification.status` a `partial` hasta confirmarlo en la calle. Si solo hay puntos
+  sueltos, se deja el trazo y se pone el aviso.
+
 ## Reglas de formato
 
 - UTF-8 sin BOM.

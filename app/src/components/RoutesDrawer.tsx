@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RouteIndexEntry } from '../types';
 import { routeColor } from '../lib/colors';
+import { hrefFor } from '../lib/router';
 import { findRoutes } from '../lib/routeSearch';
 import { useSaved } from '../lib/saved';
 import { CloseIcon, PushpinIcon, SearchIcon } from './Icons';
@@ -165,7 +166,12 @@ export function RoutesDrawer({ routes, activeId, onPick, onClose }: RoutesDrawer
         </ul>
         {shown.length === 0 ? (
           <p className="routes-empty">Ninguna ruta con ese nombre. Prueba con el número.</p>
-        ) : null}
+        ) : (
+          <p className="routes-empty">
+            En noviembre de 2026 la prensa contó 24 rutas de la zona sin servicio, sin decir
+            cuáles. Si una ya no pasa o cambió, <a href={hrefFor({ name: 'inbox' })}>avísale a Malla</a>.
+          </p>
+        )}
       </aside>
     </div>
   );

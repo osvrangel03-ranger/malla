@@ -7,10 +7,10 @@
 - **Zona:** Zona Metropolitana del Sur de Tamaulipas
 - **Ciudades:** Tampico, Ciudad Madero, Altamira
 - **Rutas:** 140
-- **Puntos de geometría:** 13,019
+- **Puntos de geometría:** 13,067
 - **Con referencias:** 0
 - **Con tarifa:** 0
-- **Actualizado:** 2026-12-14
+- **Actualizado:** 2026-12-29
 
 > La fuente (Rutadirecta) solo publica la geometría de Tampico. En Tampico y Madero no
 > hay paradas formales: los puntos de referencia (esquinas, negocios) se levantan a mano.
@@ -18,10 +18,10 @@
 
 | # | Dest. | Recorrido | ID | Puntos | km | Refs. | Verificación |
 |---|---|---|:---:|---|---:|---:|---:|---|
-| 1 | ★ | Mirador - Aviación por Boulevard | `ruta-1-mirador-aviacion-por-boulevard` | 126 | 36.6 | — | Sin verificar |
+| 1 | ★ | Mirador - Aviación por Boulevard | `ruta-1-mirador-aviacion-por-boulevard` | 126 | 36.6 | — | Desactualizada |
 | 2 | ★ | Tampico - Bosque Central de Abastos - Casa Blanca | `ruta-2-tampico-bosque-central-de-abastos-casa-blanca` | 145 | 37.2 | — | Sin verificar |
 | 3 | ★ | Madero - Revolución Verde - Central de Abastos | `ruta-3-madero-revolucion-verde-central-de-abastos` | 120 | 30.0 | — | Sin verificar |
-| 4 | — | Colosio - Águila Madero - Golfo | `ruta-4-colosio-aguila-madero-golfo` | 158 | 45.1 | — | Sin verificar |
+| 4 | — | Colosio - Águila Madero - Golfo | `ruta-4-colosio-aguila-madero-golfo` | 215 | 53.7 | — | Parcial |
 | 5 | — | Madero - Blanco Palmas - Albañiles | `ruta-5-madero-blanco-palmas-albaniles` | 113 | 42.2 | — | Sin verificar |
 | 6 | — | Madero - Revolución Verde - Las Torres | `ruta-6-madero-revolucion-verde-las-torres` | 63 | 29.3 | — | Sin verificar |
 | 7 | ★ | Tampico - Playa por Boulevard | `ruta-7-tampico-playa-por-boulevard` | 137 | 33.2 | — | Sin verificar |
@@ -42,7 +42,7 @@
 | 21 | — | FOVISSTE - Lucio Blanco | `ruta-21-fovisste-lucio-blanco` | 129 | 23.8 | — | Sin verificar |
 | 22 | ★ | Tampico - Borreguera por boulevard Zona Conurbada Tampico - Madero - Altamira | `ruta-22-tampico-borreguera-por-boulevard` | 67 | 30.8 | — | Sin verificar |
 | 23 | — | E. Cárdenas González - Universidad | `ruta-23-e-cardenas-gonzalez-universidad` | 161 | 42.0 | — | Sin verificar |
-| 24 | — | Tampico - Tancol - Col del Bosque | `ruta-24-tampico-tancol-col-del-bosque` | 113 | 35.8 | — | Sin verificar |
+| 24 | — | Tampico - Tancol - Col del Bosque | `ruta-24-tampico-tancol-col-del-bosque` | 104 | 33.8 | — | Parcial |
 | 25 | — | Madero - Col Echeverría | `ruta-25-madero-col-echeverria` | 148 | 33.0 | — | Sin verificar |
 | 26 | — | Tampico - Puertas Coloradas - Divisoria | `ruta-26-tampico-puertas-coloradas-divisoria` | 244 | 39.8 | — | Sin verificar |
 | 27 | — | Tampico - Santa Elena | `ruta-27-tampico-santa-elena` | 86 | 18.0 | — | Sin verificar |
@@ -56,7 +56,7 @@
 | 35 | — | Madero - Ganadera - Niños Héroes | `ruta-35-madero-ganadera-ninos-heroes` | 134 | 40.4 | — | Sin verificar |
 | 36 | — | Santa Amalia - Polvorín - Madero - | `ruta-36-santa-amalia-polvorin-madero` | 201 | 88.4 | — | Sin verificar |
 | 37 | ★ | Escolleras - Madero | `ruta-37-escolleras-madero` | 88 | 34.3 | — | Sin verificar |
-| 38 | — | Circuito Norte | `ruta-38-circuito-norte` | 128 | 37.9 | — | Sin verificar |
+| 38 | — | Circuito Norte | `ruta-38-circuito-norte` | 128 | 37.9 | — | Desactualizada |
 | 39 | — | Playa Sur - Refinería | `ruta-39-playa-sur-refineria` | 98 | 30.4 | — | Sin verificar |
 | 40 | — | Playa Norte - Refinería | `ruta-40-playa-norte-refineria` | 143 | 36.2 | — | Sin verificar |
 | 41 | — | Unidad Morelos UAT - Madero - Col Árbol Grande | `ruta-41-unidad-morelos-uat-madero-col-arbol-grande` | 93 | 27.1 | — | Sin verificar |

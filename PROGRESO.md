@@ -2,7 +2,7 @@
 
 - **Estado:** activo
 - **Inicio:** 2026-10-16
-- **Última actualización:** 2026-12-28
+- **Última actualización:** 2026-12-29
 
 ## Objetivo
 
@@ -103,8 +103,20 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
       escribe esa lista y Supabase marca 0 errores. Nuevo: nombres reservados para que nadie se haga
       pasar por Malla, suspendidos que no vuelven borrando su cuenta, lista cerrada de servidores con
       los que habla la app y aro de historia en publicaciones, comentarios, perfiles y buscador
+- [x] **Malla Beta 0.6.2 (29 dic 2026):** el @ se elige una vez; el verificado se conserva al cambiar
+      de nombre y a moderación le llega un aviso en Reportes; contador en los textos y freno a letras
+      repetidas, comentarios iguales, más de 10 por minuto y más de 2 enlaces. 37 pruebas de la base.
+      Migración `20261231000000_textos.sql` ya aplicada en la base real
+- [x] **Rutas al nuevo Hospital del ISSSTE (29 dic 2026):** la 24 y la 4 redibujadas por Av. Las Torres
+      con notas de Milenio; aviso con enlace en la 38, 1, 43, 29, 86 y 44 (`notice`), donde la prensa no
+      da calles o no queda claro el número. La 26 volvió a su recorrido de siempre
 
 ## Pendiente
+
+- [ ] Confirmar en la calle la 24 y la 4, y dibujar Circuito Norte, Aviación–Américas y Águila
+      Echeverría. Falta saber cuáles son las 24 rutas que la prensa da por perdidas
+- [ ] Poner el nuevo Hospital del ISSSTE en el buscador: OpenStreetMap todavía no lo trae
+- [ ] Filtro de fotos sexuales o violentas: falta que Osvaldo elija el servicio
 
 - [ ] Conseguir el recorrido de la ruta 102 (la fuente lo trae vacío) y revisar la 33, que
       tiene un tramo recto de 8 km
@@ -132,8 +144,8 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Cerrar el documento de visión (sigue como borrador para discusión)
 - [ ] Definir presupuesto mensual de infraestructura
 
-- [ ] Probar Malla Beta 0.6.1 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
-- [ ] Subir la 0.6.1 a GitHub cuando Osvaldo la apruebe
+- [ ] Probar Malla Beta 0.6.2 en un teléfono: ubicación, historias, Marketplace, buzón y lupa
+- [ ] Subir la 0.6.2 a GitHub y a la página cuando Osvaldo la apruebe
 - [ ] **Colonias:** el buscador trae 134, las de OpenStreetMap, y no busca por código postal.
       Propuesta: sumar el directorio de negocios del INEGI (DENUE), con calle, colonia, código y punto
 - [ ] Con miles de publicaciones, guardar el texto ya preparado para buscar: hoy revisa las 1000

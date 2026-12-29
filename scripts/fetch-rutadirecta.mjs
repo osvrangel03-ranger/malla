@@ -258,6 +258,7 @@ function indexEntry(route, file, featured = false) {
     verification: route.verification.status,
     dataQuality: route.dataQuality,
     featured,
+    ...(route.notice ? { notice: route.notice } : {}),
     preview: samplePath(route.path),
   };
 }
@@ -266,7 +267,7 @@ function mergeCurated(next, previous) {
   if (!previous) return next;
   const merged = { ...next };
 
-  for (const key of ['color', 'operator', 'fare', 'schedule', 'frequency', 'boardingNotes', 'notes']) {
+  for (const key of ['color', 'operator', 'fare', 'schedule', 'frequency', 'boardingNotes', 'notes', 'notice']) {
     if (previous[key] !== undefined && previous[key] !== null && previous[key] !== '') {
       merged[key] = previous[key];
     }
@@ -279,12 +280,20 @@ function mergeCurated(next, previous) {
     merged.trips = previous.trips;
   }
 
+  // Un trazo corregido a mano no se pierde al volver a traer la fuente.
+  const curatedPath = previous.dataQuality?.geometry === 'curated';
+  if (curatedPath) {
+    merged.path = previous.path;
+    merged.bounds = previous.bounds;
+    merged.lengthMeters = previous.lengthMeters;
+  }
+
   if (previous.verification?.date) {
     merged.verification = previous.verification;
   }
 
   merged.dataQuality = {
-    geometry: merged.path.length ? 'from-source' : 'missing',
+    geometry: curatedPath ? 'curated' : merged.path.length ? 'from-source' : 'missing',
     stops: merged.stops.length
       ? next.stops.length
         ? 'from-source'

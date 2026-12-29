@@ -33,7 +33,7 @@ test('no se puede suplantar a Malla ni volverse oficial o moderador', async () =
   await denied(run(NEW, `insert into profiles (handle, name) values ('malla_oficial', 'M')`));
   await denied(run(NEW, `insert into profiles (handle, name, kind) values ('otro', 'M', 'team')`));
   await denied(run(ANA, `update profiles set kind = 'team'`));
-  await denied(run(ANA, `update profiles set handle = 'soporte'`));
+  await denied(run(ANA, `update profiles set handle = 'soporte'`), /usuario_fijo/);
   await denied(run(ANA, 'insert into private.moderators values ($1)', [ANA]));
   await denied(run(ANA, 'select * from private.bans'));
   await assert.rejects(run(NEW, `insert into profiles (handle, name) values ('ana', 'Otra')`), /unique/);

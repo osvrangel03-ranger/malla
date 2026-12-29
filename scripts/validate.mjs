@@ -239,6 +239,13 @@ function checkRoute(file, route) {
     }
   }
 
+  if (route.notice !== undefined) {
+    const { text, date, url } = route.notice ?? {};
+    if (typeof text !== 'string' || !text.trim()) fail(file, 'notice.text vacío.');
+    if (!isDate(date)) fail(file, 'notice.date inválido.');
+    if (typeof url !== 'string' || !url.startsWith('https://')) fail(file, 'notice.url inválida.');
+  }
+
   if (route.stops.length === 0) {
     // Se resume al final para no imprimir 140 líneas.
   }
@@ -297,6 +304,8 @@ async function main() {
     if (entry.longName !== route.longName) fail(INDEX_FILE, `${entry.id}: longName no coincide.`);
     if (entry.stopCount !== route.stops.length) fail(INDEX_FILE, `${entry.id}: stopCount no coincide.`);
     if (entry.pathPoints !== route.path.length) fail(INDEX_FILE, `${entry.id}: pathPoints no coincide.`);
+    if (JSON.stringify(entry.notice) !== JSON.stringify(route.notice)) fail(INDEX_FILE, `${entry.id}: notice no coincide.`);
+    if (entry.verification !== route.verification.status) fail(INDEX_FILE, `${entry.id}: verification no coincide.`);
     if (entry.lengthMeters !== route.lengthMeters) fail(INDEX_FILE, `${entry.id}: lengthMeters no coincide.`);
     if (entry.preview !== undefined) {
       if (!Array.isArray(entry.preview) || entry.preview.length < 2) {

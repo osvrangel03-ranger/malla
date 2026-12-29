@@ -20,13 +20,13 @@
     "retrievedAt": "2026-12-14",
     "note": "Datos de referencia. Verificar con el operador antes de publicar."
   },
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-29",
   "stats": {
     "routes": 140,
     "withStops": 0,
     "withSchedule": 0,
     "withFare": 0,
-    "totalPathPoints": 13019
+    "totalPathPoints": 13067
   },
   "routes": [
     {
@@ -41,7 +41,7 @@
       "pathPoints": 126,
       "stopCount": 0,
       "lengthMeters": 36583,
-      "verification": "unverified",
+      "verification": "outdated",
       "dataQuality": {
         "geometry": "from-source",
         "stops": "missing",
@@ -162,7 +162,12 @@
           22.21246,
           -97.85586
         ]
-      ]
+      ],
+      "notice": {
+        "text": "La Aviación–Américas por Boulevard cambió en abril de 2026: pasa por el nuevo Hospital del ISSSTE y ya no por la Curva Texas ni la entrada a Tancol. Puede ser esta ruta; el mapa muestra el recorrido anterior.",
+        "date": "2026-04-24",
+        "url": "https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico"
+      }
     },
     {
       "id": "ruta-2-tampico-bosque-central-de-abastos-casa-blanca",
@@ -443,12 +448,12 @@
       "type": "bus",
       "color": null,
       "file": "rutas/ruta-4-colosio-aguila-madero-golfo.json",
-      "pathPoints": 158,
+      "pathPoints": 215,
       "stopCount": 0,
-      "lengthMeters": 45061,
-      "verification": "unverified",
+      "lengthMeters": 53704,
+      "verification": "partial",
       "dataQuality": {
-        "geometry": "from-source",
+        "geometry": "curated",
         "stops": "missing",
         "schedule": "missing",
         "fare": "missing"
@@ -460,114 +465,119 @@
           -97.89982
         ],
         [
-          22.31823,
-          -97.89622
+          22.31713,
+          -97.89537
         ],
         [
-          22.31741,
-          -97.8866
+          22.31113,
+          -97.89087
         ],
         [
-          22.31213,
-          -97.8902
+          22.31298,
+          -97.88222
         ],
         [
-          22.31125,
-          -97.88211
+          22.29526,
+          -97.87596
         ],
         [
-          22.30347,
-          -97.8812
+          22.29499,
+          -97.8816
         ],
         [
-          22.2899,
-          -97.87313
+          22.29794,
+          -97.89123
         ],
         [
-          22.28242,
-          -97.87307
+          22.2942,
+          -97.89115
         ],
         [
-          22.25951,
-          -97.8763
+          22.28734,
+          -97.88146
         ],
         [
-          22.24982,
-          -97.86632
+          22.27913,
+          -97.87316
+        ],
+        [
+          22.24646,
+          -97.87319
         ],
         [
           22.24216,
           -97.83679
         ],
         [
-          22.23862,
-          -97.83985
+          22.2341,
+          -97.84195
         ],
         [
-          22.23094,
-          -97.84114
+          22.22464,
+          -97.84319
         ],
         [
           22.22039,
           -97.84226
         ],
         [
-          22.21778,
-          -97.84515
-        ],
-        [
-          22.23014,
-          -97.84034
-        ],
-        [
-          22.23379,
-          -97.84105
+          22.23337,
+          -97.83986
         ],
         [
           22.24216,
           -97.83679
         ],
         [
-          22.24982,
-          -97.86632
+          22.24646,
+          -97.87319
         ],
         [
-          22.25951,
-          -97.8763
+          22.27913,
+          -97.87316
         ],
         [
-          22.28242,
-          -97.87307
+          22.28734,
+          -97.88146
         ],
         [
-          22.2899,
-          -97.87313
+          22.2942,
+          -97.89115
         ],
         [
-          22.30347,
-          -97.8812
+          22.29794,
+          -97.89123
         ],
         [
-          22.31054,
-          -97.88218
+          22.29499,
+          -97.8816
         ],
         [
-          22.31187,
-          -97.88987
+          22.29526,
+          -97.87596
         ],
         [
-          22.31784,
-          -97.88559
+          22.31078,
+          -97.87808
         ],
         [
-          22.31829,
-          -97.8959
+          22.31213,
+          -97.8902
+        ],
+        [
+          22.31724,
+          -97.8949
         ],
         [
           22.32549,
           -97.89982
         ]
-      ]
+      ],
+      "notice": {
+        "text": "Cambió en abril de 2026: ahora va por Rivera de Champayán, Av. Las Torres y Calzada San Pedro, frente al nuevo Hospital del ISSSTE.",
+        "date": "2026-04-22",
+        "url": "https://www.milenio.com/comunidad/ruta-aguila-madero-tampico-cambia-recorrido-vialidades"
+      }
     },
     {
       "id": "ruta-5-madero-blanco-palmas-albaniles",
@@ -3278,12 +3288,12 @@
       "type": "bus",
       "color": null,
       "file": "rutas/ruta-24-tampico-tancol-col-del-bosque.json",
-      "pathPoints": 113,
+      "pathPoints": 104,
       "stopCount": 0,
-      "lengthMeters": 35779,
-      "verification": "unverified",
+      "lengthMeters": 33786,
+      "verification": "partial",
       "dataQuality": {
-        "geometry": "from-source",
+        "geometry": "curated",
         "stops": "missing",
         "schedule": "missing",
         "fare": "missing"
@@ -3303,92 +3313,92 @@
           -97.87829
         ],
         [
-          22.31111,
-          -97.8905
+          22.31115,
+          -97.8874
         ],
         [
-          22.30128,
-          -97.89614
+          22.30598,
+          -97.89365
         ],
         [
-          22.30043,
-          -97.89198
+          22.29797,
+          -97.8913
         ],
         [
-          22.30159,
-          -97.88925
+          22.2942,
+          -97.89115
         ],
         [
-          22.29742,
-          -97.88942
+          22.28724,
+          -97.88637
         ],
         [
-          22.2945,
-          -97.88028
+          22.28734,
+          -97.88146
         ],
         [
-          22.28804,
-          -97.87308
+          22.28605,
+          -97.87601
         ],
         [
           22.27857,
           -97.87315
         ],
         [
-          22.26476,
-          -97.87483
+          22.26719,
+          -97.87383
         ],
         [
-          22.23929,
-          -97.86986
+          22.25312,
+          -97.8759
         ],
         [
-          22.21839,
-          -97.85582
+          22.22156,
+          -97.86321
         ],
         [
-          22.22348,
-          -97.8634
+          22.22271,
+          -97.86334
         ],
         [
-          22.25709,
-          -97.87663
+          22.25312,
+          -97.8759
         ],
         [
-          22.26981,
-          -97.87372
+          22.26719,
+          -97.87383
         ],
         [
-          22.28438,
-          -97.87397
+          22.27857,
+          -97.87315
         ],
         [
-          22.29039,
-          -97.87255
+          22.28605,
+          -97.87601
         ],
         [
-          22.2945,
-          -97.88028
+          22.28734,
+          -97.88146
         ],
         [
-          22.29742,
-          -97.88942
+          22.28724,
+          -97.88637
         ],
         [
-          22.30159,
-          -97.88925
+          22.2942,
+          -97.89115
         ],
         [
-          22.30043,
-          -97.89198
+          22.29797,
+          -97.8913
         ],
         [
-          22.30128,
-          -97.89614
+          22.30598,
+          -97.89365
         ],
         [
-          22.31111,
-          -97.8905
+          22.31115,
+          -97.8874
         ],
         [
           22.31731,
@@ -3402,7 +3412,12 @@
           22.32196,
           -97.86578
         ]
-      ]
+      ],
+      "notice": {
+        "text": "Cambió en abril de 2026: ahora va por Calzada San Pedro y Av. Las Torres, frente al nuevo Hospital del ISSSTE. Ya no pasa por la entrada a Tancol.",
+        "date": "2026-04-24",
+        "url": "https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico"
+      }
     },
     {
       "id": "ruta-25-madero-col-echeverria",
@@ -4077,7 +4092,12 @@
           22.29792,
           -97.89126
         ]
-      ]
+      ],
+      "notice": {
+        "text": "La Águila Echeverría se reactivó en octubre de 2024 desde la calle Colombia, en Las Américas, por Av. Las Torres hasta el paso de lanchas Casa Blanca. Ya no llega a la playa. En enero de 2026 circulaban pocas unidades.",
+        "date": "2024-10-21",
+        "url": "https://www.milenio.com/estados/reactivan-ruta-aguila-echeverria-tampico-pasara"
+      }
     },
     {
       "id": "ruta-30-ganadera-por-divisoria",
@@ -5171,7 +5191,7 @@
       "pathPoints": 128,
       "stopCount": 0,
       "lengthMeters": 37864,
-      "verification": "unverified",
+      "verification": "outdated",
       "dataQuality": {
         "geometry": "from-source",
         "stops": "missing",
@@ -5292,7 +5312,12 @@
           22.28097,
           -97.88068
         ]
-      ]
+      ],
+      "notice": {
+        "text": "Se extendió en mayo de 2026: ahora también pasa por el COBAT 15, el velatorio del IMSS y el nuevo Hospital del ISSSTE, en Av. Las Torres. El mapa todavía muestra el recorrido anterior.",
+        "date": "2026-05-24",
+        "url": "https://www.milenio.com/comunidad/ruta-circuito-norte-llegara-issste-tampico-ruta"
+      }
     },
     {
       "id": "ruta-39-playa-sur-refineria",
@@ -5967,7 +5992,12 @@
           22.28336,
           -97.88297
         ]
-      ]
+      ],
+      "notice": {
+        "text": "La Aviación–Américas por Boulevard cambió en abril de 2026: pasa por el nuevo Hospital del ISSSTE y ya no por la Curva Texas ni la entrada a Tancol. Puede ser esta ruta; el mapa muestra el recorrido anterior.",
+        "date": "2026-04-24",
+        "url": "https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico"
+      }
     },
     {
       "id": "ruta-44-obrera-por-republica-de-cuba",
@@ -6102,7 +6132,12 @@
           22.26415,
           -97.82899
         ]
-      ]
+      ],
+      "notice": {
+        "text": "En diciembre de 2026 Ciudad Madero pidió reactivar la ruta República de Cuba, que dejó de dar servicio. Puede ser esta: pregunta antes de esperarla.",
+        "date": "2026-12-04",
+        "url": "https://www.hoytamaulipas.net/notas/635026/Gestionan-nueva-ruta-de-transporte-hacia-Hospital-Civil-de-Ciudad-Madero.html"
+      }
     },
     {
       "id": "ruta-45-e-c-gonzalez-por-av-hidalgo",
@@ -11688,7 +11723,12 @@
           22.27901,
           -97.88388
         ]
-      ]
+      ],
+      "notice": {
+        "text": "La Águila Echeverría se reactivó en octubre de 2024 desde la calle Colombia, en Las Américas, por Av. Las Torres hasta el paso de lanchas Casa Blanca. Ya no llega a la playa. En enero de 2026 circulaban pocas unidades.",
+        "date": "2024-10-21",
+        "url": "https://www.milenio.com/estados/reactivan-ruta-aguila-echeverria-tampico-pasara"
+      }
     },
     {
       "id": "ruta-87-madero-heriberto-kehoe-las-flores",

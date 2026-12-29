@@ -423,9 +423,14 @@
   },
   "verification": {
     "status": "unverified",
-    "date": null,
-    "by": null,
-    "notes": "La fuente no incluye referencias de bajada ni horarios para Tampico; solo la geometría."
+    "date": "2026-12-29",
+    "by": "Notas de prensa",
+    "notes": "Milenio (15 y 21 de octubre de 2024) y Noticias PC (15 de enero de 2026: 3 de unas 20 unidades). Puede ser la 29 o la 86. Trazo sin corregir."
   },
-  "updatedAt": "2026-12-14"
+  "updatedAt": "2026-12-29",
+  "notice": {
+    "text": "La Águila Echeverría se reactivó en octubre de 2024 desde la calle Colombia, en Las Américas, por Av. Las Torres hasta el paso de lanchas Casa Blanca. Ya no llega a la playa. En enero de 2026 circulaban pocas unidades.",
+    "date": "2024-10-21",
+    "url": "https://www.milenio.com/estados/reactivan-ruta-aguila-echeverria-tampico-pasara"
+  }
 }

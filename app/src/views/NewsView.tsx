@@ -10,6 +10,16 @@ type Item = { title: string; text: string; date?: string };
 
 const NEWS: Item[] = [
   {
+    date: '29 dic 2026',
+    title: 'Rutas al nuevo Hospital del ISSSTE',
+    text: 'La 24 y la 4 ya muestran su recorrido por Av. Las Torres. Circuito Norte, Aviación y Águila Echeverría traen un aviso con lo que cambió y el enlace a la nota.',
+  },
+  {
+    date: '29 dic 2026',
+    title: 'Tu @ es solo tuyo',
+    text: 'El usuario se elige una vez y ya no cambia. Tu nombre sí lo puedes cambiar, y si tienes el verificado lo conservas. También hay freno a los textos repetidos.',
+  },
+  {
     date: '28 dic 2026',
     title: 'Un buscador que te entiende',
     text: 'Toca la lupa para encontrar personas, publicaciones, artículos, rutas y lugares, aunque lo escribas con errores. En Rutas Públicas también puedes buscar por calle, negocio o colonia.',

@@ -36,11 +36,11 @@ no es prohibir el algoritmo, sino **ofrecer algo mejor que el caos.**
 
 ## Estado del proyecto
 
-**Malla Beta 0.6.1, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
+**Malla Beta 0.6.2, en prueba.** La app vive en [`app/`](app/) y tiene dos partes:
 
 - **Red social:** entras con Google y publicas fotos e historias de 24 horas, comentas, sigues a tu
   gente, abres páginas y grupos, y compras o vendes en el Marketplace. Orden cronológico, sin
-  métricas inventadas. Usa Supabase; por ahora solo entran cuentas de prueba invitadas.
+  métricas inventadas. Usa Supabase; entra cualquiera con cuenta de Google.
 - **Rutas Públicas:** 140 rutas de Tampico, Ciudad Madero y Altamira en un mapa de calles. Dices de
   dónde sales y a dónde vas, y te muestra las rutas directas. Funciona sin cuenta.
 

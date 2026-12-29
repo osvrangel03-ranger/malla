@@ -134,7 +134,8 @@ export type ProfileDraft = {
   phone?: string | null;
 };
 export const createProfile = (draft: ProfileDraft) => ask(server().from('profiles').insert(draft));
-export const updateProfile = (id: string, draft: ProfileDraft) =>
+/** El @ se elige al crear la cuenta y ya no se manda. */
+export const updateProfile = (id: string, draft: Omit<ProfileDraft, 'handle'>) =>
   ask(server().from('profiles').update(draft).eq('id', id));
 
 // Las reglas de la base limitan cada borrado a lo propio: no hace falta mandar quién soy.
