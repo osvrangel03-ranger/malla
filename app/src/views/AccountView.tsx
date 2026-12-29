@@ -24,10 +24,12 @@ import { explain } from '../lib/supabase';
 import { cleanPhone, formatPhone } from '../lib/format';
 import { useOverlay } from '../lib/useOverlay';
 import { goBack, hrefFor } from '../lib/router';
+import { forgetPhones, rememberPhone } from '../lib/phones';
 import { useZone } from '../lib/zone';
 import { ActionSheet } from '../components/ActionSheet';
 import { Avatar } from '../components/Avatar';
 import { PhotoInput, usePreview } from '../components/PhotoInput';
+import { PhoneField } from '../components/PhoneField';
 import { PlaceField } from '../components/PlaceField';
 import { ErrorState, LoadingBlock, Missing } from '../components/ui';
 
@@ -160,6 +162,7 @@ function AccountActions({ me }: { me: Me }) {
           options={['Borrar mi cuenta para siempre']}
           onPick={async () => {
             await deleteAccount(me);
+            forgetPhones(me.id);
             sheet.hide();
             await signOut();
           }}
@@ -395,6 +398,7 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
       if (avatar) await removePhotos([avatar]);
       throw cause;
     }
+    if (page && digits) rememberPhone(me.id, digits);
     // En espera, la foto anterior sigue en uso.
     if (waiting) flash(WAITING);
     else if (avatar && account.avatar) await removePhotos([account.avatar]);
@@ -444,18 +448,12 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
             point={point}
             onPoint={setPoint}
           />
-          <label>
-            WhatsApp (opcional)
-            <input
-              type="tel"
-              inputMode="tel"
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="10 dígitos"
-              autoComplete="off"
-            />
-            <small>Cualquiera podrá verlo en la página.</small>
-          </label>
+          <PhoneField
+            userId={me.id}
+            value={phone}
+            onChange={setPhone}
+            hint="Pone un botón para que te escriban. Cualquiera podrá verlo en la página."
+          />
         </>
       ) : null}
       {foot('Guardar')}

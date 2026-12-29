@@ -11,7 +11,7 @@ import { useZone } from './lib/zone';
 import { BottomNav } from './components/BottomNav';
 import { Flash } from './components/Flash';
 import { Drawer } from './components/Drawer';
-import { ChevronLeftIcon, MenuIcon, RoutesIcon, SearchIcon } from './components/Icons';
+import { BellIcon, ChevronLeftIcon, MenuIcon, RoutesIcon, SearchIcon } from './components/Icons';
 import { UpdateBanner } from './components/UpdateBanner';
 import { ErrorState, LoadingBlock, Missing } from './components/ui';
 import { TransitView } from './views/TransitView';
@@ -25,6 +25,7 @@ import { EditProfileView, LoginView, NewPageView } from './views/AccountView';
 import { CreateView } from './views/CreateView';
 import { EditGroupView, GroupForm, GroupsView, GroupView } from './views/GroupsView';
 import { AdminView, ChatView } from './views/InboxView';
+import { NoticesView } from './views/NoticesView';
 import { ListingView } from './views/ListingView';
 import { NewStoryView } from './views/NewStoryView';
 import { PublishView } from './views/PublishView';
@@ -56,6 +57,7 @@ const TITLES: Partial<Record<AppRoute['name'], string>> = {
   routes: 'Rutas Públicas',
   news: 'Notas de la app',
   login: 'Entrar',
+  notices: 'Avisos',
   inbox: 'Malla',
   chat: 'Buzón',
   admin: 'Administrar',
@@ -71,7 +73,7 @@ const MAIN: ReadonlySet<string> = new Set(['explore', 'home', 'me', 'marketplace
 const WRITING: ReadonlySet<string> = new Set(['post', 'listing', 'inbox', 'chat']);
 /** Tarjetas blancas sobre gris. */
 const CARDS: ReadonlySet<string> = new Set([
-  'create', 'search', 'pages', 'groups', 'routes', 'news', 'admin', 'reports', 'rules', 'zone', 'inbox', 'chat',
+  'create', 'search', 'pages', 'groups', 'routes', 'news', 'admin', 'reports', 'rules', 'zone', 'notices', 'inbox', 'chat',
 ]);
 /** Lo que se puede abrir sin estar en la zona. */
 const ANYWHERE: ReadonlySet<string> = new Set(['login', 'rules', 'pioneer', 'inbox', 'news']);
@@ -181,14 +183,31 @@ export function App() {
             <RoutesIcon size={28} />
           </button>
         ) : (
-          <a
-            className="topbar-button"
-            href={hrefFor({ name: 'search' })}
-            aria-label="Buscar personas, publicaciones y lugares"
-            title="Buscar"
-          >
-            <SearchIcon size={25} />
-          </a>
+          <div className="topbar-end">
+            {me ? (
+              <a
+                className="topbar-button"
+                href={hrefFor({ name: 'notices' })}
+                aria-label={me.notices ? `Avisos: ${me.notices} sin ver` : 'Avisos'}
+                title="Avisos"
+              >
+                <BellIcon size={24} />
+                {me.notices ? (
+                  <span className="badge topbar-badge" aria-hidden="true">
+                    {me.notices > 99 ? '99+' : me.notices}
+                  </span>
+                ) : null}
+              </a>
+            ) : null}
+            <a
+              className="topbar-button"
+              href={hrefFor({ name: 'search' })}
+              aria-label="Buscar personas, publicaciones y lugares"
+              title="Buscar"
+            >
+              <SearchIcon size={25} />
+            </a>
+          </div>
         )}
       </header>
       <UpdateBanner />
@@ -287,6 +306,8 @@ function renderSocial(route: AppRoute) {
       return <NewsView tab={route.id} />;
     case 'rules':
       return <RulesView />;
+    case 'notices':
+      return members((me) => <NoticesView me={me} />);
     case 'inbox':
       return members(() => <ChatView />);
     case 'chat':

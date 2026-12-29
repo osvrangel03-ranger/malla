@@ -105,6 +105,8 @@ export type Me = Person & {
   unread: number;
   /** Solo para moderación: mensajes y reportes por atender. */
   pending: number;
+  /** Seguidores, comentarios y me gusta sin ver. */
+  notices: number;
 };
 
 export const getMe = async () => (await ask<Me[]>(server().rpc('me')))[0] ?? null;
@@ -401,6 +403,32 @@ export type City = { city: string; state: string; turn: number };
 export const getMyCity = async () => (await ask<City[]>(server().rpc('my_city')))[0] ?? null;
 export const claimCity = (city: string, state: string) =>
   ask(server().rpc('claim_city', { city, state }));
+
+// ---------- Avisos ----------
+
+export type Notice = {
+  kind: 'follow' | 'comment' | 'like';
+  /** La cuenta que lo recibió: la persona o una de sus páginas. */
+  account_name: string;
+  is_page: boolean;
+  post_id: string | null;
+  listing_id: string | null;
+  total: number;
+  // Quién fue. En los me gusta viene vacío: solo se dice cuántos.
+  handle: string | null;
+  name: string | null;
+  avatar: string | null;
+  verified: boolean | null;
+  actor_kind: Person['kind'] | null;
+  text: string;
+  image: string | null;
+  last_at: string;
+  unread: boolean;
+};
+export const getNotices = () => ask<Notice[]>(server().rpc('my_notices'));
+export const seeNotices = () => ask(server().rpc('see_notices'));
+export const registerDevice = () => ask<string>(server().rpc('register_device'));
+export const forgetDevice = (device: string) => ask(server().rpc('forget_device', { device }));
 
 // ---------- Reportes ----------
 

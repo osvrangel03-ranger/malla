@@ -68,7 +68,7 @@ test('en espera no se ve hasta que moderación la aprueba', async () => {
   await mark(a, 'pending');
   await mark(b, 'pending');
   await post(a);
-  await run(ANA, `insert into listings (title, price, category, images, place) values ('Mesa', 5, 'hogar', $1, 'Centro')`, [[b]]);
+  await run(ANA, `insert into listings (title, price, category, images, place, phone) values ('Mesa', 5, 'hogar', $1, 'Centro', '8331234567')`, [[b]]);
   assert.equal(await count('posts'), total);
   assert.equal(await count('listings'), 0);
   assert.equal(Number((await run(MOD, 'select pending from me()'))[0].pending), 2);

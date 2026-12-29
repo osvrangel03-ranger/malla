@@ -5,6 +5,7 @@ import { formatAgo } from '../lib/format';
 import { CATEGORIES, CONDITIONS, formatPrice } from '../lib/market';
 import { requireMe, useSession } from '../lib/session';
 import { explain, photoUrl } from '../lib/supabase';
+import { whatsappUrl } from '../lib/phones';
 import { goBack, hrefFor } from '../lib/router';
 import { share } from '../lib/share';
 import { mapsUrl } from '../lib/zone';
@@ -148,12 +149,12 @@ function OpenListing({ item, onChange }: { item: Listing; onChange: (item: Listi
           ) : item.phone && !item.sold ? (
             <a
               className="button button-primary"
-              href={`https://wa.me/52${item.phone}?text=${encodeURIComponent(hello)}`}
+              href={whatsappUrl(item.phone, hello)}
               target="_blank"
               rel="noreferrer"
             >
               <WhatsAppIcon size={21} />
-              Escribir al vendedor
+              Enviar mensaje
             </a>
           ) : item.has_phone && !me && !item.sold ? (
             <a className="button button-primary" href={hrefFor({ name: 'login' })}>

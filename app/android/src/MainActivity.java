@@ -10,6 +10,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -35,6 +36,9 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int LOCATION_REQUEST = 1;
     private static final int PHOTO_REQUEST = 2;
+    private static final int NOTICE_REQUEST = 3;
+    /** Pantalla que abre una notificación. */
+    static final String ROUTE = "route";
 
     private WebView web;
     private String locationOrigin;
@@ -59,7 +63,7 @@ public class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
 
         // Solo lo ve la app incluida: los enlaces externos se abren fuera de este WebView.
-        web.addJavascriptInterface(new ShareBridge(), "MallaAndroid");
+        web.addJavascriptInterface(new Bridge(), "MallaAndroid");
 
         ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
             @Override
@@ -126,7 +130,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (openLogin(getIntent())) return;
+        NoticeJob.keepGoing(this);
+        if (openLogin(getIntent()) || openRoute(getIntent())) return;
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl("https://" + HOST + "/");
         }
@@ -135,7 +140,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        openLogin(intent);
+        if (!openLogin(intent)) openRoute(intent);
     }
 
     /**
@@ -152,6 +157,28 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    /** Otras apps también pueden abrir esta pantalla: solo se aceptan direcciones internas de Malla. */
+    private boolean openRoute(Intent intent) {
+        String route = intent.getStringExtra(ROUTE);
+        if (route == null) return false;
+        intent.removeExtra(ROUTE);
+        if (!route.matches("#/[a-z-]{1,30}(/[A-Za-z0-9._-]{1,60})?")) return false;
+        web.loadUrl("https://" + HOST + "/" + route);
+        return true;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        NoticeJob.appVisible = true;
+    }
+
+    @Override
+    protected void onStop() {
+        NoticeJob.appVisible = false;
+        super.onStop();
+    }
+
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
@@ -160,13 +187,53 @@ public class MainActivity extends Activity {
         photoCallback = null;
     }
 
-    private final class ShareBridge {
+    private final class Bridge {
         @JavascriptInterface
         public void share(String text) {
             Intent send = new Intent(Intent.ACTION_SEND)
                     .setType("text/plain")
                     .putExtra(Intent.EXTRA_TEXT, text);
             runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+        }
+
+        /** "off", "blocked" (Android no deja mostrarlos) u "on". */
+        @JavascriptInterface
+        public String notices() {
+            if (!NoticeJob.isOn(MainActivity.this)) return "off";
+            return NoticeJob.isAllowed(MainActivity.this) ? "on" : "blocked";
+        }
+
+        @JavascriptInterface
+        public void startNotices(String server, String key, String device) {
+            if (!server.startsWith("https://")) return;
+            NoticeJob.start(MainActivity.this, server, key, device);
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        && !NoticeJob.isAllowed(MainActivity.this)) {
+                    requestPermissions(
+                            new String[] {Manifest.permission.POST_NOTIFICATIONS}, NOTICE_REQUEST);
+                }
+            });
+        }
+
+        /** Regresa la clave que tenía, para que el servidor también la olvide. */
+        @JavascriptInterface
+        public String stopNotices() {
+            String device = NoticeJob.saved(MainActivity.this).getString("device", "");
+            NoticeJob.stop(MainActivity.this);
+            return device;
+        }
+
+        @JavascriptInterface
+        public void clearNotices() {
+            NoticeJob.clear(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void openNoticeSettings() {
+            Intent settings = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            runOnUiThread(() -> startActivity(settings));
         }
     }
 
@@ -178,6 +245,10 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
+        if (code == NOTICE_REQUEST) {
+            // La pantalla de avisos vuelve a preguntar cómo quedó.
+            web.evaluateJavascript("window.dispatchEvent(new Event('malla-avisos'))", null);
+        }
         if (code != LOCATION_REQUEST || locationCallback == null) return;
         locationCallback.invoke(locationOrigin, hasLocation(), false);
         locationCallback = null;

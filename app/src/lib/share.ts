@@ -1,7 +1,15 @@
 declare global {
   interface Window {
     /** Lo agrega la app de Android: su navegador interno no trae menú de compartir. */
-    MallaAndroid?: { share(text: string): void };
+    MallaAndroid?: {
+      share(text: string): void;
+      // Desde la 0.7.
+      notices?(): 'off' | 'blocked' | 'on';
+      startNotices?(server: string, key: string, device: string): void;
+      stopNotices?(): string;
+      clearNotices?(): void;
+      openNoticeSettings?(): void;
+    };
   }
 }
 

@@ -2,12 +2,14 @@ import { createClient } from '@supabase/supabase-js';
 
 // La llave pública puede verse en la app: los permisos viven en las reglas de la base
 // (../supabase/migrations). La llave secreta nunca va aquí.
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_KEY;
+export const projectUrl = import.meta.env.VITE_SUPABASE_URL;
+export const projectKey = import.meta.env.VITE_SUPABASE_KEY;
 
 /** null si esta copia de Malla se compiló sin servidor. */
 export const supabase =
-  url && key ? createClient(url, key, { auth: { flowType: 'pkce' } }) : null;
+  projectUrl && projectKey
+    ? createClient(projectUrl, projectKey, { auth: { flowType: 'pkce' } })
+    : null;
 
 export function server() {
   if (!supabase) throw new Error('sin_servidor');
@@ -34,6 +36,7 @@ const MESSAGES: [pattern: RegExp, text: string][] = [
   [/foto_sin_revisar/, 'No pudimos revisar tu foto. Inténtalo otra vez en un momento.'],
   [/limite_fotos/, 'Subiste muchas fotos hoy. Inténtalo mañana.'],
   [/limite_espera/, 'Ya tienes 5 publicaciones en espera. Deja que las revisemos primero.'],
+  [/falta_whatsapp/, 'Pon un WhatsApp para que te escriban por el artículo.'],
   [/telefono/, 'El teléfono debe tener 10 dígitos.'],
   [/limite_mensajes/, 'Ya mandaste muchos mensajes hoy. Te leemos y te contestamos.'],
   [/usuario_fijo/, 'El usuario se elige una sola vez y no se puede cambiar.'],

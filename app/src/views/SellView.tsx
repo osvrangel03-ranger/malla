@@ -4,6 +4,7 @@ import { Count } from '../components/Count';
 import { createListing, getListing, updateListing } from '../lib/api';
 import type { Listing, ListingDraft, Me } from '../lib/api';
 import { cleanPhone, formatPhone } from '../lib/format';
+import { rememberPhone, savedPhones } from '../lib/phones';
 import { CATEGORIES, CONDITIONS, MAX_PHOTOS } from '../lib/market';
 import type { Photo } from '../lib/photo';
 import { useSession } from '../lib/session';
@@ -12,6 +13,7 @@ import { goBack, hrefFor } from '../lib/router';
 import { IdentityField } from '../components/IdentityField';
 import { CloseIcon, ImageIcon } from '../components/Icons';
 import { PhotoInput, usePreview } from '../components/PhotoInput';
+import { PhoneField } from '../components/PhoneField';
 import { PlaceField } from '../components/PlaceField';
 import { ErrorState, LoadingBlock, Missing } from '../components/ui';
 
@@ -39,7 +41,10 @@ export function SellView({ me, item }: { me: Me; item?: Listing }) {
   const [condition, setCondition] = useState(item?.condition ?? '');
   const [description, setDescription] = useState(item?.description ?? '');
   const [place, setPlace] = useState(item?.place ?? '');
-  const [phone, setPhone] = useState(item?.phone ? formatPhone(item.phone) : '');
+  const [phone, setPhone] = useState(() =>
+    // Al vender se propone el último que usó.
+    formatPhone((item ? item.phone : savedPhones(me.id)[0]) ?? ''),
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -48,7 +53,7 @@ export function SellView({ me, item }: { me: Me; item?: Listing }) {
     if (busy) return;
     const digits = cleanPhone(phone);
     if (!item && !photos.length) return setError('Agrega al menos una foto.');
-    if (phone.trim() && digits.length !== 10) return setError('El WhatsApp debe tener 10 dígitos.');
+    if (digits.length !== 10) return setError('El WhatsApp debe tener 10 dígitos.');
     setBusy(true);
     setError('');
     const draft: ListingDraft = {
@@ -58,14 +63,16 @@ export function SellView({ me, item }: { me: Me; item?: Listing }) {
       condition: condition || null,
       description: description.trim(),
       place: place.trim(),
-      phone: digits || null,
+      phone: digits,
     };
     try {
       if (item) {
         await updateListing(item.id, draft);
+        rememberPhone(me.id, digits);
         goBack({ name: 'listing', id: item.id });
       } else {
         await createListing(me, photos, seller, draft);
+        rememberPhone(me.id, digits);
         const { handle } = pages.find((page) => page.id === seller) ?? me;
         window.location.replace(hrefFor({ name: 'marketplace', id: `de-${handle}` }));
       }
@@ -180,18 +187,13 @@ export function SellView({ me, item }: { me: Me; item?: Listing }) {
         onChange={setPlace}
         required
       />
-      <label>
-        WhatsApp (opcional)
-        <input
-          type="tel"
-          inputMode="tel"
-          value={phone}
-          onChange={(event) => setPhone(event.target.value)}
-          placeholder="10 dígitos"
-          autoComplete="off"
-        />
-        <small>Solo lo ve quien tiene cuenta. Sin WhatsApp, te preguntan en el artículo.</small>
-      </label>
+      <PhoneField
+        userId={me.id}
+        value={phone}
+        onChange={setPhone}
+        hint="Aquí te escriben los interesados. Solo lo ve quien tiene cuenta."
+        required
+      />
       {error ? (
         <p className="form-error" role="alert">
           {error}

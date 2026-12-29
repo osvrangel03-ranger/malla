@@ -171,7 +171,7 @@ export function Drawer({ onClose, routeCount }: { onClose: () => void; routeCoun
               Reglas y privacidad
             </a>
           </p>
-          <p className="drawer-version">Sin anuncios. Beta 0.6</p>
+          <p className="drawer-version">Sin anuncios. Beta 0.7</p>
         </div>
       </aside>
     </div>

@@ -46,7 +46,8 @@ run(aapt2, [
 ]);
 run(path.join(JAVA_HOME, 'bin', `javac${exe}`), [
   '--release', '17', '-encoding', 'UTF-8', '-Xlint:-options', '-classpath', androidJar,
-  '-d', path.join(WORK, 'classes'), path.join(ANDROID, 'src/MainActivity.java'),
+  '-d', path.join(WORK, 'classes'), 
+  ...fs.readdirSync(path.join(ANDROID, 'src')).map((file) => path.join(ANDROID, 'src', file)),
 ]);
 const classes = fs
   .readdirSync(path.join(WORK, 'classes'), { recursive: true })

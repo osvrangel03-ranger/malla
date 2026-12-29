@@ -26,6 +26,7 @@ const PATHS = {
   routes: 'rutas',
   news: 'novedades',
   login: 'entrar',
+  notices: 'avisos',
   inbox: 'buzon',
   chat: 'conversacion',
   admin: 'administrar',

@@ -74,7 +74,7 @@ test('no se tocan cuentas, páginas ni publicaciones ajenas', async () => {
     await rejects(run(MALO, `insert into posts (author_id, image, width, height) values ($1, $2, 1, 1)`, [id, `${MALO}/x.webp`]));
     await rejects(run(MALO, `insert into stories (author_id, image) values ($1, $2)`, [id, `${MALO}/x.webp`]));
     await rejects(run(MALO, `insert into comments (post_id, author_id, text) values ($1, $2, 'x')`, [post, id]));
-    await rejects(run(MALO, `insert into listings (seller_id, title, price, category, images, place) values ($1, 'xxx', 1, 'otros', $2, 'x')`, [id, [`${MALO}/x.webp`]]));
+    await rejects(run(MALO, `insert into listings (seller_id, title, price, category, images, place, phone) values ($1, 'xxx', 1, 'otros', $2, 'x', '8331234567')`, [id, [`${MALO}/x.webp`]]));
   }
   await run(MALO, 'delete from posts');
   await rejects(run(MALO, 'delete from profiles'));
@@ -137,8 +137,9 @@ test('todas las tablas y funciones están cerradas como se espera', async () => 
   const { rows: anon } = await db.query(`
     select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') order by 1`);
+  // Las dos de avisos piden la clave secreta del teléfono: preguntan en segundo plano, sin sesión.
   assert.deepEqual(anon.map((f) => f.proname), [
-    'explore', 'feed', 'live_stories', 'local_groups', 'market', 'post_comments', 'profile_page',
+    'device_notices', 'explore', 'feed', 'forget_device', 'live_stories', 'local_groups', 'market', 'post_comments', 'profile_page',
     'search_people', 'search_posts', 'stories_now']);
   const { rows: inner } = await db.query(`
     select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace, unnest(array['anon', 'authenticated']) r

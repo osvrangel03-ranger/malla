@@ -88,7 +88,7 @@ test('lo de un grupo solo le sale a sus miembros', async () => {
 });
 
 test('Marketplace: primero lo que mejor responde', async () => {
-  const sell = (title, description) => run(ANA, `insert into listings (title, price, category, description, images, place) values ($1, 1, 'otros', $2, $3, 'Centro')`, [title, description, [`${ANA}/x.webp`]]);
+  const sell = (title, description) => run(ANA, `insert into listings (title, price, category, description, images, place, phone) values ($1, 1, 'otros', $2, $3, 'Centro', '8331234567')`, [title, description, [`${ANA}/x.webp`]]);
   await sell('Refrigerador Mabe', '');
   await sell('Mesa', 'cabe junto al refrigerador');
   const found = await run(null, 'select title from market(search => $1)', [expand('refrijerador')]);

@@ -41,13 +41,17 @@ export function RulesView() {
             Tu perfil, tus páginas, publicaciones, comentarios, artículos y lo que escribas en grupos
             es público: cualquiera puede verlo, aun sin cuenta. Tus historias, durante 24 horas.
           </li>
-          <li>Nadie ve a qué le diste me gusta, qué guardaste ni a quién sigues; solo los totales.</li>
+          <li>Nadie ve a qué le diste me gusta ni qué guardaste; solo los totales. Cuando sigues a alguien, esa cuenta recibe un aviso con tu nombre.</li>
           <li>Las páginas no muestran quién las maneja.</li>
           <li>El WhatsApp de un artículo solo lo ve quien tiene cuenta; el de una página, cualquiera.</li>
           <li>
             Tu ubicación se revisa en tu teléfono, sin guardarla ni enviarla. Solo se publica un punto
             si eliges un lugar de la lista o tocas Marcar el punto donde estoy.
           </li>
+          <li>
+            Los avisos del teléfono se piden directo a Malla, sin servicios de Google. Se apagan en Avisos.
+          </li>
+          <li>Tus WhatsApp guardados se quedan en tu teléfono hasta que los borres.</li>
           <li>Quitamos la ubicación oculta de tus fotos antes de subirlas.</li>
           <li>
             Antes de publicarse, cada foto se envía a OpenAI para detectar contenido sexual o violento.

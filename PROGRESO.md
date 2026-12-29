@@ -116,13 +116,16 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [ ] Confirmar en la calle la 24 y la 4, y dibujar Circuito Norte, Aviación–Américas y Águila
       Echeverría. Falta saber cuáles son las 24 rutas que la prensa da por perdidas
 - [ ] Poner el nuevo Hospital del ISSSTE en el buscador: OpenStreetMap todavía no lo trae
-- [ ] **Encender el filtro de fotos (0.6.3):** Osvaldo eligió OpenAI (gratis; en la nube). La función
-      `supabase/functions/revisar-foto` y la migración `20270101000000_fotos.sql` ya están en la base
-      real, apagadas. Orden: 1) Osvaldo guarda `OPENAI_API_KEY` en los secretos de Supabase; 2) probar
-      una foto real; 3) publicar la APK 0.6.3 con `web/privacidad.html`; 4) `select
-      private.start_photo_filter();`. Desde ahí la 0.6.2 y anteriores no pueden subir fotos. Si OpenAI
-      falla, lo nuevo espera en Reportes. 44 pruebas de la base
-
+- [ ] **Publicar la 0.7.0 y encender el filtro de fotos.** La clave de OpenAI ya está en Supabase y
+      aprobó una foto real (29 dic). Orden: 1) Osvaldo prueba la 0.7.0; 2) con su permiso, publicar
+      APK, página, `privacidad.html` y `version.json`; 3) cuando la gente actualice, `select
+      private.start_photo_filter();`. Desde ahí, las versiones anteriores a la 0.6.3 no pueden subir
+      fotos. Si OpenAI falla, lo nuevo espera en Reportes
+- [ ] **Avisos en un teléfono real (0.7.0).** Migración `20270102000000_avisos.sql` ya aplicada. La
+      app de Android pregunta cada 15 min o más (`NoticeJob.java`), sin Firebase; Android decide el
+      momento y algunas marcas lo retrasan. Hasta 5 cosas salen por separado; más, un resumen y dos
+      horas de descanso. Los me gusta dicen cuántos, no quién: así lo promete el aviso de privacidad.
+      Vender exige WhatsApp (la base lo obliga); los números usados se guardan solo en el teléfono
 - [ ] Conseguir el recorrido de la ruta 102 (la fuente lo trae vacío) y revisar la 33, que
       tiene un tramo recto de 8 km
 - [x] **Supabase real (28 dic 2026):** proyecto gratuito `malla` creado, base y reglas corridas,

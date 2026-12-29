@@ -5,6 +5,7 @@ import { isPage, storyKey } from '../lib/social';
 import { resetPosts } from '../lib/posts';
 import { requireMe, useSession } from '../lib/session';
 import { explain } from '../lib/supabase';
+import { whatsappUrl } from '../lib/phones';
 import { formatNumber, formatPhone } from '../lib/format';
 import { goBack, hrefFor } from '../lib/router';
 import { share } from '../lib/share';
@@ -142,7 +143,7 @@ function Page({ account, onChange }: PageProps) {
         <ChevronRightIcon size={24} />
       </button>
 
-      {account.place || account.phone ? (
+      {account.place ? (
         <div className="profile-contact">
           {account.place ? (
             <a
@@ -157,12 +158,6 @@ function Page({ account, onChange }: PageProps) {
             >
               <PinIcon size={20} />
               <span>{account.place}</span>
-            </a>
-          ) : null}
-          {account.phone ? (
-            <a href={`https://wa.me/52${account.phone}`} target="_blank" rel="noreferrer">
-              <WhatsAppIcon size={20} />
-              <span>{formatPhone(account.phone)}</span>
             </a>
           ) : null}
         </div>
@@ -186,14 +181,28 @@ function Page({ account, onChange }: PageProps) {
             </a>
           </>
         ) : (
-          <button
-            type="button"
-            className={`button ${account.followed ? 'button-outline' : 'button-primary'}`}
-            aria-pressed={account.followed}
-            onClick={() => void toggleFollow()}
-          >
-            {account.followed ? 'Siguiendo' : 'Seguir'}
-          </button>
+          <>
+            <button
+              type="button"
+              className={`button ${account.followed || account.phone ? 'button-outline' : 'button-primary'}`}
+              aria-pressed={account.followed}
+              onClick={() => void toggleFollow()}
+            >
+              {account.followed ? 'Siguiendo' : 'Seguir'}
+            </button>
+            {account.phone ? (
+              <a
+                className="button button-primary"
+                href={whatsappUrl(account.phone, `Hola, vi tu página ${account.name} en Malla.`)}
+                target="_blank"
+                rel="noreferrer"
+                title={formatPhone(account.phone)}
+              >
+                <WhatsAppIcon size={20} />
+                Enviar mensaje
+              </a>
+            ) : null}
+          </>
         )}
         <MoreMenu
           what={page ? 'la página' : 'el perfil'}

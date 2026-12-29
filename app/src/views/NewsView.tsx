@@ -11,6 +11,11 @@ type Item = { title: string; text: string; date?: string };
 const NEWS: Item[] = [
   {
     date: '29 dic 2026',
+    title: 'Avisos y WhatsApp directo',
+    text: 'La campanita te dice quién te sigue, quién comentó y cuántos me gusta llevas. En el teléfono llegan cada rato y, si son muchos, en un solo aviso. Para vender ahora se pide WhatsApp, y las páginas tienen botón de Enviar mensaje.',
+  },
+  {
+    date: '29 dic 2026',
     title: 'Malla te avisa cuando hay versión nueva',
     text: 'Cuando salga una versión, verás un botón para descargarla. Se instala encima y tu cuenta se queda igual.',
   },
@@ -75,10 +80,6 @@ const UPCOMING: Item[] = [
     title: 'La segunda ciudad',
     text: 'Abrir Malla donde haya pioneros, con sus propias rutas, grupos y Marketplace.',
   },
-  {
-    title: 'Avisos en el teléfono',
-    text: 'Que te llegue una notificación cuando alguien te comente o Malla te conteste.',
-  },
 ];
 
 const GUIDES: { title: string; steps: ReactNode[] }[] = [
@@ -111,7 +112,7 @@ const GUIDES: { title: string; steps: ReactNode[] }[] = [
     steps: [
       'Entra a Marketplace desde el menú y toca Vender.',
       'Agrega hasta 4 fotos, precio y colonia. Nunca pongas tu dirección.',
-      'Si das tu WhatsApp te escriben directo; si no, te preguntan en el artículo.',
+      'Pon tu WhatsApp: el botón Enviar mensaje les abre el chat contigo. Se queda guardado para la próxima y lo puedes borrar.',
       'Cuando lo entregues, márcalo como vendido.',
     ],
   },

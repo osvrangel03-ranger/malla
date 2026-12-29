@@ -3762,3 +3762,110 @@ p.post-notice {
   cursor: pointer;
   place-items: center;
 }
+
+/* Avisos */
+.topbar:has(.topbar-end) {
+  grid-template-columns: 88px 1fr 88px;
+}
+
+.topbar-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.topbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+.notice-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+
+.notice-phone p {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.notice-text {
+  overflow-wrap: anywhere;
+}
+
+.notice-list .is-new .notice-text::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  content: '';
+}
+
+.row-list .notice-heart {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+
+.notice-photo {
+  flex: 0 0 auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* WhatsApp guardados */
+.phone-field {
+  display: grid;
+  gap: 8px;
+}
+
+.phone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phone-list li {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.phone-list .is-active {
+  border-color: var(--ink);
+}
+
+.phone-list button {
+  display: grid;
+  min-height: 44px;
+  padding: 0 4px 0 14px;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.phone-list button + button {
+  width: 44px;
+  padding: 0;
+}

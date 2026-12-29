@@ -1,5 +1,6 @@
 import { cleanStories, getMe, getMyPages } from './api';
 import type { Me } from './api';
+import { autoStartNotices, stopPhoneNotices } from './notices';
 import { hrefFor } from './router';
 import type { Person } from './social';
 import { createStore } from './store';
@@ -46,6 +47,7 @@ export async function refreshMe(): Promise<void> {
     if (JSON.stringify([now.me, now.pages]) === JSON.stringify([me, pages]) && me) return;
     store.set({ me, pages, status: me ? 'in' : 'new', error: null });
     if (!me) window.location.hash = hrefFor({ name: 'login' });
+    else autoStartNotices();
   } catch (error) {
     if (wanted === userId) store.set({ status: 'out', error: explain(error) });
   }
@@ -63,6 +65,7 @@ supabase?.auth.onAuthStateChange((_event, session) => {
     for (const listener of listeners) listener();
     // Las historias vencidas dejan de ocupar espacio.
     if (nextId) void cleanStories().catch(() => {});
+    else stopPhoneNotices();
   });
 });
 
