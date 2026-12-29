@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import {
+  checkPhoto,
   createPage,
   createProfile,
   deleteAccount,
@@ -9,7 +10,9 @@ import {
   removePhotos,
   updateProfile,
   uploadPhoto,
+  WAITING,
 } from '../lib/api';
+import { flash } from '../components/Flash';
 import { Count } from '../components/Count';
 import type { Me } from '../lib/api';
 import type { Photo } from '../lib/photo';
@@ -371,7 +374,9 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
     const digits = cleanPhone(phone);
     if (phone.trim() && digits.length !== 10) throw new Error('telefono');
     const avatar = photo ? await uploadPhoto(me, photo) : undefined;
+    let waiting = false;
     try {
+      if (avatar) waiting = await checkPhoto(avatar);
       await updateProfile(account.id, {
         name: name.trim(),
         bio: bio.trim(),
@@ -390,7 +395,9 @@ function EditForm({ me, account }: { me: Me; account: Profile }) {
       if (avatar) await removePhotos([avatar]);
       throw cause;
     }
-    if (avatar && account.avatar) await removePhotos([account.avatar]);
+    // En espera, la foto anterior sigue en uso.
+    if (waiting) flash(WAITING);
+    else if (avatar && account.avatar) await removePhotos([account.avatar]);
     resetPosts();
     await refreshMe();
     if (page) window.location.replace(hrefFor({ name: 'profile', id: account.handle }));

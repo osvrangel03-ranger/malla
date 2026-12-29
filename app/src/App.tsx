@@ -9,6 +9,7 @@ import type { Me } from './lib/api';
 import { useSession } from './lib/session';
 import { useZone } from './lib/zone';
 import { BottomNav } from './components/BottomNav';
+import { Flash } from './components/Flash';
 import { Drawer } from './components/Drawer';
 import { ChevronLeftIcon, MenuIcon, RoutesIcon, SearchIcon } from './components/Icons';
 import { ErrorState, LoadingBlock, Missing } from './components/ui';
@@ -216,6 +217,7 @@ export function App() {
         ) : null}
       </main>
 
+      <Flash />
       {WRITING.has(route.name) || !isInside ? null : <BottomNav route={route} />}
 
       {menuOpen ? (

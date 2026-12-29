@@ -1,3 +1,4 @@
+import { flash } from '../components/Flash';
 import { server } from './supabase';
 import type { Photo } from './photo';
 import { expand } from './search';
@@ -158,6 +159,8 @@ export const deleteComment = (id: string) => ask(server().from('comments').delet
 
 // ---------- Fotos ----------
 
+export const WAITING = 'Tu foto quedó en espera. Se publica en cuanto el equipo de Malla la revise.';
+
 const photos = () => server().storage.from('fotos');
 
 export async function uploadPhoto(me: Me, photo: Photo): Promise<string> {
@@ -169,18 +172,46 @@ export async function uploadPhoto(me: Me, photo: Photo): Promise<string> {
   return image;
 }
 
+/**
+ * Pide revisar una foto ya subida. Regresa true si quedó en espera de moderación.
+ * Si la revisión no responde no se detiene aquí: la base no deja publicar sin revisar.
+ */
+export async function checkPhoto(image: string): Promise<boolean> {
+  const { data, error } = await server().functions.invoke<{ status: string }>('revisar-foto', {
+    body: { image },
+  });
+  if (error) {
+    const response: unknown = (error as { context?: unknown }).context;
+    const body = response instanceof Response ? await response.json().catch(() => null) : null;
+    if (body?.error === 'limite_fotos') throw new Error('limite_fotos');
+    return false;
+  }
+  if (data?.status === 'blocked') throw new Error('foto_no_permitida');
+  return data?.status === 'pending';
+}
+
 /** Las fotos incluidas en la app empiezan con "/" y no viven en el servidor. */
 export async function removePhotos(images: string[]): Promise<void> {
   const own = images.filter((image) => image && !image.startsWith('/'));
   if (own.length) await photos().remove(own);
 }
 
-/** Sube las fotos y luego guarda; si guardar falla, no quedan fotos sueltas. */
-async function withPhotos(me: Me, list: Photo[], save: (images: string[]) => Promise<unknown>) {
+/**
+ * Sube las fotos, las revisa y luego guarda; si algo falla, no quedan fotos sueltas.
+ * Regresa true si lo guardado espera a moderación.
+ */
+async function withPhotos(
+  me: Me,
+  list: Photo[],
+  save: (images: string[]) => Promise<unknown>,
+): Promise<boolean> {
   const images: string[] = [];
   try {
     for (const photo of list) images.push(await uploadPhoto(me, photo));
+    const waiting = (await Promise.all(images.map(checkPhoto))).includes(true);
     await save(images);
+    if (waiting) flash(WAITING);
+    return waiting;
   } catch (error) {
     await removePhotos(images).catch(() => {});
     throw error;
@@ -213,6 +244,20 @@ export async function deletePost(id: string, images: string[]): Promise<void> {
   await ask(server().from('posts').delete().eq('id', id));
   await removePhotos(images);
 }
+
+// ---------- Fotos en espera (solo moderación) ----------
+
+export type HeldPhoto = {
+  id: string;
+  kind: 'posts' | 'stories' | 'listings' | 'profiles';
+  handle: string;
+  text: string;
+  images: string[];
+  created_at: string;
+};
+export const getHeldPhotos = () => ask<HeldPhoto[]>(server().rpc('held_photos'));
+export const decidePhoto = async (held: string, approve: boolean) =>
+  removePhotos(await ask<string[]>(server().rpc('decide_photo', { held, approve })));
 
 // ---------- Páginas y verificados ----------
 

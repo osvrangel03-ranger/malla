@@ -28,10 +28,10 @@ export function NewStoryView({ me, handle }: { me: Me; handle?: string }) {
     setBusy(true);
     setError('');
     try {
-      await publishStory(me, photo, author, text.trim());
+      const waiting = await publishStory(me, photo, author, text.trim());
       void refreshRings();
       const { handle: owner } = pages.find((item) => item.id === author) ?? me;
-      window.location.replace(hrefFor({ name: 'story', id: owner }));
+      window.location.replace(hrefFor(waiting ? { name: 'home' } : { name: 'story', id: owner }));
     } catch (cause) {
       setError(explain(cause));
       setBusy(false);

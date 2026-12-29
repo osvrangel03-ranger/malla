@@ -49,6 +49,10 @@ export function RulesView() {
             si eliges un lugar de la lista o tocas Marcar el punto donde estoy.
           </li>
           <li>Quitamos la ubicación oculta de tus fotos antes de subirlas.</li>
+          <li>
+            Antes de publicarse, cada foto se envía a OpenAI para detectar contenido sexual o violento.
+            Va sin tu nombre ni tu cuenta. Si el revisor falla, la ve el equipo de Malla.
+          </li>
           <li>Los mensajes del buzón los lee el equipo de Malla. Si eres pionero, también tu ciudad.</li>
           <li>Al tocar un lugar o un WhatsApp sales de Malla y aplican las reglas de esa app.</li>
           <li>

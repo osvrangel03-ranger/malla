@@ -3676,3 +3676,53 @@ p.post-notice {
   font-weight: 650;
   text-decoration: underline;
 }
+
+.flash {
+  position: fixed;
+  z-index: 60;
+  right: 14px;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 6px 4px 6px 16px;
+  background: var(--ink);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.flash span {
+  flex: 1;
+}
+
+.flash button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  place-items: center;
+}
+
+.held-photos summary {
+  padding: 10px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.held-photos img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+}

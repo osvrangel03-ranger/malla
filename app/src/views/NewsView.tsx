@@ -11,6 +11,11 @@ type Item = { title: string; text: string; date?: string };
 const NEWS: Item[] = [
   {
     date: '29 dic 2026',
+    title: 'Fotos revisadas',
+    text: 'Cada foto nueva pasa por un filtro de contenido sexual y violento antes de publicarse. El detalle está en Reglas y privacidad.',
+  },
+  {
+    date: '29 dic 2026',
     title: 'Rutas al nuevo Hospital del ISSSTE',
     text: 'La 24 y la 4 ya muestran su recorrido por Av. Las Torres. Circuito Norte, Aviación y Águila Echeverría traen un aviso con lo que cambió y el enlace a la nota.',
   },

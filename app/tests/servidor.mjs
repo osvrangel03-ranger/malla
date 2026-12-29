@@ -17,6 +17,21 @@ const files = new Map();
 const codes = new Map();
 let person = 'ana';
 let down = false;
+// La función de verdad, con un OpenAI de mentira: GET /__revisor?v=ok|sexual|caido
+let reviewer = 'ok';
+let checkPhoto;
+globalThis.Deno = {
+  env: { get: (name) => ({ SUPABASE_URL: `http://localhost:${PORT}`, SUPABASE_SECRET_KEYS: '{"default":"sb_secret_prueba"}' })[name] },
+  serve: (fn) => { checkPhoto = fn; },
+};
+const realFetch = globalThis.fetch;
+globalThis.fetch = (url, init) => {
+  if (!String(url).includes('api.openai.com')) return realFetch(url, init);
+  if (reviewer === 'caido') return Promise.resolve(new Response('', { status: 503 }));
+  return Promise.resolve(Response.json({ results: [{ categories: { [reviewer]: true } }] }));
+};
+await import('../../supabase/functions/revisar-foto/index.ts');
+await db.query('select private.start_photo_filter()');
 
 const b64 = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
 function sessionFor(name) {
@@ -45,6 +60,13 @@ async function handle(request, body) {
   const path = url.pathname;
 
   if (path === '/__persona') { person = url.searchParams.get('n'); return [200, {}]; }
+  if (path === '/__revisor') { reviewer = url.searchParams.get('v'); return [200, {}]; }
+  if (path === '/functions/v1/revisar-foto') {
+    const response = await checkPhoto(new Request(url, { method: 'POST', headers: request.headers, body }));
+    return [response.status, await response.json()];
+  }
+  if (path === '/auth/v1/user') return user ? [200, { id: user }] : [401, {}];
+  const isServer = request.headers.apikey === 'sb_secret_prueba';
   if (path === '/__caido') { down = url.searchParams.get('v') === '1'; return [200, {}]; }
 
   if (path === '/auth/v1/authorize') {
@@ -69,7 +91,9 @@ async function handle(request, body) {
   if (match) {
     const args = Object.entries(json());
     const list = args.map(([key], i) => `${safe(key)} => $${i + 1}`).join(', ');
-    const rows = await as(db, user, `select * from public.${safe(match[1])}(${list})`, args.map(([, v]) => v));
+    const sql = `select * from public.${safe(match[1])}(${list})`;
+    const values = args.map(([, v]) => v);
+    const rows = isServer ? (await db.query(sql, values)).rows : await as(db, user, sql, values);
     // Como PostgREST: un valor suelto si la función devuelve uno, lista si devuelve varios.
     const { rows: [fn] } = await db.query(
       `select proretset as many, prorettype = 'void'::regtype as void,
@@ -111,6 +135,11 @@ async function handle(request, body) {
   }
   if (path.startsWith('/storage/v1/object/fotos/')) {
     const name = path.slice('/storage/v1/object/fotos/'.length);
+    if (request.method === 'DELETE' && isServer) {
+      await db.query('delete from storage.objects where name = $1', [name]);
+      files.delete(name);
+      return [200, {}];
+    }
     const form = await new Response(body, { headers: { 'content-type': request.headers['content-type'] } }).formData();
     const blob = [...form.values()].find((value) => typeof value !== 'string');
     await as(db, user, `insert into storage.objects (bucket_id, name) values ('fotos', $1)`, [name]);

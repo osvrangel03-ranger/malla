@@ -9,7 +9,7 @@ const MIGRATIONS = new URL('../../supabase/migrations/', import.meta.url);
 export async function createDb(only = fs.readdirSync(MIGRATIONS).sort()) {
   const db = new PGlite({ extensions: { fuzzystrmatch } });
   await db.exec(`
-    create role anon nologin; create role authenticated nologin;
+    create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
     create schema auth; create schema storage; create schema extensions;
     grant usage on schema auth, storage, public to anon, authenticated;
     create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}');
