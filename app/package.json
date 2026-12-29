@@ -8,7 +8,7 @@
     "build": "node scripts/sync-data.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/reglas.test.mjs tests/comunidad.test.mjs tests/buscador.test.mjs tests/seguridad.test.mjs tests/fotos.test.mjs",
+    "test": "node --test tests/reglas.test.mjs tests/comunidad.test.mjs tests/buscador.test.mjs tests/seguridad.test.mjs tests/fotos.test.mjs tests/version.test.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "feed": "bun scripts/feed-images.mjs",
     "lugares": "node scripts/places.mjs",

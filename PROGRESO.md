@@ -133,6 +133,8 @@ algoritmo. La ciudad es la unidad; la plataforma es una herramienta para hacer c
 - [x] **Página publicada (28 dic 2026):** https://osvrangel03-ranger.github.io/malla/ con la APK
       0.6.1, privacidad y reglas. Sale de la rama `gh-pages`: contenido de `web/` más la APK como
       `Malla-Beta.apk`. Para otra versión se cambian ambas y el número en `web/index.html`
+      y en `web/version.json`. Desde la 0.6.3 la app lee ese archivo y avisa sola: `version` es la
+      última y `minimum` la más vieja que aún sirve (por debajo, el aviso no se puede cerrar)
 - [x] **Acceso abierto (28 dic 2026):** Osvaldo publicó la app en Google, ya dice En producción y no
       pide verificación por los permisos. Sin verificar la marca, Google muestra la dirección de Supabase
 - [ ] Entrar con una cuenta que no sea la de Osvaldo desde la APK de la página

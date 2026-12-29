@@ -12,6 +12,7 @@ import { BottomNav } from './components/BottomNav';
 import { Flash } from './components/Flash';
 import { Drawer } from './components/Drawer';
 import { ChevronLeftIcon, MenuIcon, RoutesIcon, SearchIcon } from './components/Icons';
+import { UpdateBanner } from './components/UpdateBanner';
 import { ErrorState, LoadingBlock, Missing } from './components/ui';
 import { TransitView } from './views/TransitView';
 import { NewsView } from './views/NewsView';
@@ -190,6 +191,7 @@ export function App() {
           </a>
         )}
       </header>
+      <UpdateBanner />
 
       <main className="app-main">
         {socialView ? (

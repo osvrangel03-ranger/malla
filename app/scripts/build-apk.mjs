@@ -26,6 +26,9 @@ const exe = process.platform === 'win32' ? '.exe' : '';
 const java = path.join(JAVA_HOME, 'bin', `java${exe}`);
 const run = (command, args) => execFileSync(command, args, { stdio: ['ignore', 'inherit', 'inherit'] });
 const version = JSON.parse(fs.readFileSync(path.join(APP_DIR, 'package.json'), 'utf8')).version;
+// La página avisa a los teléfonos cuál es la última: debe decir lo mismo que la APK.
+const published = JSON.parse(fs.readFileSync(path.join(APP_DIR, '../web/version.json'), 'utf8')).version;
+if (published !== version) throw new Error(`web/version.json dice ${published} y la app es ${version}.`);
 
 fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(path.join(WORK, 'classes'), { recursive: true });

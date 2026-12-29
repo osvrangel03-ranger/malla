@@ -11,6 +11,11 @@ type Item = { title: string; text: string; date?: string };
 const NEWS: Item[] = [
   {
     date: '29 dic 2026',
+    title: 'Malla te avisa cuando hay versión nueva',
+    text: 'Cuando salga una versión, verás un botón para descargarla. Se instala encima y tu cuenta se queda igual.',
+  },
+  {
+    date: '29 dic 2026',
     title: 'Fotos revisadas',
     text: 'Cada foto nueva pasa por un filtro de contenido sexual y violento antes de publicarse. El detalle está en Reglas y privacidad.',
   },

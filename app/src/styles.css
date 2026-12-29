@@ -3726,3 +3726,39 @@ p.post-notice {
   margin-bottom: 8px;
   border-radius: 12px;
 }
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line, #dcdce1);
+}
+
+.update-banner p {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.update-banner strong {
+  font-size: 16px;
+}
+
+.update-banner button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  place-items: center;
+}

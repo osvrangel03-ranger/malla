@@ -24,7 +24,7 @@ function contentPolicy(server: string): Plugin {
     'script-src': "'self'",
     'style-src': "'self' 'unsafe-inline'",
     'img-src': `'self' data: blob: ${server} https://tiles.openfreemap.org`,
-    'connect-src': `'self' ${server} https://tiles.openfreemap.org`,
+    'connect-src': `'self' ${server} https://tiles.openfreemap.org https://osvrangel03-ranger.github.io`,
     'worker-src': "'self' blob:",
     'object-src': "'none'",
     'frame-src': "'none'",
@@ -48,7 +48,10 @@ function contentPolicy(server: string): Plugin {
   };
 }
 
+const { version } = JSON.parse(fs.readFileSync(path.join(appDir, 'package.json'), 'utf8'));
+
 export default defineConfig(({ mode }) => ({
+  define: { __VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
     contentPolicy(loadEnv(mode, appDir).VITE_SUPABASE_URL ?? ''),
